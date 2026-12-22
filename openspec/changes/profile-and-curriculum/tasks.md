@@ -14,8 +14,8 @@
 
 ## 3. Learner profiles
 
-- [ ] 3.1 Add the `profile` table (Flyway), aggregate and repository; verify with a Testcontainers repository test
-- [ ] 3.2 Implement profile creation, editing and deletion with validation and the `ProfileDeleted` event; verify the "Profile with defaults", "Target not above current level", "Target date in the past", "Duplicate name", "Raising the current level" and "Deleting one of two profiles" scenarios (deletion checked again with progress data in 6.1)
+- [x] 3.1 Add the `profile` table (Flyway), aggregate and repository; verify with a Testcontainers repository test
+- [x] 3.2 Implement profile creation, editing and deletion with validation and the `ProfileDeleted` event; verify the "Profile with defaults", "Target not above current level", "Target date in the past", "Duplicate name", "Raising the current level" and "Deleting one of two profiles" scenarios (deletion checked again with progress data in 6.1)
 - [ ] 3.3 Implement `CurrentProfile` (session-based) and the `web` interceptor; verify the "No profile chosen" and "Empty installation" scenarios with MockMvc
 - [ ] 3.4 Build the chooser, create, edit and delete-confirmation pages; verify the "Choosing a profile", "Switching profile" and "Chooser in Romanian" scenarios with MockMvc
 
