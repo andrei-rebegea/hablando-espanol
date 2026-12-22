@@ -2,8 +2,8 @@
 
 ## 1. Infrastructure
 
-- [ ] 1.1 Spike: check whether Spring Boot's Docker Compose support and Testcontainers work with rootless Podman on this machine (socket, `podman compose`, Ryuk); record the outcome and the chosen setup (or the `podman run` fallback) in the README, and verify by starting a `pgvector/pgvector` container from a throwaway test
-- [ ] 1.2 Add dependencies (Spring Web, Thymeleaf, Spring Data JDBC, Flyway, PostgreSQL driver, Spring Modulith JDBC event registry, htmx WebJar, Testcontainers) and the `compose.yaml` / datasource setup from 1.1; verify `mvn verify` passes and a Spring Boot context test starts against the database
+- [x] 1.1 Spike: check whether Spring Boot's Docker Compose support and Testcontainers work with rootless Podman on this machine (socket, `podman compose`, Ryuk); record the outcome and the chosen setup (or the `podman run` fallback) in the README, and verify by starting a `pgvector/pgvector` container from a throwaway test
+- [x] 1.2 Add dependencies (Spring Web, Thymeleaf, Spring Data JDBC, Flyway, PostgreSQL driver, Spring Modulith JDBC event registry, htmx WebJar, Testcontainers) and the `compose.yaml` / datasource setup from 1.1; verify `mvn verify` passes and a Spring Boot context test starts against the database
 - [ ] 1.3 Add the shared web layout, `messages.properties` (Romanian), a `Clock` bean and an htmx-enabled base template in the `web` module; verify with a MockMvc test that a page renders its title from the localization file
 
 ## 2. DELE exam structure

@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: hablando-espanol
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hablando
+    username: hablando
+    password: hablando
+  messages:
+    basename: messages
+    fallback-to-system-locale: false
+  web:
+    locale: ro
+    locale-resolver: fixed
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true

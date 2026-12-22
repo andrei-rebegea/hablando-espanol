@@ -1,0 +1,15 @@
+# Local database for Hablando Español: PostgreSQL with the pgvector extension.
+# Start: podman-compose up -d     Stop: podman-compose down     (data stays in the named volume)
+services:
+  postgres:
+    image: docker.io/pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: hablando
+      POSTGRES_USER: hablando
+      POSTGRES_PASSWORD: hablando
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - hablando-pgdata:/var/lib/postgresql
+volumes:
+  hablando-pgdata:

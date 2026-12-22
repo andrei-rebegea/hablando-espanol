@@ -28,12 +28,34 @@ Planned changes are tracked with [OpenSpec](https://openspec.dev/) under `opensp
 
 - Java 25
 - Maven 3.8+
+- Podman (with `podman-compose`) or Docker, for the database and the database tests
 
 ## Build and test
 
 ```bash
 mvn verify
 ```
+
+Database tests use [Testcontainers](https://testcontainers.com/), which needs a container engine. With rootless
+**Podman** it works without configuration as long as the Podman socket is running
+(`systemctl --user enable --now podman.socket`): Testcontainers finds `$XDG_RUNTIME_DIR/podman/podman.sock`
+on its own, Ryuk (its clean-up container) included. Docker works too.
+
+## Running locally
+
+The application needs PostgreSQL with the pgvector extension, defined in `compose.yaml`:
+
+```bash
+podman-compose up -d        # or: docker compose up -d
+mvn spring-boot:run
+```
+
+Then open http://localhost:8080. Data is kept in the `hablando-pgdata` volume; `podman-compose down` stops the
+database without deleting it.
+
+Spring Boot's automatic Docker Compose support is not used: it calls the `docker` command, which a Podman-only
+machine does not have. The database is started explicitly instead, and the application connects to it with the
+plain `spring.datasource` settings in `application.yaml`.
 
 ## Project layout
 
