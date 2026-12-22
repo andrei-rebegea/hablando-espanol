@@ -44,16 +44,14 @@ mvn verify
 
 ## Third-party material (not in the repository)
 
-No third-party copyrighted files are committed. Two kinds are used locally:
+No third-party copyrighted files are committed. Two kinds are useful locally, **for personal use only**:
 
-- **Reference verb data.** The conjugation engine is validated against **Fred Jehle's Conjugated Spanish Verb
-  Database** (original work by Fred Jehle, compiled by Brian Ghidinelli, JSON version by
-  [miko3k/verbos](https://github.com/miko3k/verbos)), licensed under
-  [CC BY-NC-SA 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/). Download it with
-  `scripts/fetch-reference-data.sh`; without it, `ReferenceAgreementTest` is skipped. The reviewed
-  differences between the engine and this data are in `src/test/resources/reference/known-discrepancies.yaml`.
-- **OpenSpec skills** for Claude Code (MIT, Fission AI). Regenerate them with
-  `openspec init --tools claude --scope project`.
+- **Reference verb data:** Fred Jehle's Conjugated Spanish Verb Database (JSON version by
+  [miko3k/verbos](https://github.com/miko3k/verbos), CC BY-NC-SA 3.0). Get it with
+  `scripts/fetch-reference-data.sh`; without it, `ReferenceAgreementTest` is skipped.
+- **OpenSpec skills** for Claude Code (MIT, Fission AI): `openspec init --tools claude --scope project`.
+
+Full instructions, attribution and licenses: [docs/third-party-material.md](docs/third-party-material.md).
 
 ## Language conventions
 

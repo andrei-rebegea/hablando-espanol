@@ -4,6 +4,8 @@
 #
 # Source: Fred Jehle's Conjugated Spanish Verb Database, JSON version by miko3k/verbos,
 # licensed CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/).
+# For personal, non-commercial use only; never commit the downloaded files.
+# See docs/third-party-material.md.
 set -euo pipefail
 
 COMMIT=3cdaa39b0e410c3597446523860121c75ab1cb58
