@@ -39,9 +39,9 @@
 
 ## 7. Integration
 
-- [ ] 7.1 Add an end-to-end MockMvc test against Testcontainers: create a profile, choose it, finish a lesson's drill, and see the session counted on the statistics page; verify it passes
-- [ ] 7.2 Update the README (how to run the app with Podman, the modules, the content files and their sources) and verify the documented run command starts the app and serves the chooser page
-- [ ] 7.3 Run `mvn verify` (including `ModularityTests`) and `openspec validate profile-and-curriculum --strict`; verify both succeed
+- [x] 7.1 Add an end-to-end MockMvc test against Testcontainers: create a profile, choose it, finish a lesson's drill, and see the session counted on the statistics page; verify it passes
+- [x] 7.2 Update the README (how to run the app with Podman, the modules, the content files and their sources) and verify the documented run command starts the app and serves the chooser page
+- [x] 7.3 Run `mvn verify` (including `ModularityTests`) and `openspec validate profile-and-curriculum --strict`; verify both succeed
 
 ## Workflow follow-up
 

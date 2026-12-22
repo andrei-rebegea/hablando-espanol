@@ -43,7 +43,7 @@ Constraints:
 - `progress`: stores sessions and answers (listening to the events above and to `ProfileDeleted`), computes the statistics, and offers a query for a profile's finished lesson ids.
 - `web`: shared layout, the request interceptor, the chooser and the lessons page, which combines `progress` (finished lessons) and `curriculum` (next lesson). Other pages live in the module that owns their data (`profile`: create and edit; `drills`: the drill; `progress`: statistics).
 
-Events go through Spring Modulith's `@ApplicationModuleListener` with the JDBC event publication registry, so a listener failure does not lose the event. Listeners run after the publishing transaction commits, in their own transaction, and synchronously (no `@EnableAsync`), so the page shown after a finished drill already includes the recorded session. This is also the pattern later modules will use (the tutor and notebook will listen to `AnswerChecked`).
+Events go through Spring Modulith's `@ApplicationModuleListener` with the JDBC event publication registry, so a listener failure does not lose the event. Listeners run after the publishing transaction commits, in their own transaction, and synchronously (`@TransactionalEventListener` with a new transaction, which is `@ApplicationModuleListener` without `@Async`, since Spring Modulith otherwise runs module listeners asynchronously), so the page shown after a finished drill already includes the recorded session. This is also the pattern later modules will use (the tutor and notebook will listen to `AnswerChecked`).
 
 Alternative considered: `drills` calling `progress` directly. Rejected: it couples practice to statistics, and later consumers of answers (notebook, spaced repetition) would each need another direct call.
 
