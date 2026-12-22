@@ -1,0 +1,416 @@
+# Structure of the DELE B1, B2 and C1 exams, written for this project.
+#
+# Facts about the exam format (tests, durations, points, task types) taken from the sources below and
+# described in our own words. No texts, recordings or items from official exam materials are reproduced.
+# Task descriptions are in Romanian because learners see them.
+#
+# Every level, test and task names a source and states whether it was verified against an official
+# Instituto Cervantes document. In December 2026 the official site (examenes.cervantes.es) was in
+# maintenance; unverified entries are to be checked when it is back:
+#   mvn test -Dtest=DeleStructureFileTest#printsUnverifiedEntries  (lists them)
+
+sources:
+  cervantes-b2-specs-2018:
+    title: "Instituto Cervantes, DELE B2: cuadro de especificaciones (2018); read through search excerpts"
+    url: "https://examenes.cervantes.es/sites/default/files/dele-b2_especificaciones-2018.pdf"
+    official: true
+  cervantes-b2-guide-2014:
+    title: "Instituto Cervantes, Guía del examen DELE B2 (2014); read through search excerpts"
+    url: "https://examenes.cervantes.es/sites/default/files/guia_examen_dele_b2_0.pdf"
+    official: true
+  cervantes-ljubljana-c1:
+    title: "Instituto Cervantes Liubliana, page on DELE C1"
+    url: "https://liubliana.cervantes.es/es/diplomas_dele/dele_c1.htm"
+    official: true
+  global-exam-b1:
+    title: "Global Exam blog: DELE B1, estructura del examen y puntuación"
+    url: "https://global-exam.com/blog/es/dele-b1-estructura-del-examen-y-puntuacion/"
+    official: false
+  global-exam-b2:
+    title: "Global Exam blog: DELE B2, estructura del examen y puntuación"
+    url: "https://global-exam.com/blog/es/dele-b2-estructura-del-examen-y-puntuacion/"
+    official: false
+  global-exam-c1:
+    title: "Global Exam blog: DELE C1, estructura del examen y puntuación"
+    url: "https://global-exam.com/blog/es/dele-c1-estructura-del-examen-y-puntuacion/"
+    official: false
+  aprendes-b1:
+    title: "Aprendes Spanish: DELE B1"
+    url: "https://aprendessa.com/examenes/dele-b1/"
+    official: false
+  espacio-c1:
+    title: "El Espacio del Español: DELE C1"
+    url: "https://elespaciodelespanol.com/dele-c1/"
+    official: false
+
+levels:
+
+  B1:
+    source: global-exam-b1
+    verified: false
+    pass: {total: 60, group-minimum: 30}
+    tests:
+      P1:
+        name: "Comprensión de lectura"
+        skills: [reading]
+        minutes: 70
+        points: 25
+        group: 1
+        source: global-exam-b1
+        verified: false
+        tasks:
+          T1:
+            type: match-people-to-texts
+            items: 6
+            description: "Potrivești câteva persoane, după ce caută fiecare, cu textele scurte care li se potrivesc (anunțuri, oferte)."
+            source: global-exam-b1
+            verified: false
+          T2:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Citești un text mai lung, de obicei despre o persoană sau o experiență, și alegi răspunsul corect din trei variante."
+            source: global-exam-b1
+            verified: false
+          T3:
+            type: match-statements-to-texts
+            items: 6
+            description: "Citești trei texte scurte pe aceeași temă și decizi la care text se referă fiecare afirmație."
+            source: global-exam-b1
+            verified: false
+          T4:
+            type: insert-fragments
+            items: 6
+            description: "Dintr-un text lipsesc câteva fragmente; le pui la locul lor, iar unele fragmente propuse sunt în plus."
+            source: global-exam-b1
+            verified: false
+          T5:
+            type: gap-fill-3-options
+            items: 6
+            description: "Completezi golurile dintr-un text scurt (de obicei un mesaj) alegând forma potrivită din trei variante: verbe, prepoziții, pronume."
+            source: global-exam-b1
+            verified: false
+      P2:
+        name: "Comprensión auditiva"
+        skills: [listening]
+        minutes: 40
+        points: 25
+        group: 2
+        source: global-exam-b1
+        verified: false
+        tasks:
+          T1:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți mesaje scurte (de exemplu pe robotul telefonic) și alegi răspunsul corect pentru fiecare."
+            source: global-exam-b1
+            verified: false
+          T2:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți o persoană care povestește o experiență și răspunzi la întrebări cu trei variante."
+            source: global-exam-b1
+            verified: false
+          T3:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți știri scurte de la radio și alegi răspunsul corect pentru fiecare."
+            source: global-exam-b1
+            verified: false
+          T4:
+            type: match-statements-to-speakers
+            items: 6
+            description: "Asculți mai multe persoane care vorbesc pe aceeași temă și potrivești fiecare persoană cu o afirmație."
+            source: global-exam-b1
+            verified: false
+          T5:
+            type: who-said-what
+            items: 6
+            description: "Asculți o conversație între două persoane și decizi cine a spus fiecare lucru."
+            source: global-exam-b1
+            verified: false
+      P3:
+        name: "Expresión e interacción escritas"
+        skills: [writing]
+        minutes: 60
+        points: 25
+        group: 1
+        source: aprendes-b1
+        verified: false
+        tasks:
+          T1:
+            type: reply-to-message
+            description: "Răspunzi în scris la un mesaj personal (un e-mail sau o scrisoare), de aproximativ 100–120 de cuvinte."
+            source: aprendes-b1
+            verified: false
+          T2:
+            type: composition-choice
+            description: "Alegi una din două teme și scrii un text (o povestire, o descriere sau o opinie), de aproximativ 130–150 de cuvinte."
+            source: aprendes-b1
+            verified: false
+      P4:
+        name: "Expresión e interacción orales"
+        skills: [speaking]
+        minutes: 15
+        preparation-minutes: 15
+        points: 25
+        group: 2
+        source: aprendes-b1
+        verified: false
+        tasks:
+          T1:
+            type: monologue-on-topic
+            description: "Vorbești câteva minute despre o temă pregătită dinainte."
+            source: aprendes-b1
+            verified: false
+          T2:
+            type: conversation-on-topic
+            description: "Discuți cu examinatorul despre tema prezentată."
+            source: aprendes-b1
+            verified: false
+          T3:
+            type: describe-photo
+            description: "Descrii o fotografie și vorbești despre ce se întâmplă în ea."
+            source: aprendes-b1
+            verified: false
+          T4:
+            type: role-play
+            description: "Joci, cu examinatorul, o situație de zi cu zi legată de fotografie."
+            source: aprendes-b1
+            verified: false
+
+  B2:
+    source: cervantes-b2-specs-2018
+    verified: true
+    pass: {total: 60, group-minimum: 30}
+    tests:
+      P1:
+        name: "Comprensión de lectura"
+        skills: [reading]
+        minutes: 70
+        points: 25
+        group: 1
+        source: cervantes-b2-specs-2018
+        verified: true
+        tasks:
+          T1:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Citești un text lung (de exemplu un text informativ sau de lege) și alegi răspunsul corect din trei variante."
+            source: global-exam-b2
+            verified: false
+          T2:
+            type: match-statements-to-texts
+            items: 10
+            description: "Citești patru texte scurte pe aceeași temă și decizi la care text se referă fiecare afirmație."
+            source: global-exam-b2
+            verified: false
+          T3:
+            type: insert-sentences
+            items: 6
+            description: "Dintr-un text lipsesc câteva fraze; le pui la locul lor, iar unele fraze propuse sunt în plus."
+            source: global-exam-b2
+            verified: false
+          T4:
+            type: gap-fill-3-options
+            items: 14
+            description: "Completezi 14 goluri dintr-un text alegând din trei variante forma potrivită: timpuri verbale, prepoziții, conectori, pronume."
+            source: cervantes-b2-specs-2018
+            verified: true
+      P2:
+        name: "Comprensión auditiva"
+        skills: [listening]
+        minutes: 40
+        points: 25
+        group: 2
+        source: cervantes-b2-specs-2018
+        verified: true
+        tasks:
+          T1:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți câteva conversații scurte și alegi răspunsul corect pentru fiecare."
+            source: global-exam-b2
+            verified: false
+          T2:
+            type: who-said-what
+            items: 6
+            description: "Asculți o conversație și decizi dacă fiecare afirmație se referă la el, la ea sau la niciunul."
+            source: global-exam-b2
+            verified: false
+          T3:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți un interviu sau o emisiune de radio și răspunzi la întrebări cu trei variante."
+            source: global-exam-b2
+            verified: false
+          T4:
+            type: match-statements-to-speakers
+            items: 6
+            description: "Asculți mai multe persoane care povestesc ceva și potrivești fiecare persoană cu o afirmație; unele afirmații sunt în plus."
+            source: global-exam-b2
+            verified: false
+          T5:
+            type: multiple-choice-3-options
+            items: 6
+            description: "Asculți o prezentare sau o conferință mai lungă și răspunzi la întrebări cu trei variante."
+            source: global-exam-b2
+            verified: false
+      P3:
+        name: "Expresión e interacción escritas"
+        skills: [writing]
+        minutes: 80
+        points: 25
+        group: 1
+        source: cervantes-b2-specs-2018
+        verified: true
+        tasks:
+          T1:
+            type: letter-from-audio
+            description: "Asculți o înregistrare și scrii, pe baza ei, o scrisoare sau un mesaj formal de 150–180 de cuvinte (o plângere, o cerere, o recomandare)."
+            source: cervantes-b2-specs-2018
+            verified: true
+          T2:
+            type: article-or-review-choice
+            description: "Alegi una din două variante și scrii un text de 150–180 de cuvinte, de exemplu un articol de opinie sau o recenzie, pe baza unor date sau a unui text scurt."
+            source: cervantes-b2-specs-2018
+            verified: true
+      P4:
+        name: "Expresión e interacción orales"
+        skills: [speaking]
+        minutes: 20
+        preparation-minutes: 20
+        points: 25
+        group: 2
+        source: cervantes-b2-specs-2018
+        verified: true
+        tasks:
+          T1:
+            type: evaluate-proposals
+            description: "Pornind de la o problemă și câteva propuneri de rezolvare, spui ce părere ai despre ele și discuți cu examinatorul."
+            source: cervantes-b2-specs-2018
+            verified: true
+          T2:
+            type: describe-photo-situation
+            description: "Descrii o fotografie cu o situație, îți imaginezi ce se întâmplă și apoi joci situația cu examinatorul."
+            source: cervantes-b2-specs-2018
+            verified: true
+          T3:
+            type: discuss-survey
+            description: "Comentezi rezultatele unui sondaj sau ale unor date, le compari cu părerea ta și discuți cu examinatorul."
+            source: cervantes-b2-specs-2018
+            verified: true
+
+  C1:
+    source: cervantes-ljubljana-c1
+    verified: false
+    pass: {total: 60, group-minimum: 30}
+    tests:
+      P1:
+        name: "Comprensión de lectura y uso de la lengua"
+        skills: [reading]
+        minutes: 90
+        points: 25
+        group: 1
+        source: global-exam-c1
+        verified: false
+        tasks:
+          T1:
+            type: multiple-choice-3-options
+            description: "Citești un text lung de specialitate și alegi răspunsul corect din trei variante."
+            source: global-exam-c1
+            verified: false
+          T2:
+            type: insert-fragments
+            description: "Dintr-un text lipsesc câteva paragrafe; le pui la locul lor, iar unele sunt în plus."
+            source: global-exam-c1
+            verified: false
+          T3:
+            type: multiple-choice-3-options
+            description: "Citești un text argumentativ sau literar și răspunzi la întrebări cu trei variante."
+            source: global-exam-c1
+            verified: false
+          T4:
+            type: match-statements-to-texts
+            description: "Citești mai multe texte scurte și decizi la care text se referă fiecare afirmație."
+            source: global-exam-c1
+            verified: false
+          T5:
+            type: gap-fill-3-options
+            description: "Completezi golurile dintr-un text alegând forma potrivită din trei variante (gramatică și vocabular)."
+            source: global-exam-c1
+            verified: false
+      P2:
+        name: "Comprensión auditiva y uso de la lengua"
+        skills: [listening]
+        minutes: 50
+        points: 25
+        group: 2
+        source: global-exam-c1
+        verified: false
+        tasks:
+          T1:
+            type: complete-notes
+            description: "Asculți o prezentare și completezi notițe alegând dintr-o listă de variante."
+            source: global-exam-c1
+            verified: false
+          T2:
+            type: multiple-choice-3-options
+            description: "Asculți conversații scurte și alegi răspunsul corect pentru fiecare."
+            source: global-exam-c1
+            verified: false
+          T3:
+            type: multiple-choice-3-options
+            description: "Asculți un interviu lung și răspunzi la întrebări cu trei variante."
+            source: global-exam-c1
+            verified: false
+          T4:
+            type: match-statements-to-speakers
+            description: "Asculți mai multe persoane și potrivești fiecare cu o afirmație; unele afirmații sunt în plus."
+            source: global-exam-c1
+            verified: false
+      P3:
+        name: "Destrezas integradas: comprensión auditiva y expresión e interacción escritas"
+        skills: [listening, writing]
+        primary-skill: writing
+        minutes: 80
+        points: 25
+        group: 1
+        source: espacio-c1
+        verified: false
+        tasks:
+          T1:
+            type: report-from-audio
+            description: "Asculți o conferință, iei notițe și scrii pe baza ei un text formal (de exemplu un rezumat sau un raport)."
+            source: espacio-c1
+            verified: false
+          T2:
+            type: composition-choice
+            description: "Alegi una din două teme și scrii un text argumentativ sau un articol pe baza unor informații date."
+            source: espacio-c1
+            verified: false
+      P4:
+        name: "Destrezas integradas: comprensión de lectura y expresión e interacción orales"
+        skills: [reading, speaking]
+        primary-skill: speaking
+        minutes: 20
+        preparation-minutes: 20
+        points: 25
+        group: 2
+        source: espacio-c1
+        verified: false
+        tasks:
+          T1:
+            type: presentation-from-text
+            description: "Citești un text în timpul pregătirii și prezinți ideile lui principale."
+            source: espacio-c1
+            verified: false
+          T2:
+            type: discussion
+            description: "Discuți cu examinatorul despre tema prezentată și îți susții părerea."
+            source: espacio-c1
+            verified: false
+          T3:
+            type: negotiate-proposals
+            description: "Negociezi cu examinatorul o alegere între mai multe propuneri și ajungeți la o decizie."
+            source: espacio-c1
+            verified: false

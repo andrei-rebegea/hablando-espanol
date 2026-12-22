@@ -8,9 +8,9 @@
 
 ## 2. DELE exam structure
 
-- [ ] 2.1 Implement the `dele` module model, YAML loader and startup validation (unique task ids, groups, points); verify with unit tests incl. the "Unknown task" scenario and a test that loads the real file
-- [ ] 2.2 Write `dele/dele-structure.yaml` for B1, B2 and C1 in our own words, with `source` and `verified` on every level, test and task; verify the "DELE B2 tests", "Tasks of the B2 reading test", "Looking up a task", "B2 groups" and "Listing unverified entries" scenarios
-- [ ] 2.3 Implement the pass rule per level; verify the "Pass" and "No compensation between groups" scenarios
+- [x] 2.1 Implement the `dele` module model, YAML loader and startup validation (unique task ids, groups, points); verify with unit tests incl. the "Unknown task" scenario and a test that loads the real file
+- [x] 2.2 Write `dele/dele-structure.yaml` for B1, B2 and C1 in our own words, with `source` and `verified` on every level, test and task; verify the "DELE B2 tests", "Tasks of the B2 reading test", "Looking up a task", "B2 groups" and "Listing unverified entries" scenarios
+- [x] 2.3 Implement the pass rule per level; verify the "Pass" and "No compensation between groups" scenarios
 
 ## 3. Learner profiles
 
