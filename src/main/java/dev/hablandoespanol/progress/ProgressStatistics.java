@@ -22,12 +22,14 @@ import java.util.Set;
  * @param recentPace           the average per day, or {@code null} for a learner without any finished lesson
  * @param status               the verdict
  * @param groupLessons         lessons of the last {@value #CONSISTENCY_DAYS} days per DELE grading group of the target
+ * @param groupSkills          the skills each grading group of the target level assesses
  * @param unpractisedGroups    grading groups without practice in that period, with the skills they assess
  */
 public record ProgressStatistics(int lessonsToday, double averagePerDay, int activeDays, int totalSessions,
                                  int estimatedHours, int estimatedLessons, int countedLessons, int remainingLessons,
                                  long daysLeft, Double neededPace, Double recentPace, Status status,
-                                 Map<Integer, Integer> groupLessons, Map<Integer, List<Skill>> unpractisedGroups) {
+                                 Map<Integer, Integer> groupLessons, Map<Integer, List<Skill>> groupSkills,
+                                 Map<Integer, List<Skill>> unpractisedGroups) {
 
     public static final int PACE_DAYS = 14;
     public static final int CONSISTENCY_DAYS = 28;
@@ -47,6 +49,7 @@ public record ProgressStatistics(int lessonsToday, double averagePerDay, int act
 
     public ProgressStatistics {
         groupLessons = Map.copyOf(groupLessons);
+        groupSkills = Map.copyOf(groupSkills);
         unpractisedGroups = Map.copyOf(unpractisedGroups);
     }
 

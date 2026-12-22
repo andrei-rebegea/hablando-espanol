@@ -4,7 +4,36 @@
 <body>
 <main>
     <h1 th:text="#{lessons.greeting(${profile.name})}">Hola!</h1>
-    <p class="muted" th:text="#{lessons.placeholder}">placeholder</p>
+    <p class="muted" th:text="#{lessons.today(${lessonsToday})}">azi</p>
+
+    <p class="card notice" th:if="${availability == 'BELOW_AVAILABLE_CONTENT'}"
+       th:text="#{lessons.belowContent(${profile.currentLevel})}">A1</p>
+    <p class="card notice" th:if="${availability == 'NOT_AVAILABLE'}"
+       th:text="#{lessons.notAvailable(${profile.currentLevel})}">B2</p>
+
+    <p class="card notice" th:if="${suggestedLevel != null}">
+        <span th:text="#{level.completed(${profile.currentLevel}, ${suggestedLevel})}">Ai terminat</span>
+        <a th:href="@{/profile/edit}" th:text="#{level.completed.link}">Schimbă nivelul</a>
+    </p>
+
+    <section class="card next" th:if="${nextLesson != null}">
+        <p class="muted" th:text="#{lessons.next}">Următoarea lecție</p>
+        <h2 th:text="${nextLesson.title}">Titlu</h2>
+        <a class="button" th:href="@{/lessons/{id}/drill(id=${nextLesson.id})}" th:text="#{lessons.start}">Începe</a>
+    </section>
+    <p class="card" th:if="${nextLesson == null and availability != 'NOT_AVAILABLE'}" th:text="#{lessons.allDone}">gata</p>
+
+    <h2 th:text="#{lessons.all}">Toate lecțiile</h2>
+    <section th:each="entry : ${lessonsByLevel}">
+        <h3 th:text="#{lessons.level(${entry.key})}">Nivelul A2</h3>
+        <ol class="lesson-list">
+            <li th:each="l : ${entry.value}" th:with="done=${finished.contains(l.id)}"
+                th:classappend="${done} ? 'done'">
+                <a th:href="@{/lessons/{id}/drill(id=${l.id})}" th:text="${l.title}">Titlu</a>
+                <span class="muted" th:if="${done}" th:text="'✓ ' + #{lessons.finished}">terminată</span>
+            </li>
+        </ol>
+    </section>
 </main>
 </body>
 </html>

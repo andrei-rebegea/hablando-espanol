@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{progress.title} + ' · ' + #{app.name}">Progresul tău</title></head>
+<body>
+<main>
+    <h1 th:text="#{progress.title}">Progresul tău</h1>
+
+    <p class="card notice" th:if="${suggestedLevel != null}">
+        <span th:text="#{level.completed(${profile.currentLevel}, ${suggestedLevel})}">Ai terminat</span>
+        <a th:href="@{/profile/edit}" th:text="#{level.completed.link}">Schimbă nivelul</a>
+    </p>
+
+    <section class="card">
+        <h2 th:text="#{progress.habit}">Obiceiul</h2>
+        <p th:text="#{progress.today(${stats.lessonsToday})}">azi</p>
+        <p th:text="#{progress.average(${#numbers.formatDecimal(stats.averagePerDay, 1, 1, 'COMMA')})}">media</p>
+        <p th:text="#{progress.activeDays(${stats.activeDays})}">zile</p>
+        <p class="muted" th:text="#{progress.total(${stats.totalSessions})}">total</p>
+    </section>
+
+    <section class="card" th:with="status=${stats.status.name()}">
+        <h2 th:text="#{progress.pace}">Ritmul</h2>
+        <p th:text="#{progress.target(${profile.targetLevel}, ${#temporals.format(profile.targetDate, 'dd.MM.yyyy')})}">ținta</p>
+        <p th:text="#{progress.estimate(${stats.estimatedHours}, ${profile.currentLevel}, ${profile.targetLevel}, ${stats.estimatedLessons})}">estimare</p>
+        <p th:text="#{progress.counted(${stats.countedLessons}, ${stats.remainingLessons})}">făcute</p>
+        <p th:if="${stats.neededPace != null}"
+           th:text="#{progress.neededPace(${#numbers.formatDecimal(stats.neededPace, 1, 1, 'COMMA')}, ${stats.daysLeft})}">necesar</p>
+        <p th:if="${stats.recentPace != null}"
+           th:text="#{progress.recentPace(${#numbers.formatDecimal(stats.recentPace, 1, 1, 'COMMA')})}">recent</p>
+        <p class="status" th:classappend="${status == 'ON_TRACK' or status == 'ESTIMATE_REACHED'} ? 'ok' : (${status == 'NO_RECENT_PACE'} ? 'muted' : 'bad')"
+           th:text="#{'progress.status.' + ${status}}">status</p>
+        <p class="muted hint" th:text="#{progress.estimate.note}">notă</p>
+    </section>
+
+    <section class="card">
+        <h2 th:text="#{progress.groups(${profile.targetLevel})}">DELE</h2>
+        <p th:each="g : ${stats.groups()}"
+           th:with="skills=${#strings.listJoin(stats.groupSkills.get(g).![#messages.msg('skill.' + name())], ' + ')}"
+           th:text="#{progress.group(${g}, ${skills}, ${stats.groupLessons.get(g)})}">grupa</p>
+        <p class="warn" th:each="u : ${stats.unpractisedGroups}"
+           th:with="skills=${#strings.listJoin(u.value.![#messages.msg('skill.' + name())], ' și ')}"
+           th:text="#{progress.group.warning(${skills})}">avertisment</p>
+        <p class="muted hint" th:unless="${stats.unpractisedGroups.isEmpty()}" th:text="#{progress.group.voiceNote}">notă</p>
+    </section>
+</main>
+</body>
+</html>

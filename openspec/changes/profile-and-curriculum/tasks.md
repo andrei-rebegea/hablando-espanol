@@ -35,7 +35,7 @@
 
 - [x] 6.1 Add the session and answer tables (Flyway, `ON DELETE CASCADE`) and the event listeners; verify the "Lesson finished twice" and "Answer recorded" scenarios with Spring Modulith `Scenario` tests, and "Deleting one of two profiles" with progress data present
 - [x] 6.2 Implement the statistics (lessons per day, consistency, hour estimates, needed and recent pace, practice per DELE group) with an injected `Clock`; verify the "Average over 14 days", "Active days", "Hours needed from A2 to B2", "On track", "Behind", "New learner", "One group not practised" and "Separate statistics" scenarios
-- [ ] 6.3 Build the profile statistics page and the lessons page in `web` (next lesson, all lessons, level-completed suggestion); verify the "All A2 lessons finished" scenario and that the lessons page suggests the next lesson, with MockMvc
+- [x] 6.3 Build the profile statistics page and the lessons page in `web` (next lesson, all lessons, level-completed suggestion); verify the "All A2 lessons finished" scenario and that the lessons page suggests the next lesson, with MockMvc
 
 ## 7. Integration
 

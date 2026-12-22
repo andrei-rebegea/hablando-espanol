@@ -13,7 +13,8 @@
     <span class="tagline" th:text="#{app.tagline}">tagline</span>
     <nav class="site-nav" th:if="${currentProfile != null}">
         <a th:href="@{/lessons}" th:text="#{nav.lessons}">Lecții</a>
-        <a th:href="@{/profile/edit}" th:text="#{nav.profile}">Profilul meu</a>
+        <a th:href="@{/progress}" th:text="#{nav.progress}">Progresul meu</a>
+        <a th:href="@{/profile/edit}" th:text="#{nav.profile}">Setări profil</a>
         <a th:href="@{/}" th:text="#{nav.switch}">Schimbă profilul</a>
         <strong th:text="${currentProfile.name}">Andrei</strong>
     </nav>

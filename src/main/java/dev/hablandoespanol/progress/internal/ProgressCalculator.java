@@ -89,15 +89,19 @@ public final class ProgressCalculator {
             status = recentPace >= neededPace ? Status.ON_TRACK : Status.BEHIND;
         }
 
+        Map<Integer, List<Skill>> groupSkills = new TreeMap<>();
         Map<Integer, List<Skill>> unpractised = new TreeMap<>();
         groups.forEach((g, n) -> {
+            List<Skill> skills = exam.group(g).stream().map(DeleTest::primarySkill).toList();
+            groupSkills.put(g, skills);
             if (n == 0) {
-                unpractised.put(g, exam.group(g).stream().map(DeleTest::primarySkill).toList());
+                unpractised.put(g, skills);
             }
         });
 
         return new ProgressStatistics(lessonsToday, average, activeDays.size(), sessions.size(), estimatedHours,
-                estimatedLessons, counted, remaining, daysLeft, neededPace, recentPace, status, groups, unpractised);
+                estimatedLessons, counted, remaining, daysLeft, neededPace, recentPace, status, groups, groupSkills,
+                unpractised);
     }
 
     /**

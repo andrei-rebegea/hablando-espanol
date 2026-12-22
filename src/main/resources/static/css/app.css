@@ -43,3 +43,8 @@ button.danger { background: var(--bad); }
 .prompt.big { font-size: 1.25rem; }
 .prompt input { width: 12rem; display: inline-block; }
 .summary ul { list-style: none; padding: 0; }
+.notice { border-color: var(--warn); }
+.next h2 { margin: .2rem 0 .8rem; }
+.lesson-list li { margin: .25rem 0; }
+.lesson-list li.done a { color: var(--muted); }
+.status { font-weight: 600; }
