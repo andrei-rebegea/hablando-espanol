@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Hablando Español</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}" th:text="#{app.name}">Hablando Español</a>
+    <span class="tagline" th:text="#{app.tagline}">tagline</span>
+</header>
+<main th:replace="${content}">content</main>
+</body>
+</html>

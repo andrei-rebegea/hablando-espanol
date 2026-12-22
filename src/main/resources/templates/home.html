@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{home.title} + ' · ' + #{app.name}">Bun venit</title></head>
+<body>
+<main>
+    <h1 th:text="#{home.title}">Bun venit</h1>
+    <p th:text="#{home.intro}">intro</p>
+</main>
+</body>
+</html>
