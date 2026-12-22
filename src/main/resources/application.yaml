@@ -16,3 +16,12 @@ spring:
       jdbc:
         schema-initialization:
           enabled: true
+
+hablando:
+  progress:
+    # Estimated study hours per level step (commonly cited guided-learning-hour figures). Shown as estimates.
+    level-hours:
+      a1-a2: 100
+      a2-b1: 200
+      b1-b2: 200
+      b2-c1: 200
