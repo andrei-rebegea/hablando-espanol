@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="(${editing} ? #{profile.edit.title} : #{profile.create.title}) + ' · ' + #{app.name}">Profil</title></head>
+<body>
+<main>
+    <h1 th:text="${editing} ? #{profile.edit.title} : #{profile.create.title}">Profil nou</h1>
+    <p class="muted" th:unless="${editing}" th:text="#{profile.create.intro}">intro</p>
+    <form method="post" th:action="${editing} ? @{/profile/edit} : @{/profiles/new}" th:object="${form}">
+        <label for="name" th:text="#{profile.field.name}">Nume</label>
+        <input type="text" th:field="*{name}" maxlength="40" autofocus>
+        <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">eroare</p>
+
+        <label for="currentLevel" th:text="#{profile.field.currentLevel}">Nivel</label>
+        <select th:field="*{currentLevel}">
+            <option value="" th:text="#{profile.field.choose}">Alege…</option>
+            <option th:each="l : ${currentLevels}" th:value="${l}" th:text="#{'level.' + ${l}}">A2</option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('currentLevel')}" th:errors="*{currentLevel}">eroare</p>
+
+        <label for="targetLevel" th:text="#{profile.field.targetLevel}">Țintă</label>
+        <select th:field="*{targetLevel}">
+            <option value="" th:text="#{profile.field.choose}">Alege…</option>
+            <option th:each="l : ${targetLevels}" th:value="${l}" th:text="#{'level.' + ${l}}">B2</option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('targetLevel')}" th:errors="*{targetLevel}">eroare</p>
+
+        <label for="targetDate" th:text="#{profile.field.targetDate}">Data</label>
+        <input type="date" th:field="*{targetDate}">
+        <p class="error" th:if="${#fields.hasErrors('targetDate')}" th:errors="*{targetDate}">eroare</p>
+
+        <label class="checkbox">
+            <input type="checkbox" th:field="*{castilian}">
+            <span th:text="#{profile.field.castilian}">Castiliană</span>
+        </label>
+        <p class="muted hint" th:text="#{profile.field.castilian.hint}">hint</p>
+
+        <p class="actions">
+            <button type="submit" th:text="${editing} ? #{profile.edit.submit} : #{profile.create.submit}">Salvează</button>
+            <a class="button secondary" th:href="${editing} ? @{/lessons} : @{/}" th:text="#{profile.cancel}">Renunță</a>
+            <a class="danger-link" th:if="${editing}" th:href="@{/profile/delete}" th:text="#{profile.edit.delete}">Șterge</a>
+        </p>
+    </form>
+</main>
+</body>
+</html>

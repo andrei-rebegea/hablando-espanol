@@ -31,9 +31,9 @@ class LayoutTest {
     @Test
     void pageTitleComesFromTheLocalizationFile() throws Exception {
         String appName = messages.getMessage("app.name", null, Locale.of("ro"));
-        mvc.perform(get("/"))
+        mvc.perform(get("/profiles/new"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("<title>" + messages.getMessage("home.title", null,
+                .andExpect(content().string(containsString("<title>" + messages.getMessage("profile.create.title", null,
                         Locale.of("ro")) + " · " + appName + "</title>")))
                 .andExpect(content().string(matchesPattern("(?s).*/webjars/htmx.org/[0-9.]*/?dist/htmx.min.js.*")))
                 .andExpect(content().string(containsString("Spaniolă din Spania")));

@@ -11,6 +11,12 @@
 <header class="site-header">
     <a class="brand" th:href="@{/}" th:text="#{app.name}">Hablando Español</a>
     <span class="tagline" th:text="#{app.tagline}">tagline</span>
+    <nav class="site-nav" th:if="${currentProfile != null}">
+        <a th:href="@{/lessons}" th:text="#{nav.lessons}">Lecții</a>
+        <a th:href="@{/profile/edit}" th:text="#{nav.profile}">Profilul meu</a>
+        <a th:href="@{/}" th:text="#{nav.switch}">Schimbă profilul</a>
+        <strong th:text="${currentProfile.name}">Andrei</strong>
+    </nav>
 </header>
 <main th:replace="${content}">content</main>
 </body>

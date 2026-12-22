@@ -26,3 +26,11 @@ input[type=checkbox] { width: auto; }
 .error { color: var(--bad); font-size: .9rem; }
 .muted { color: var(--muted); }
 .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.site-nav { margin-left: auto; display: flex; gap: 1rem; align-items: baseline; font-size: .95rem; }
+.profile-choice { display: flex; justify-content: space-between; align-items: center; }
+.profile-name { font-size: 1.1rem; }
+label.checkbox { display: flex; gap: .5rem; align-items: center; font-weight: 600; margin-top: 1rem; }
+.hint { font-size: .9rem; margin: .2rem 0 0; }
+.actions { display: flex; gap: .8rem; align-items: center; margin-top: 1.5rem; }
+button.danger { background: var(--bad); }
+.danger-link { color: var(--bad); margin-left: auto; }

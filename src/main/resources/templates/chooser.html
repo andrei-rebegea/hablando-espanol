@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{chooser.title} + ' · ' + #{app.name}">Cine învață azi?</title></head>
+<body>
+<main>
+    <h1 th:text="#{chooser.title}">Cine învață azi?</h1>
+    <p class="muted" th:text="#{chooser.intro}">intro</p>
+    <div class="card profile-choice" th:each="p : ${profiles}">
+        <form method="post" th:action="@{/choose/{id}(id=${p.id})}">
+            <button type="submit" class="profile-name" th:text="${p.name}">Andrei</button>
+        </form>
+        <span class="muted"
+              th:text="#{chooser.target(${p.targetLevel}, ${#temporals.format(p.targetDate, 'dd.MM.yyyy')})}">Ținta</span>
+    </div>
+    <p><a class="button secondary" th:href="@{/profiles/new}" th:text="#{chooser.new}">Profil nou</a></p>
+</main>
+</body>
+</html>
