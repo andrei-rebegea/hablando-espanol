@@ -1,0 +1,951 @@
+# Verb catalog of the conjugation engine.
+#
+# Written for this project from general Spanish grammar (Castilian norm, 2010 RAE orthography).
+# Each key is an infinitive without the reflexive -se. A verb with no attributes is a known regular verb.
+# Pronominal verbs (levantarse) are looked up by their base (levantar).
+#
+# Attributes (all optional):
+#   model:       verb whose forms are copied with a prefix (mantener: tener)
+#   stem:        radical change: e>ie | o>ue | e>i | u>ue | i>ie
+#   class:       zco (conocer) | ducir (conducir) | uir (construir)
+#   accent:      true if the stressed stem i/u takes a written accent (enviar: envío)
+#   yo:          irregular yo form of the present indicative (tener: tengo)
+#   subjunctive: present subjunctive stem when it is not the yo form minus -o (saber: sep)
+#   preterite:   strong preterite stem (tener: tuv)
+#   imperfect:   imperfect indicative stem (ver: ve)
+#   future:      future / conditional stem (tener: tendr)
+#   participle:  irregular past participle (hacer: hecho)
+#   gerund:      irregular gerund (ir: yendo)
+#   imperative:  irregular affirmative tú imperative (tener: ten)
+#   forms:       explicit forms by tense, 6 entries in person order (yo, tú, él, nosotros, vosotros, ellos);
+#                ~ keeps the generated form. Tense names as in the Tense enum, lower case.
+
+# --- Fully irregular and auxiliary verbs ---------------------------------------------------------------------
+
+haber:
+  preterite: hub
+  future: habr
+  subjunctive: hay
+  imperative: he
+  forms:
+    present_indicative: [he, has, ha, hemos, habéis, han]
+
+ser:
+  subjunctive: se
+  imperative: sé
+  forms:
+    present_indicative: [soy, eres, es, somos, sois, son]
+    imperfect: [era, eras, era, éramos, erais, eran]
+    preterite: [fui, fuiste, fue, fuimos, fuisteis, fueron]
+
+ir:
+  subjunctive: vay
+  gerund: yendo
+  imperative: ve
+  forms:
+    present_indicative: [voy, vas, va, vamos, vais, van]
+    imperfect: [iba, ibas, iba, íbamos, ibais, iban]
+    preterite: [fui, fuiste, fue, fuimos, fuisteis, fueron]
+    imperative_affirmative: [~, ~, ~, vamos, ~, ~]
+
+estar:
+  preterite: estuv
+  imperative: está
+  forms:
+    present_indicative: [estoy, estás, está, estamos, estáis, están]
+    present_subjunctive: [esté, estés, esté, estemos, estéis, estén]
+
+dar:
+  yo: doy
+  forms:
+    preterite: [di, diste, dio, dimos, disteis, dieron]
+    present_subjunctive: [dé, ~, dé, ~, ~, ~]
+
+ver:
+  yo: veo
+  imperfect: ve
+  participle: visto
+
+saber:
+  yo: sé
+  subjunctive: sep
+  preterite: sup
+  future: sabr
+
+caber:
+  yo: quepo
+  preterite: cup
+  future: cabr
+
+poder:
+  stem: o>ue
+  preterite: pud
+  future: podr
+  gerund: pudiendo
+
+querer:
+  stem: e>ie
+  preterite: quis
+  future: querr
+
+tener:
+  stem: e>ie
+  yo: tengo
+  preterite: tuv
+  future: tendr
+  imperative: ten
+
+venir:
+  stem: e>ie
+  yo: vengo
+  preterite: vin
+  future: vendr
+  imperative: ven
+
+poner:
+  yo: pongo
+  preterite: pus
+  future: pondr
+  participle: puesto
+  imperative: pon
+
+salir:
+  yo: salgo
+  future: saldr
+  imperative: sal
+
+valer:
+  yo: valgo
+  future: valdr
+
+hacer:
+  yo: hago
+  preterite: hic
+  future: har
+  participle: hecho
+  imperative: haz
+
+decir:
+  stem: e>i
+  yo: digo
+  preterite: dij
+  future: dir
+  participle: dicho
+  imperative: di
+
+traer:
+  yo: traigo
+  preterite: traj
+
+caer:
+  yo: caigo
+
+oír:
+  yo: oigo
+  forms:
+    present_indicative: [oigo, oyes, oye, oímos, oís, oyen]
+
+andar:
+  preterite: anduv
+
+# --- Regular verbs ---------------------------------------------------------------------------------------------
+
+hablar:
+comer:
+vivir:
+levantar:
+sentar:
+  stem: e>ie
+escribir:
+  participle: escrito
+
+# --- Stem-changing verbs ---------------------------------------------------------------------------------------
+
+pensar:
+  stem: e>ie
+dormir:
+  stem: o>ue
+jugar:
+  stem: u>ue
+pedir:
+  stem: e>i
+seguir:
+  stem: e>i
+sentir:
+  stem: e>ie
+reír:
+  stem: e>i
+  accent: true
+
+# --- Spelling changes ------------------------------------------------------------------------------------------
+
+buscar:
+llegar:
+empezar:
+  stem: e>ie
+averiguar:
+coger:
+leer:
+fiar:
+  accent: true
+
+# --- Accent shift ----------------------------------------------------------------------------------------------
+
+enviar:
+  accent: true
+actuar:
+  accent: true
+reunir:
+  accent: true
+prohibir:
+  accent: true
+
+# --- Families --------------------------------------------------------------------------------------------------
+
+conocer:
+  class: zco
+conducir:
+  class: ducir
+construir:
+  class: uir
+huir:
+  class: uir
+
+# --- Pronominal verbs used in tests (looked up by their base) --------------------------------------------------
+
+vestir:
+  stem: e>i
+acostar:
+  stem: o>ue
+divertir:
+  stem: e>ie
+duchar:
+despertar:
+  stem: e>ie
+quedar:
+llamar:
+
+# --- Verbs built on a model (prefix + model) -------------------------------------------------------------------
+
+mantener:
+  model: tener
+obtener:
+  model: tener
+entretener:
+  model: tener
+detener:
+  model: tener
+contener:
+  model: tener
+convenir:
+  model: venir
+componer:
+  model: poner
+exponer:
+  model: poner
+oponer:
+  model: poner
+proponer:
+  model: poner
+suponer:
+  model: poner
+deshacer:
+  model: hacer
+satisfacer:
+  model: hacer
+predecir:
+  model: decir
+  future: predecir
+  imperative: predice
+bendecir:
+  model: decir
+  future: bendecir
+  imperative: bendice
+  participle: bendecido
+prever:
+  model: ver
+atraer:
+  model: traer
+devolver:
+  model: volver
+describir:
+  model: escribir
+descubrir:
+  model: cubrir
+sonreír:
+  model: reír
+freír:
+  model: reír
+  participle: frito
+
+# --- Irregular participles -------------------------------------------------------------------------------------
+
+abrir:
+  participle: abierto
+cubrir:
+  participle: cubierto
+romper:
+  participle: roto
+volver:
+  stem: o>ue
+  participle: vuelto
+resolver:
+  stem: o>ue
+  participle: resuelto
+morir:
+  stem: o>ue
+  participle: muerto
+imprimir:
+
+# --- e>i (-ir) -------------------------------------------------------------------------------------------------
+
+competir:
+  stem: e>i
+conseguir:
+  stem: e>i
+corregir:
+  stem: e>i
+derretir:
+  stem: e>i
+despedir:
+  stem: e>i
+elegir:
+  stem: e>i
+medir:
+  stem: e>i
+perseguir:
+  stem: e>i
+proseguir:
+  stem: e>i
+regir:
+  stem: e>i
+reñir:
+  stem: e>i
+repetir:
+  stem: e>i
+servir:
+  stem: e>i
+teñir:
+  stem: e>i
+
+# --- e>ie (-ir, with e>i weak forms) ---------------------------------------------------------------------------
+
+advertir:
+  stem: e>ie
+arrepentir:
+  stem: e>ie
+consentir:
+  stem: e>ie
+convertir:
+  stem: e>ie
+herir:
+  stem: e>ie
+hervir:
+  stem: e>ie
+invertir:
+  stem: e>ie
+mentir:
+  stem: e>ie
+preferir:
+  stem: e>ie
+presentir:
+  stem: e>ie
+requerir:
+  stem: e>ie
+sugerir:
+  stem: e>ie
+
+# --- e>ie (-ar, -er) -------------------------------------------------------------------------------------------
+
+alentar:
+  stem: e>ie
+apretar:
+  stem: e>ie
+atravesar:
+  stem: e>ie
+calentar:
+  stem: e>ie
+cerrar:
+  stem: e>ie
+comenzar:
+  stem: e>ie
+confesar:
+  stem: e>ie
+errar:
+  stem: e>ie
+fregar:
+  stem: e>ie
+gobernar:
+  stem: e>ie
+helar:
+  stem: e>ie
+merendar:
+  stem: e>ie
+negar:
+  stem: e>ie
+nevar:
+  stem: e>ie
+quebrar:
+  stem: e>ie
+recomendar:
+  stem: e>ie
+regar:
+  stem: e>ie
+tropezar:
+  stem: e>ie
+atender:
+  stem: e>ie
+defender:
+  stem: e>ie
+descender:
+  stem: e>ie
+encender:
+  stem: e>ie
+entender:
+  stem: e>ie
+extender:
+  stem: e>ie
+perder:
+  stem: e>ie
+
+# --- o>ue (-ar, -er) -------------------------------------------------------------------------------------------
+
+acordar:
+  stem: o>ue
+agorar:
+  stem: o>ue
+almorzar:
+  stem: o>ue
+apostar:
+  stem: o>ue
+aprobar:
+  stem: o>ue
+colgar:
+  stem: o>ue
+contar:
+  stem: o>ue
+costar:
+  stem: o>ue
+demostrar:
+  stem: o>ue
+encontrar:
+  stem: o>ue
+mostrar:
+  stem: o>ue
+probar:
+  stem: o>ue
+recordar:
+  stem: o>ue
+renovar:
+  stem: o>ue
+rogar:
+  stem: o>ue
+sonar:
+  stem: o>ue
+soñar:
+  stem: o>ue
+volar:
+  stem: o>ue
+doler:
+  stem: o>ue
+llover:
+  stem: o>ue
+morder:
+  stem: o>ue
+mover:
+  stem: o>ue
+oler:
+  stem: o>ue
+soler:
+  stem: o>ue
+torcer:
+  stem: o>ue
+
+# --- Accent shift (-iar, -uar, -ehusar) ------------------------------------------------------------------------
+
+confiar:
+  accent: true
+continuar:
+  accent: true
+criar:
+  accent: true
+efectuar:
+  accent: true
+esquiar:
+  accent: true
+graduar:
+  accent: true
+guiar:
+  accent: true
+rehusar:
+  accent: true
+situar:
+  accent: true
+vaciar:
+  accent: true
+variar:
+  accent: true
+
+# --- -zco and -ducir -------------------------------------------------------------------------------------------
+
+acontecer:
+  class: zco
+agradecer:
+  class: zco
+amanecer:
+  class: zco
+aparecer:
+  class: zco
+crecer:
+  class: zco
+desagradecer:
+  class: zco
+desaparecer:
+  class: zco
+enflaquecer:
+  class: zco
+enriquecer:
+  class: zco
+envejecer:
+  class: zco
+establecer:
+  class: zco
+florecer:
+  class: zco
+fortalecer:
+  class: zco
+merecer:
+  class: zco
+nacer:
+  class: zco
+obedecer:
+  class: zco
+ofrecer:
+  class: zco
+padecer:
+  class: zco
+parecer:
+  class: zco
+permanecer:
+  class: zco
+pertenecer:
+  class: zco
+reconocer:
+  class: zco
+renacer:
+  class: zco
+yacer:
+  class: zco
+  imperative: yace
+inducir:
+  class: ducir
+introducir:
+  class: ducir
+producir:
+  class: ducir
+reducir:
+  class: ducir
+traducir:
+  class: ducir
+
+# --- -uir ------------------------------------------------------------------------------------------------------
+
+argüir:
+  class: uir
+constituir:
+  class: uir
+contribuir:
+  class: uir
+destruir:
+  class: uir
+disminuir:
+  class: uir
+distribuir:
+  class: uir
+incluir:
+  class: uir
+influir:
+  class: uir
+redargüir:
+  class: uir
+sustituir:
+  class: uir
+
+# --- Regular verbs (frequent verbs, incl. bases of pronominal verbs such as jactar for jactarse) ------------
+
+abandonar:
+abordar:
+abortar:
+abrazar:
+aburrir:
+abusar:
+acabar:
+acampar:
+aceptar:
+acercar:
+acompañar:
+aconsejar:
+acortar:
+acostumbrar:
+adivinar:
+admirar:
+admitir:
+adorar:
+adornar:
+afeitar:
+afirmar:
+afligir:
+agradar:
+aguantar:
+ahorcar:
+ahorrar:
+alcanzar:
+alegrar:
+aliviar:
+alquilar:
+amar:
+amenazar:
+anhelar:
+anunciar:
+apagar:
+aplaudir:
+aplicar:
+apoyar:
+apreciar:
+aprender:
+arreglar:
+arrojar:
+asistir:
+asociar:
+aspirar:
+asustar:
+atacar:
+atrever:
+aumentar:
+avanzar:
+avisar:
+ayudar:
+añadir:
+bailar:
+bajar:
+barrer:
+batir:
+bautizar:
+bañar:
+beber:
+besar:
+bordar:
+borrar:
+brillar:
+brindar:
+broncear:
+bucear:
+burlar:
+calcular:
+callar:
+calmar:
+cambiar:
+caminar:
+cancelar:
+cansar:
+cantar:
+caracterizar:
+cargar:
+casar:
+castigar:
+causar:
+cazar:
+celebrar:
+cenar:
+censurar:
+cepillar:
+cesar:
+charlar:
+chismear:
+chocar:
+civilizar:
+clarificar:
+clasificar:
+cobrar:
+cocinar:
+colocar:
+colonizar:
+combatir:
+compartir:
+comprar:
+comprender:
+comunicar:
+condenar:
+confirmar:
+confiscar:
+conjugar:
+conquistar:
+conservar:
+consistir:
+consumir:
+contaminar:
+contestar:
+controlar:
+convencer:
+conversar:
+convidar:
+copiar:
+correr:
+cortar:
+coser:
+crear:
+creer:
+criticar:
+crucificar:
+cruzar:
+cuidar:
+culpar:
+cultivar:
+cumplir:
+curar:
+deber:
+decidir:
+declarar:
+decorar:
+dedicar:
+dejar:
+depender:
+depositar:
+deprimir:
+desagradar:
+desarrollar:
+desayunar:
+descansar:
+desear:
+detestar:
+devorar:
+dibujar:
+dirigir:
+discutir:
+diseñar:
+disfrutar:
+disgustar:
+distinguir:
+divorciar:
+doblar:
+dudar:
+durar:
+echar:
+educar:
+ejercer:
+eliminar:
+emborrachar:
+emigrar:
+emplear:
+enamorar:
+encantar:
+enchufar:
+enfadar:
+enfermar:
+engañar:
+enojar:
+enseñar:
+ensuciar:
+enterar:
+entrar:
+entregar:
+entrevistar:
+entusiasmar:
+equivocar:
+escoger:
+esconder:
+escuchar:
+esperar:
+estimar:
+estudiar:
+evacuar:
+evitar:
+exhibir:
+exigir:
+explicar:
+explorar:
+explotar:
+exportar:
+expresar:
+extinguir:
+fabricar:
+faltar:
+fascinar:
+felicitar:
+fijar:
+fingir:
+firmar:
+formar:
+fumar:
+funcionar:
+ganar:
+gastar:
+generalizar:
+glorificar:
+gritar:
+gruñir:
+guardar:
+gustar:
+hallar:
+heredar:
+hundir:
+ilustrar:
+importar:
+indicar:
+informar:
+iniciar:
+inmigrar:
+insistir:
+instalar:
+insultar:
+intentar:
+interesar:
+interpretar:
+invadir:
+inventar:
+investigar:
+invitar:
+invocar:
+jactar:
+juntar:
+jurar:
+ladrar:
+lamentar:
+lanzar:
+lastimar:
+lavar:
+legalizar:
+limpiar:
+llenar:
+llevar:
+llorar:
+lograr:
+luchar:
+madurar:
+mandar:
+manejar:
+maquillar:
+marcar:
+masticar:
+matar:
+matricular:
+meter:
+mezclar:
+mirar:
+modificar:
+molestar:
+montar:
+mudar:
+nadar:
+navegar:
+necesitar:
+negociar:
+notar:
+obligar:
+ocurrir:
+odiar:
+ofender:
+olvidar:
+organizar:
+pagar:
+parar:
+participar:
+partir:
+pasar:
+patinar:
+pegar:
+peinar:
+pelear:
+perdonar:
+permitir:
+pesar:
+pescar:
+picar:
+pintar:
+planchar:
+plantar:
+platicar:
+practicar:
+preguntar:
+preparar:
+presentar:
+preservar:
+prometer:
+proteger:
+protestar:
+provocar:
+publicar:
+purificar:
+quejar:
+quemar:
+quitar:
+realizar:
+rechazar:
+recibir:
+reciclar:
+recoger:
+regalar:
+regatear:
+registrar:
+regresar:
+regular:
+reinar:
+renunciar:
+reparar:
+repasar:
+replicar:
+reportar:
+reservar:
+respetar:
+respirar:
+responder:
+resultar:
+revelar:
+rezar:
+robar:
+sacar:
+sacrificar:
+sacudir:
+saltar:
+saludar:
+salvar:
+satirizar:
+secar:
+señalar:
+significar:
+simbolizar:
+sobrevivir:
+soportar:
+sorprender:
+subir:
+suceder:
+sufrir:
+surgir:
+suspirar:
+tapar:
+tardar:
+tañer:
+temer:
+terminar:
+tirar:
+tocar:
+tomar:
+toser:
+trabajar:
+tragar:
+tratar:
+triunfar:
+ubicar:
+unir:
+untar:
+usar:
+utilizar:
+vencer:
+vender:
+verificar:
+viajar:
+violar:
+visitar:
+vomitar:
+votar:
+zambullir:

@@ -1,0 +1,17 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Third-party copyrighted material: kept locally only, never committed.
+# Reference verb data (Jehle, CC BY-NC-SA 3.0): fetch with scripts/fetch-reference-data.sh
+src/test/resources/reference/jehle/
+# OpenSpec skills (MIT, Fission AI): regenerate with `openspec init --tools claude --scope project`
+.agents/
+.claude/skills/
