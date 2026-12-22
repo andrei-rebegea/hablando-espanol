@@ -34,3 +34,12 @@ label.checkbox { display: flex; gap: .5rem; align-items: center; font-weight: 60
 .actions { display: flex; gap: .8rem; align-items: center; margin-top: 1.5rem; }
 button.danger { background: var(--bad); }
 .danger-link { color: var(--bad); margin-left: auto; }
+.answered { padding-left: 1.4rem; }
+.answer { margin: .4rem 0; }
+.answer .feedback { display: block; font-size: .92rem; }
+.answer.correct .feedback { color: var(--ok); }
+.answer.accent_only .feedback, .answer.other_form .feedback { color: var(--warn); }
+.answer.wrong .feedback { color: var(--bad); }
+.prompt.big { font-size: 1.25rem; }
+.prompt input { width: 12rem; display: inline-block; }
+.summary ul { list-style: none; padding: 0; }

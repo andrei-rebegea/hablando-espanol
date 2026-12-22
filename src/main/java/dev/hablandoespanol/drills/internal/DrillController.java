@@ -1,0 +1,75 @@
+package dev.hablandoespanol.drills.internal;
+
+import dev.hablandoespanol.curriculum.Curriculum;
+import dev.hablandoespanol.curriculum.Lesson;
+import dev.hablandoespanol.profile.CurrentProfile;
+import dev.hablandoespanol.profile.Profile;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
+
+/**
+ * The drill page of a lesson. Answers are posted with htmx, which swaps the drill block in place; without
+ * JavaScript the form posts normally and the page is shown again.
+ */
+@Controller
+class DrillController {
+
+    private final Curriculum curriculum;
+    private final CurrentProfile current;
+    private final DrillAttempts attempts;
+    private final DrillService drills;
+
+    DrillController(Curriculum curriculum, CurrentProfile current, DrillAttempts attempts, DrillService drills) {
+        this.curriculum = curriculum;
+        this.current = current;
+        this.attempts = attempts;
+        this.drills = drills;
+    }
+
+    @GetMapping("/lessons/{lessonId}/drill")
+    String drill(@PathVariable String lessonId, @RequestParam(defaultValue = "false") boolean again, Model model) {
+        Lesson lesson = lesson(lessonId);
+        Profile profile = current.require();
+        DrillAttempt attempt = attempts.find(lessonId, profile.id())
+                .filter(a -> !again && !a.finished())
+                .orElseGet(() -> {
+                    DrillAttempt started = drills.start(lesson, profile);
+                    attempts.store(started);
+                    return started;
+                });
+        return show(model, lesson, attempt, "drills/drill");
+    }
+
+    @PostMapping("/lessons/{lessonId}/drill/answer")
+    String answer(@PathVariable String lessonId, @RequestParam(defaultValue = "") String answer,
+                  @RequestHeader(name = "HX-Request", required = false) String htmx, Model model) {
+        Lesson lesson = lesson(lessonId);
+        Profile profile = current.require();
+        var attempt = attempts.find(lessonId, profile.id()).filter(a -> !a.finished());
+        if (attempt.isEmpty()) {
+            return "redirect:/lessons/" + lessonId + "/drill";
+        }
+        drills.answer(attempt.get(), answer);
+        if (htmx == null) {
+            return "redirect:/lessons/" + lessonId + "/drill";
+        }
+        return show(model, lesson, attempt.get(), "drills/drill :: drill");
+    }
+
+    private Lesson lesson(String id) {
+        return curriculum.lesson(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    private static String show(Model model, Lesson lesson, DrillAttempt attempt, String view) {
+        model.addAttribute("lesson", lesson);
+        model.addAttribute("attempt", attempt);
+        return view;
+    }
+}

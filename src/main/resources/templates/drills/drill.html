@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="${lesson.title} + ' · ' + #{app.name}">Lecție</title></head>
+<body>
+<main>
+    <p class="muted"><a th:href="@{/lessons}" th:text="#{drill.back}">Înapoi la lecții</a></p>
+    <h1 th:text="${lesson.title}">Lecție</h1>
+    <p class="muted" th:text="#{drill.intro}">intro</p>
+
+    <div id="drill" th:fragment="drill">
+        <ol class="answered">
+            <li th:each="a : ${attempt.answered()}" th:class="'answer ' + ${#strings.toLowerCase(a.result.outcome)}">
+                <span class="prompt">
+                    <span th:text="${a.item.cue}">Ayer</span>
+                    (<span th:text="${a.item.pronoun}">vosotros</span>)
+                    <strong th:text="${a.result.answer}">fuisteis</strong>
+                    (<span th:text="${a.item.verb}">ir</span>)
+                </span>
+                <span class="feedback" th:if="${a.result.missingPronoun != null}"
+                      th:text="#{drill.feedback.missingPronoun(${a.result.missingPronoun}, ${a.result.expected})}">pronume</span>
+                <span class="feedback" th:if="${a.result.missingPronoun == null}" th:switch="${a.result.outcome.name()}">
+                    <span th:case="'CORRECT'" th:text="#{drill.feedback.correct}">Corect</span>
+                    <span th:case="'ACCENT_ONLY'" th:text="#{drill.feedback.accentOnly(${a.result.expected})}">accent</span>
+                    <span th:case="'OTHER_FORM'"
+                          th:text="#{drill.feedback.otherForm(${a.result.answer}, ${a.result.otherPerson.label()}, ${a.result.otherTense.spanishName()}, ${a.result.expected})}">altă formă</span>
+                    <span th:case="*" th:text="#{drill.feedback.wrong(${a.result.expected})}">greșit</span>
+                </span>
+            </li>
+        </ol>
+
+        <form th:unless="${attempt.finished()}" class="card item" method="post"
+              th:action="@{/lessons/{id}/drill/answer(id=${lesson.id})}"
+              th:attr="hx-post=@{/lessons/{id}/drill/answer(id=${lesson.id})}" hx-target="#drill" hx-swap="outerHTML">
+            <p class="muted"
+               th:text="#{drill.position(${attempt.current().number}, ${attempt.drill().items().size()}, ${attempt.current().tenseName})}">1 din 15</p>
+            <p class="prompt big">
+                <span th:text="${attempt.current().cue}">Ayer</span>
+                (<span th:text="${attempt.current().pronoun}">vosotros</span>)
+                <input type="text" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false"
+                       autofocus th:attr="aria-label=#{drill.answer}">
+                (<span th:text="${attempt.current().verb}">ir</span>)
+            </p>
+            <button type="submit" th:text="#{drill.check}">Verifică</button>
+        </form>
+
+        <section th:if="${attempt.finished()}" class="card summary">
+            <h2 th:text="#{drill.summary.title}">Gata!</h2>
+            <ul>
+                <li class="ok" th:text="#{drill.summary.correct(${attempt.correct()})}">corecte</li>
+                <li class="warn" th:text="#{drill.summary.accentOnly(${attempt.accentOnly()})}">accente</li>
+                <li class="warn" th:text="#{drill.summary.otherForm(${attempt.otherForm()})}">alte forme</li>
+                <li class="bad" th:text="#{drill.summary.wrong(${attempt.wrong()})}">greșite</li>
+            </ul>
+            <p class="actions">
+                <a class="button" th:href="@{/lessons}" th:text="#{drill.summary.next}">Lecțiile</a>
+                <a class="button secondary" th:href="@{/lessons/{id}/drill(id=${lesson.id}, again=true)}"
+                   th:text="#{drill.summary.again}">Repetă</a>
+            </p>
+        </section>
+    </div>
+</main>
+</body>
+</html>

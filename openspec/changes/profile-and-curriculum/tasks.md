@@ -29,7 +29,7 @@
 
 - [x] 5.1 Implement drill generation (items, cues, Castilian filter, seeded randomness); verify the "Items follow the lesson", "Castilian option off", "Castilian option on" and "Two attempts" scenarios
 - [x] 5.2 Implement answer checking with the four classifications and the missing-pronoun case; verify the "Correct answer", "Missing accent mark", "Another person of the same verb", "Both imperfect subjunctive forms", "Wrong answer" and "Missing reflexive pronoun" scenarios
-- [ ] 5.3 Build the drill page (htmx answers, in-place feedback, final summary) with the attempt in the session, publishing `AnswerChecked` and `DrillFinished`; verify the "Drill summary" scenario with MockMvc and a Modulith event test
+- [x] 5.3 Build the drill page (htmx answers, in-place feedback, final summary) with the attempt in the session, publishing `AnswerChecked` and `DrillFinished`; verify the "Drill summary" scenario with MockMvc and a Modulith event test
 
 ## 6. Learning progress
 
