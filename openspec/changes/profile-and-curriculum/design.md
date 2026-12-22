@@ -30,7 +30,7 @@ Constraints:
   web ---------> profile, curriculum, progress      (lessons page, chooser, layout)
   drills ------> curriculum, conjugation, profile   (publishes AnswerChecked, DrillFinished)
   progress ----> curriculum, dele, profile          (listens to drills and ProfileDeleted)
-  curriculum --> conjugation, dele
+  curriculum --> conjugation, dele, profile (only the CefrLevel enum)
   profile, dele, conjugation: no dependencies on other modules
 
   No cycles: curriculum never asks progress; it is given the finished lessons.
@@ -38,7 +38,7 @@ Constraints:
 
 - `profile`: profiles, validation, `CurrentProfile`. Publishes `ProfileDeleted`.
 - `dele`: loads and validates `dele/dele-structure.yaml`; pass rule; task lookup.
-- `curriculum`: loads `curriculum/a2-b1.yaml`, validates it against `conjugation` and `dele`, and answers "starting point" and "next lesson" as pure functions of a level and a set of finished lesson ids passed in by the caller.
+- `curriculum`: loads `curriculum/a2-b1.yaml`, validates it against `conjugation` and `dele` (it uses `profile` only for the `CefrLevel` enum), and answers "starting point" and "next lesson" as pure functions of a level and a set of finished lesson ids passed in by the caller.
 - `drills`: generates drills, checks answers with the engine, keeps the attempt in the HTTP session, publishes `AnswerChecked` and `DrillFinished`.
 - `progress`: stores sessions and answers (listening to the events above and to `ProfileDeleted`), computes the statistics, and offers a query for a profile's finished lesson ids.
 - `web`: shared layout, the request interceptor, the chooser and the lessons page, which combines `progress` (finished lessons) and `curriculum` (next lesson). Other pages live in the module that owns their data (`profile`: create and edit; `drills`: the drill; `progress`: statistics).

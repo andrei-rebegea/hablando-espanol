@@ -21,9 +21,9 @@
 
 ## 4. Curriculum
 
-- [ ] 4.1 Implement the `curriculum` module model, YAML loader and startup validation against the conjugation catalog and the DELE task ids; verify the "Unknown verb" and "Unknown DELE task" scenarios with test fixtures
-- [ ] 4.2 Write `curriculum/a2-b1.yaml` (ordered A2 and B1 lessons following the Plan Curricular order, Romanian titles) and the tense cue table; verify the "Lesson sequence", "A lesson's tags", "Coverage check" and "Plural persons include vosotros" scenarios against the real file
-- [ ] 4.3 Implement starting point, next lesson and level-completed logic as pure functions of a level and finished lesson ids; verify the "A2 learner", "B1 learner", "Level without content", "Next lesson after two finished" and "Repeating a past lesson" scenarios
+- [x] 4.1 Implement the `curriculum` module model, YAML loader and startup validation against the conjugation catalog and the DELE task ids; verify the "Unknown verb" and "Unknown DELE task" scenarios with test fixtures
+- [x] 4.2 Write `curriculum/a2-b1.yaml` (ordered A2 and B1 lessons following the Plan Curricular order, Romanian titles) and the tense cue table; verify the "Lesson sequence", "A lesson's tags", "Coverage check" and "Plural persons include vosotros" scenarios against the real file
+- [x] 4.3 Implement starting point, next lesson and level-completed logic as pure functions of a level and finished lesson ids; verify the "A2 learner", "B1 learner", "Level without content", "Next lesson after two finished" and "Repeating a past lesson" scenarios
 
 ## 5. Conjugation drills
 

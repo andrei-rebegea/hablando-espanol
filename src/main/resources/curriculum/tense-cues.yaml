@@ -1,0 +1,14 @@
+# Spanish time and context markers that introduce a sentence in a tense, so that drill items read like the
+# start of a real sentence without an LLM: "Ayer (vosotros) ___ (ir) al cine."
+# Written for this project. Current everyday usage in Spain (pretérito perfecto for today / this week).
+
+present_indicative: ["Todos los días", "Normalmente", "Los lunes", "Ahora", "Casi siempre"]
+present_perfect: ["Hoy", "Esta mañana", "Esta semana", "Este año", "Nunca", "Ya"]
+preterite: ["Ayer", "Anoche", "La semana pasada", "El verano pasado", "En 2019", "Hace dos años"]
+imperfect: ["De pequeño", "Antes", "Cuando era niño", "Todos los veranos", "En aquella época"]
+pluperfect: ["Cuando llegamos,", "Antes de eso", "Aquel día ya", "Cuando me llamaste,"]
+future: ["Mañana", "El año que viene", "Dentro de dos días", "El próximo verano", "Algún día"]
+conditional: ["En tu lugar", "Con más tiempo", "Con más dinero", "Si pudiera elegir,"]
+present_subjunctive: ["Quiero que", "Es importante que", "Ojalá", "Cuando", "No creo que", "Espero que"]
+imperative_affirmative: ["¡Venga!", "Por favor,", "Ahora mismo:", "¡Vamos!"]
+imperative_negative: ["¡Cuidado!", "Por favor,", "Nunca más:", "Hoy"]

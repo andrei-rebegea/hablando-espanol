@@ -1,0 +1,235 @@
+# Fixed lesson skeleton from A2 to B1, written for this project.
+#
+# The order follows the progression of the Instituto Cervantes Plan Curricular inventories for A2 and B1
+# (present tense first, then the past tenses, the future and conditional, the imperative and the present
+# subjunctive), in our own words. Each lesson lasts 30 minutes.
+#
+# Today every lesson is a conjugation drill, so it practises language use as DELE tests it in the gap-filling
+# reading tasks (B1.P1.T5, B2.P1.T4): skill "reading". Later changes add listening, speaking and writing
+# content to the same skeleton.
+#
+# Persons: "all" (the imperative leaves out "yo") or a list of yo, tu, el, nosotros, vosotros, ellos.
+# A lesson with plural persons always includes vosotros.
+
+defaults:
+  minutes: 30
+  skill: reading
+  dele: [B1.P1.T5, B2.P1.T4]
+
+levels:
+
+  A2:
+    - id: a2-01
+      title: "Prezentul verbelor regulate: -ar, -er, -ir"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [hablar, trabajar, estudiar, comer, beber, aprender, vivir, escribir]
+    - id: a2-02
+      title: "Prezentul lui ser, estar, tener și ir"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [ser, estar, tener, ir]
+    - id: a2-03
+      title: "Prezentul cu e > ie: pienso, quiero, empiezo"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [pensar, querer, empezar, cerrar, preferir, entender, perder]
+    - id: a2-04
+      title: "Prezentul cu o > ue și u > ue: puedo, vuelvo, juego"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [poder, volver, dormir, encontrar, contar, recordar, jugar]
+    - id: a2-05
+      title: "Prezentul cu e > i: pido, sigo, elijo"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [pedir, servir, repetir, seguir, elegir]
+    - id: a2-06
+      title: "Prezentul cu „yo” neregulat: hago, pongo, salgo, conozco"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [hacer, poner, salir, traer, saber, conocer, dar, ver, conducir]
+    - id: a2-07
+      title: "Prezentul lui decir, venir, oír și construir"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [decir, venir, oír, construir]
+    - id: a2-08
+      title: "Rutina zilnică: verbe reflexive la prezent"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [levantarse, despertarse, ducharse, vestirse, acostarse, llamarse]
+    - id: a2-09
+      title: "Recapitulare: prezentul"
+      grammar: [{tense: present_indicative, persons: all}]
+      verbs: [ser, ir, hacer, tener, poder, pedir, conocer, levantarse]
+    - id: a2-10
+      title: "Perfectul compus: he hablado, has comido"
+      grammar: [{tense: present_perfect, persons: all}]
+      verbs: [hablar, comer, vivir, trabajar, viajar, comprar]
+    - id: a2-11
+      title: "Perfectul compus cu participii neregulate: hecho, dicho, visto"
+      grammar: [{tense: present_perfect, persons: all}]
+      verbs: [hacer, decir, ver, escribir, poner, volver, abrir, romper]
+    - id: a2-12
+      title: "Perfectul compus cu verbe reflexive: me he levantado"
+      grammar: [{tense: present_perfect, persons: all}]
+      verbs: [levantarse, ducharse, quedarse, divertirse, acostarse]
+    - id: a2-13
+      title: "Pretérito indefinido regulat: hablé, comí, viví"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [hablar, trabajar, comer, beber, vivir, escribir, salir]
+    - id: a2-14
+      title: "Indefinido cu schimbări de scriere: llegué, busqué, leyó"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [llegar, buscar, pagar, empezar, tocar, leer, oír, creer]
+    - id: a2-15
+      title: "Indefinido: ser, ir, estar, tener"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [ser, ir, estar, tener]
+    - id: a2-16
+      title: "Indefinido neregulat: hice, pude, puse, quise, vine, supe"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [hacer, poder, poner, querer, venir, saber]
+    - id: a2-17
+      title: "Indefinido neregulat: dije, traje, conduje, di, vi"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [decir, traer, conducir, traducir, dar, ver]
+    - id: a2-18
+      title: "Indefinido cu e > i și o > u: pidió, durmió"
+      grammar: [{tense: preterite, persons: all}]
+      verbs: [pedir, servir, repetir, sentir, preferir, dormir, morir]
+    - id: a2-19
+      title: "Hoy he ido, ayer fui: perfect compus sau indefinido"
+      grammar:
+        - {tense: present_perfect, persons: all}
+        - {tense: preterite, persons: all}
+      verbs: [hacer, ir, ver, estar, comer, viajar]
+    - id: a2-20
+      title: "Imperfectul regulat: hablaba, comía"
+      grammar: [{tense: imperfect, persons: all}]
+      verbs: [hablar, jugar, comer, vivir, tener, querer]
+    - id: a2-21
+      title: "Imperfectul lui ser, ir și ver"
+      grammar: [{tense: imperfect, persons: all}]
+      verbs: [ser, ir, ver]
+    - id: a2-22
+      title: "Povestim: indefinido sau imperfect"
+      grammar:
+        - {tense: imperfect, persons: all}
+        - {tense: preterite, persons: all}
+      verbs: [estar, ser, tener, hacer, ir, llegar, ver]
+    - id: a2-23
+      title: "Imperativul afirmativ: habla, hablad"
+      grammar: [{tense: imperative_affirmative, persons: [tu, vosotros, el, ellos]}]
+      verbs: [hablar, comer, escribir, abrir, mirar, escuchar]
+    - id: a2-24
+      title: "Imperativul afirmativ neregulat: haz, pon, sal, ven, di, ve"
+      grammar: [{tense: imperative_affirmative, persons: [tu, vosotros, el, ellos]}]
+      verbs: [hacer, poner, salir, tener, venir, decir, ir, ser]
+    - id: a2-25
+      title: "Imperativul cu pronume: siéntate, sentaos"
+      grammar: [{tense: imperative_affirmative, persons: [tu, vosotros, el, ellos]}]
+      verbs: [levantarse, sentarse, ducharse, quedarse, ponerse, irse]
+    - id: a2-26
+      title: "Viitorul simplu regulat: hablaré, comeré"
+      grammar: [{tense: future, persons: all}]
+      verbs: [hablar, comer, vivir, viajar, estudiar, llegar]
+    - id: a2-27
+      title: "Recapitulare A2: trecutul"
+      grammar:
+        - {tense: present_perfect, persons: all}
+        - {tense: preterite, persons: all}
+        - {tense: imperfect, persons: all}
+      verbs: [ser, ir, hacer, tener, estar, ver, decir]
+
+  B1:
+    - id: b1-01
+      title: "Viitorul neregulat: tendré, podré, haré, diré"
+      grammar: [{tense: future, persons: all}]
+      verbs: [tener, poder, saber, hacer, decir, poner, salir, venir, querer]
+    - id: b1-02
+      title: "Condiționalul: me gustaría, podría, haría"
+      grammar: [{tense: conditional, persons: all}]
+      verbs: [poder, deber, querer, tener, hacer, decir, ir, vivir]
+    - id: b1-03
+      title: "Mai mult ca perfectul: había llegado"
+      grammar: [{tense: pluperfect, persons: all}]
+      verbs: [llegar, salir, ver, hacer, decir, volver, escribir]
+    - id: b1-04
+      title: "Povestirea la trecut: indefinido, imperfect și mai mult ca perfect"
+      grammar:
+        - {tense: preterite, persons: all}
+        - {tense: imperfect, persons: all}
+        - {tense: pluperfect, persons: all}
+      verbs: [estar, ser, ir, tener, ver, decir, empezar]
+    - id: b1-05
+      title: "Imperativul negativ: no hables, no habléis"
+      grammar: [{tense: imperative_negative, persons: [tu, vosotros, el, ellos]}]
+      verbs: [hablar, comer, escribir, abrir, tocar, llegar]
+    - id: b1-06
+      title: "Imperativul negativ neregulat: no hagas, no pongáis, no vayas"
+      grammar: [{tense: imperative_negative, persons: [tu, vosotros, el, ellos]}]
+      verbs: [hacer, poner, salir, tener, venir, decir, ir, ser]
+    - id: b1-07
+      title: "Imperativul cu pronume, afirmativ și negativ: siéntate, no te sientes"
+      grammar:
+        - {tense: imperative_affirmative, persons: [tu, vosotros, el, ellos]}
+        - {tense: imperative_negative, persons: [tu, vosotros, el, ellos]}
+      verbs: [levantarse, sentarse, preocuparse, irse, ponerse, acostarse]
+    - id: b1-08
+      title: "Subjonctivul prezent regulat: que hable, que comas"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [hablar, trabajar, comer, aprender, vivir, escribir]
+    - id: b1-09
+      title: "Subjonctivul prezent cu „yo” neregulat: que haga, que tenga"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [hacer, tener, poner, salir, decir, venir, conocer, traer]
+    - id: b1-10
+      title: "Subjonctivul prezent cu schimbări de vocală: que pueda, que pidamos"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [pensar, querer, poder, volver, pedir, dormir, sentir, jugar]
+    - id: b1-11
+      title: "Subjonctivul prezent: ser, estar, ir, saber, dar, ver"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [ser, estar, ir, saber, dar, ver]
+    - id: b1-12
+      title: "Subjonctivul cu schimbări de scriere: que llegue, que elija"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [llegar, buscar, pagar, empezar, elegir, seguir, conducir]
+    - id: b1-13
+      title: "Quiero que vengas: subjonctivul după dorințe și sfaturi"
+      grammar: [{tense: present_subjunctive, persons: all}]
+      verbs: [venir, hacer, ir, estudiar, llamar, tener, ser]
+    - id: b1-14
+      title: "Cuando llegues: subjonctivul pentru viitor"
+      grammar:
+        - {tense: present_subjunctive, persons: all}
+        - {tense: future, persons: all}
+      verbs: [llegar, terminar, tener, poder, salir, ver]
+    - id: b1-15
+      title: "Creo que es, no creo que sea: indicativ sau subjonctiv"
+      grammar:
+        - {tense: present_indicative, persons: all}
+        - {tense: present_subjunctive, persons: all}
+      verbs: [ser, estar, tener, saber, poder, venir]
+    - id: b1-16
+      title: "Verbe reflexive în timpurile învățate"
+      grammar:
+        - {tense: present_perfect, persons: all}
+        - {tense: preterite, persons: all}
+        - {tense: present_subjunctive, persons: all}
+      verbs: [acordarse, despedirse, divertirse, quedarse, sentirse, enfadarse]
+    - id: b1-17
+      title: "Recapitulare: viitorul și condiționalul"
+      grammar:
+        - {tense: future, persons: all}
+        - {tense: conditional, persons: all}
+      verbs: [tener, poder, saber, hacer, decir, poner, salir, venir, querer]
+    - id: b1-18
+      title: "Recapitulare: toate timpurile trecutului"
+      grammar:
+        - {tense: present_perfect, persons: all}
+        - {tense: preterite, persons: all}
+        - {tense: imperfect, persons: all}
+        - {tense: pluperfect, persons: all}
+      verbs: [ser, ir, hacer, decir, poner, ver, volver]
+    - id: b1-19
+      title: "Recapitulare B1: imperativul și subjonctivul"
+      grammar:
+        - {tense: imperative_affirmative, persons: [tu, vosotros, el, ellos]}
+        - {tense: imperative_negative, persons: [tu, vosotros, el, ellos]}
+        - {tense: present_subjunctive, persons: all}
+      verbs: [hacer, decir, ir, poner, venir, salir, tener]
