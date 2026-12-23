@@ -57,16 +57,19 @@ The application SHALL look for verb forms that do not exist but follow the regul
 - **WHEN** the model leaves "Los niños dormieron toda la noche." unchanged
 - **THEN** a hint says that the form should be "durmieron"
 
-### Requirement: Sentences and mistakes saved
-Each submitted sentence SHALL be saved for the current profile with its lesson, time, correction, explanation, and the model and instructions used. Each mistake SHALL be saved with the original and corrected parts, a category, and, for verbs, the infinitive, tense and person, and with the result of the engine's check. The categories SHALL be verb form, `ser` or `estar`, tense, subjunctive, preposition, personal `a`, article or gender, pronoun, spelling, and other. Deleting a profile SHALL delete its sentences and mistakes.
-
-#### Scenario: Saved for later
-- **WHEN** a learner's sentence has a wrong tense and a missing personal `a`
-- **THEN** two mistakes are saved with that sentence, one per category
+### Requirement: Sentences saved
+Each submitted sentence SHALL be saved for the current profile with its lesson, time, correction, explanation, and the model and instructions used. Deleting a profile SHALL delete its sentences and their mistakes.
 
 #### Scenario: Profile deleted
 - **WHEN** a profile is deleted
 - **THEN** its sentences and mistakes are deleted too
+
+### Requirement: Mistakes saved by category
+Each corrected mistake SHALL be saved with the original and corrected parts, a category, the result of the engine's check and, for verbs, the infinitive, tense and person. The categories SHALL be verb form, `ser` or `estar`, tense, subjunctive, preposition, personal `a`, article or gender, pronoun, spelling, and other.
+
+#### Scenario: Two mistakes in one sentence
+- **WHEN** a learner's sentence has a wrong tense and a missing personal `a`
+- **THEN** two mistakes are saved with that sentence, one per category
 
 ### Requirement: Overview of mistakes
 A page SHALL show the current learner's mistakes: how many per category, most frequent first, and the sentences with their corrections, newest first. Choosing a category SHALL show only its sentences. Uncertain and reported corrections SHALL be left out of the counts and marked in the list.
