@@ -21,6 +21,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -30,7 +31,7 @@ import java.util.stream.Stream;
 /** Asks a local Ollama model to correct one sentence at a time, with the same instructions for every model. */
 final class OllamaCorrector {
 
-    static final String INSTRUCTIONS_VERSION = "1";
+    static final String INSTRUCTIONS_VERSION = "2";
     static final String INSTRUCTIONS = """
             You correct Spanish sentences written by adult Romanian speakers who are learning Spanish as spoken in Spain.
 
@@ -47,7 +48,6 @@ final class OllamaCorrector {
 
             Answer only with JSON.""";
 
-    private static final int CONTEXT = 4096;
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final Map<String, Object> FORMAT = format();
 
@@ -75,8 +75,9 @@ final class OllamaCorrector {
             case "high" -> ThinkOption.ThinkLevel.HIGH;
             default -> throw new IllegalArgumentException("Unknown thinking level " + thinking);
         };
-        var options = OllamaChatOptions.builder().model(model).temperature(0.0).seed(42).numCtx(CONTEXT)
-                .numPredict(3000).keepAlive("10m").format(FORMAT).thinkOption(think).build();
+        boolean high = thinking.equals("high");   // long thoughts need more room
+        var options = OllamaChatOptions.builder().model(model).temperature(0.0).seed(42)
+                .numCtx(high ? 8192 : 4096).numPredict(high ? 6000 : 3000).keepAlive("10m").format(FORMAT).thinkOption(think).build();
         long start = System.nanoTime();
         ChatResponse response = chat.call(new Prompt(List.of(new SystemMessage(INSTRUCTIONS),
                 new UserMessage(sentence)), options));
@@ -180,18 +181,42 @@ final class OllamaCorrector {
         return all == 0 ? null : Math.round(100 * gpu / all) / 100.0;
     }
 
-    private static Map<String, Object> format() {
+    /**
+     * The JSON schema of an answer. Models write the fields in the order of the schema, so the order is fixed:
+     * {@code Map.of} would change it from one run to the next, and models would not be compared fairly.
+     */
+    static Map<String, Object> format() {
         Map<String, Object> text = Map.of("type", "string");
         List<String> tenses = Stream.concat(Stream.of("NONE"), Arrays.stream(Tense.values()).map(Enum::name)).toList();
         List<String> persons = Stream.concat(Stream.of("NONE"), Arrays.stream(Person.values()).map(Enum::name)).toList();
-        Map<String, Object> change = Map.of("type", "object",
-                "properties", Map.of("from", text, "to", text, "infinitive", text,
-                        "tense", Map.of("type", "string", "enum", tenses),
-                        "person", Map.of("type", "string", "enum", persons)),
-                "required", List.of("from", "to", "infinitive", "tense", "person"));
-        return Map.of("type", "object",
-                "properties", Map.of("corrected", text, "changes", Map.of("type", "array", "items", change),
-                        "explanation", text),
-                "required", List.of("corrected", "changes", "explanation"));
+        Map<String, Object> change = new LinkedHashMap<>();
+        change.put("from", text);
+        change.put("to", text);
+        change.put("infinitive", text);
+        change.put("tense", options(tenses));
+        change.put("person", options(persons));
+        Map<String, Object> changes = new LinkedHashMap<>();
+        changes.put("type", "array");
+        changes.put("items", object(change));
+        Map<String, Object> answer = new LinkedHashMap<>();
+        answer.put("corrected", text);
+        answer.put("changes", changes);
+        answer.put("explanation", text);
+        return object(answer);
+    }
+
+    private static Map<String, Object> options(List<String> values) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("type", "string");
+        m.put("enum", values);
+        return m;
+    }
+
+    private static Map<String, Object> object(Map<String, Object> properties) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("type", "object");
+        m.put("properties", properties);
+        m.put("required", List.copyOf(properties.keySet()));
+        return m;
     }
 }

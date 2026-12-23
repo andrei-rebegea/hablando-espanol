@@ -182,6 +182,10 @@ class ScoringTest {
             assertThat(chats).as("three sentences and two warm-ups").hasValue(5);
             assertThat(requests.getLast()).contains("\"think\":false").contains("\"seed\":42").contains("Hola.")
                     .doesNotContain("\"d\"");
+            String format = requests.getLast().substring(requests.getLast().indexOf("\"format\""));
+            assertThat(format).as("same field order in every run").containsSubsequence("\"corrected\":{",
+                    "\"changes\":{", "\"from\":{", "\"to\":{", "\"infinitive\":{", "\"tense\":{",
+                    "\"person\":{", "\"explanation\":{");
             assertThat(ModelRun.read(file).setup().digest()).isEqualTo("0123456789ab");
             String report = new Report(set).markdown(ModelRun.readAll(directory));
             assertThat(report).contains("| fake:1 | off | 0/1 (0%) | 1/2 (50%) | 1 |");

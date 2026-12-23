@@ -1,0 +1,74 @@
+## Results
+
+| Model | Thinking | Fixed | Wrongly corrected | Wrong changes | Missed | Invalid | Median | Slowest | On GPU |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4:26b | high | 48/50 (96%) | 0/30 (0%) | 0 | 2 | 0 | 6.7 s | 34.8 s | 73%, 31/31 layers |
+| gemma4:12b-it-q8_0 | off | 47/50 (94%) | 0/30 (0%) | 1 | 2 | 0 | 4.0 s | 4.8 s | 92%, 49/49 layers |
+| mistral-small3.2:24b | off | 47/50 (94%) | 0/30 (0%) | 1 | 2 | 0 | 4.1 s | 7.9 s | 95%, 40/41 layers |
+| gemma4:31b | off | 49/50 (98%) | 1/30 (3%) | 0 | 1 | 0 | 7.7 s | 12.4 s | 64%, 41/61 layers |
+| gemma4:26b | off | 45/50 (90%) | 0/30 (0%) | 0 | 5 | 0 | 1.5 s | 2.3 s | 75%, 31/31 layers |
+| qwen4:35b-a3b | high | 42/50 (84%) | 0/30 (0%) | 0 | 8 | 0 | 4.0 s | 17.6 s | 38%, 42/42 layers |
+| gemma4:e2b | off | 40/50 (80%) | 2/30 (7%) | 3 | 7 | 0 | 0.6 s | 1.2 s | 41%, 36/36 layers |
+| qwen4:35b-a3b | off | 38/50 (76%) | 1/30 (3%) | 2 | 10 | 0 | 2.1 s | 3.6 s | 38%, 42/42 layers |
+| mistral-5-nano:95b-a7b | low | 30/50 (60%) | 0/30 (0%) | 2 | 18 | 0 | 3.2 s | 6.0 s | 27%, 42/42 layers |
+| mistral-5-nano:95b-a7b | high | 14/50 (28%) | 13/30 (43%) | 19 | 17 | 1 | 4.4 s | 169.6 s | 27%, 42/42 layers |
+
+## Limits
+
+| Model | Thinking | Wrongly corrected at most 1 of 30 | Fixed at least 80% | Median at most 10 s | Suitable |
+|---|---|---|---|---|---|
+| gemma4:26b | high | yes | yes | yes | yes |
+| gemma4:12b-it-q8_0 | off | yes | yes | yes | yes |
+| mistral-small3.2:24b | off | yes | yes | yes | yes |
+| gemma4:31b | off | yes | yes | yes | yes |
+| gemma4:26b | off | yes | yes | yes | yes |
+| qwen4:35b-a3b | high | yes | yes | yes | yes |
+| gemma4:e2b | off | no | yes | yes | no |
+| qwen4:35b-a3b | off | yes | no | yes | no |
+| mistral-5-nano:95b-a7b | low | yes | no | yes | no |
+| mistral-5-nano:95b-a7b | high | no | no | yes | no |
+
+## Fixed by category (wrong changes in brackets)
+
+| Model | Thinking | verb form | ser estar | tense | subjunctive | preposition | personal a | article gender | pronoun |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4:26b | high | 7/8 | 7/7 | 7/7 | 6/6 | 7/7 | 4/5 | 5/5 | 5/5 |
+| gemma4:12b-it-q8_0 | off | 8/8 | 7/7 | 5/7 (1) | 6/6 | 7/7 | 5/5 | 5/5 | 4/5 |
+| mistral-small3.2:24b | off | 8/8 | 6/7 | 7/7 | 6/6 | 7/7 | 5/5 | 4/5 | 4/5 (1) |
+| gemma4:31b | off | 7/8 | 7/7 | 7/7 | 6/6 | 7/7 | 5/5 | 5/5 | 5/5 |
+| gemma4:26b | off | 7/8 | 5/7 | 7/7 | 6/6 | 7/7 | 4/5 | 4/5 | 5/5 |
+| qwen4:35b-a3b | high | 6/8 | 7/7 | 5/7 | 6/6 | 7/7 | 2/5 | 4/5 | 5/5 |
+| gemma4:e2b | off | 8/8 | 5/7 (1) | 4/7 | 6/6 | 6/7 (1) | 4/5 (1) | 4/5 | 3/5 |
+| qwen4:35b-a3b | off | 7/8 | 7/7 | 4/7 | 6/6 | 7/7 | 2/5 | 3/5 | 2/5 (2) |
+| mistral-5-nano:95b-a7b | low | 6/8 (1) | 2/7 | 0/7 (1) | 6/6 | 7/7 | 3/5 | 2/5 | 4/5 |
+| mistral-5-nano:95b-a7b | high | 2/8 (5) | 0/7 (3) | 0/7 (3) | 4/6 (1) | 4/7 (2) | 1/5 (3) | 0/5 (2) | 3/5 |
+
+## Checks
+
+| Model | Thinking | Wrong answers with a verb form the engine rejects | Repeated sentences scored differently |
+|---|---|---|---|
+| gemma4:26b | high | 0 of 0 | not repeated |
+| gemma4:12b-it-q8_0 | off | 0 of 1 | not repeated |
+| mistral-small3.2:24b | off | 0 of 1 | not repeated |
+| gemma4:31b | off | 1 of 1 | not repeated |
+| gemma4:26b | off | 0 of 0 | not repeated |
+| qwen4:35b-a3b | high | 0 of 0 | not repeated |
+| gemma4:e2b | off | 1 of 5 | not repeated |
+| qwen4:35b-a3b | off | 0 of 3 | not repeated |
+| mistral-5-nano:95b-a7b | low | 1 of 2 | not repeated |
+| mistral-5-nano:95b-a7b | high | 7 of 32 | not repeated |
+
+## Runs
+
+| Model | Version | Parameters | Quantization | Size | Ollama | Instructions | Date |
+|---|---|---|---|---|---|---|---|
+| gemma4:26b (high) | 001e5dafc3c7 | 25.2B | Q4_K_M | 18.7 GB | 0.40.25 | 2 | 2026-12-23 |
+| gemma4:12b-it-q8_0 (off) | 41c402fdddc2 | 11.9B | Q8_0 | 12.8 GB | 0.40.25 | 2 | 2026-12-23 |
+| mistral-small3.2:24b (off) | 5a408ab55df5 | 24.0B | Q4_K_M | 15.2 GB | 0.40.25 | 2 | 2026-12-23 |
+| gemma4:31b (off) | 17ba34c06c80 | 30.7B | Q4_K_M | 20.4 GB | 0.40.25 | 2 | 2026-12-23 |
+| gemma4:26b (off) | 001e5dafc3c7 | 25.2B | Q4_K_M | 18.7 GB | 0.40.25 | 2 | 2026-12-23 |
+| qwen4:35b-a3b (high) | 2590105c1e3f | 56.4B | Q4_K_M | 37.0 GB | 0.40.25 | 2 | 2026-12-23 |
+| gemma4:e2b (off) | b37049369adf | 4.6B | Q4_K_M | 4.6 GB | 0.40.25 | 2 | 2026-12-23 |
+| qwen4:35b-a3b (off) | 2590105c1e3f | 56.4B | Q4_K_M | 37.0 GB | 0.40.25 | 2 | 2026-12-23 |
+| mistral-5-nano:95b-a7b (low) | 2b1be44154eb | 98.5B | Q4_K_M | 53.0 GB | 0.40.25 | 2 | 2026-12-23 |
+| mistral-5-nano:95b-a7b (high) | 2b1be44154eb | 98.5B | Q4_K_M | 53.0 GB | 0.40.25 | 2 | 2026-12-23 |

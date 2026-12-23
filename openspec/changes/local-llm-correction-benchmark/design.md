@@ -40,7 +40,11 @@ With 10 sentences, one mistake is already 10%. Wrong corrections matter most, so
 
 The model returns JSON with the corrected sentence, the changes, and an explanation in Romanian. For a changed verb it also names the infinitive, tense and person, which the conjugation engine then checks. The instructions ask for the smallest correction and for unchanged text when nothing is wrong.
 
-Settings: temperature 0, fixed seed, 4,096 tokens of context to save graphics memory. Thinking is off, or at the lowest level where it cannot be turned off (Mistral 5 Nano). The two best models then run again with high thinking, and three times in total to see if answers are stable.
+Settings: temperature 0, fixed seed, 4,096 tokens of context to save graphics memory. Thinking is off, or at the lowest level where it cannot be turned off (Mistral 5 Nano). The two best models then run again with high thinking, and three times in total to see if answers are stable. High thinking gets 8,192 tokens of context.
+
+The order of the JSON fields is part of the conditions: corrected sentence, changes, explanation. The first full run did not fix it, so the order differed between models; that run was discarded and all models were run again.
+
+Mistral 5 Nano and Qwen4 are designed to think before answering, so they also run with high thinking, whatever their first result. Mistral Small 3.2 has no thinking mode.
 
 ### Scoring by comparison, not by an LLM judge
 
