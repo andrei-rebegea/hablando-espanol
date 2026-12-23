@@ -99,7 +99,7 @@ class DrillPageTest {
     @Test
     void lookingUpTheRule() throws Exception {
         mvc.perform(get("/lessons/a2-15/drill").session(session))
-                .andExpect(content().string(containsString("<details class=\"card\">")))
+                .andExpect(content().string(containsString("<details class=\"card peek\">")))
                 .andExpect(content().string(containsString(msg("lesson.peek"))))
                 .andExpect(content().string(containsString("est<strong>uve</strong>")));
     }
@@ -118,6 +118,7 @@ class DrillPageTest {
                 .andExpect(content().string(not(containsString("<html"))))
                 .andExpect(content().string(containsString(msg("drill.feedback.correct"))))
                 .andExpect(content().string(containsString(first.romanian())))
+                .andExpect(content().string(containsString("<progress value=\"1\" max=\"15\"")))
                 .andExpect(content().string(containsString(msg("drill.position", 2, 15, "pretérito indefinido"))));
     }
 

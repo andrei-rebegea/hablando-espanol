@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
 <head><title th:text="#{lessons.title} + ' · ' + #{app.name}">Lecțiile tale</title></head>
 <body>
-<main>
+<main class="wide">
     <h1 th:text="#{lessons.greeting(${profile.name})}">Hola!</h1>
     <p class="muted" th:text="#{lessons.today(${lessonsToday})}">azi</p>
 
@@ -16,6 +16,8 @@
         <a th:href="@{/profile/edit}" th:text="#{level.completed.link}">Schimbă nivelul</a>
     </p>
 
+    <div class="lessons-layout">
+    <div class="next-column">
     <section class="card next" th:if="${nextLesson != null}">
         <p class="muted" th:text="#{lessons.next}">Următoarea lecție</p>
         <h2 th:text="${nextLesson.title}">Titlu</h2>
@@ -23,7 +25,9 @@
         <a class="button" th:href="@{/lessons/{id}(id=${nextLesson.id})}" th:text="#{lessons.start}">Începe</a>
     </section>
     <p class="card" th:if="${nextLesson == null and availability != 'NOT_AVAILABLE'}" th:text="#{lessons.allDone}">gata</p>
+    </div>
 
+    <div>
     <h2 th:text="#{lessons.all}">Toate lecțiile</h2>
     <section th:each="entry : ${lessonsByLevel}">
         <h3 th:text="#{lessons.level(${entry.key})}">Nivelul A2</h3>
@@ -36,6 +40,8 @@
             </li>
         </ol>
     </section>
+    </div>
+    </div>
 </main>
 </body>
 </html>

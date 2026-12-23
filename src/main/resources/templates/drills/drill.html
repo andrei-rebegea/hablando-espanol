@@ -2,18 +2,22 @@
 <html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
 <head><title th:text="${lesson.title} + ' · ' + #{app.name}">Lecție</title></head>
 <body>
-<main>
+<main class="wide">
     <p class="muted"><a th:href="@{/lessons}" th:text="#{drill.back}">Înapoi la lecții</a></p>
     <h1 th:text="${lesson.title}">Lecție</h1>
     <p class="lesson-theme" th:text="#{lesson.theme(${theme})}">Tema</p>
     <p class="muted" th:text="#{drill.intro}">intro</p>
 
-    <details class="card">
+    <div class="drill-layout">
+    <details class="card peek">
         <summary th:text="#{lesson.peek}">Vezi regulile</summary>
         <th:block th:replace="~{explanation :: explanation(${explanation})}"/>
     </details>
 
     <div id="drill" th:fragment="drill">
+        <section class="history">
+        <h2 class="wide-only" th:text="#{drill.history}">Răspunsurile tale</h2>
+        <p class="muted wide-only" th:if="${attempt.answered().isEmpty()}" th:text="#{drill.history.empty}">Aici apar</p>
         <ol class="answered">
             <li th:each="a : ${attempt.answered()}" th:class="'answer ' + ${#strings.toLowerCase(a.result.outcome)}">
                 <span class="prompt">
@@ -32,10 +36,12 @@
                 <span class="translation" th:text="${a.item.romanian}">Ieri ați mers la cinema.</span>
             </li>
         </ol>
+        </section>
 
         <form th:unless="${attempt.finished()}" class="card item" method="post"
               th:action="@{/lessons/{id}/drill/answer(id=${lesson.id})}"
               th:attr="hx-post=@{/lessons/{id}/drill/answer(id=${lesson.id})}" hx-target="#drill" hx-swap="outerHTML">
+            <progress th:value="${attempt.answered().size()}" th:max="${attempt.drill().items().size()}" aria-hidden="true"></progress>
             <p class="muted"
                th:text="#{drill.position(${attempt.current().number}, ${attempt.drill().items().size()}, ${attempt.current().tenseName})}">1 din 15</p>
             <p class="prompt big" lang="es">
@@ -59,6 +65,7 @@
                    th:text="#{drill.summary.again}">Repetă</a>
             </p>
         </section>
+    </div>
     </div>
 </main>
 </body>

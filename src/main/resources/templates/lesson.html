@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
 <head><title th:text="${lesson.title} + ' · ' + #{app.name}">Lecție</title></head>
 <body>
-<main>
+<main class="wide">
     <p class="muted"><a th:href="@{/lessons}" th:text="#{drill.back}">Înapoi la lecții</a></p>
     <h1 th:text="${lesson.title}">Lecție</h1>
     <p class="lesson-theme" th:text="#{lesson.theme(${theme})}">Tema</p>
