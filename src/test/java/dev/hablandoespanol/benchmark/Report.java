@@ -1,9 +1,13 @@
 package dev.hablandoespanol.benchmark;
 
 import dev.hablandoespanol.benchmark.Scorer.Score;
-import dev.hablandoespanol.benchmark.TestSet.Category;
 import dev.hablandoespanol.benchmark.TestSet.Entry;
 import dev.hablandoespanol.conjugation.ConjugationEngine;
+import dev.hablandoespanol.writing.FormCheck;
+import dev.hablandoespanol.writing.MistakeCategory;
+import dev.hablandoespanol.writing.WritingMistake;
+import dev.hablandoespanol.writing.internal.CorrectionChecker;
+import dev.hablandoespanol.writing.internal.ModelAnswer;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,13 +23,17 @@ import java.util.stream.Collectors;
 final class Report {
 
     static final int MAX_WRONGLY_CORRECTED_OF_30 = 1;
+    /** The categories of the test set, in order. */
+    static final List<MistakeCategory> CATEGORIES = List.of(MistakeCategory.VERB_FORM, MistakeCategory.SER_ESTAR,
+            MistakeCategory.TENSE, MistakeCategory.SUBJUNCTIVE, MistakeCategory.PREPOSITION,
+            MistakeCategory.PERSONAL_A, MistakeCategory.ARTICLE_GENDER, MistakeCategory.PRONOUN);
     static final double MIN_FIXED = 0.8;
     static final double MAX_MEDIAN_SECONDS = 10;
 
     /** The measures of one run. Counts use the first answer to each sentence. */
-    record Measures(ModelRun.Setup setup, Map<Score, Integer> counts, Map<Category, int[]> fixedByCategory,
-                    Map<Category, Integer> wrongByCategory, int mistakes, int correct, double total, double median, double slowest,
-                    int engineRejected, int repeated, int unstable) {
+    record Measures(ModelRun.Setup setup, Map<Score, Integer> counts, Map<MistakeCategory, int[]> fixedByCategory,
+                    Map<MistakeCategory, Integer> wrongByCategory, int mistakes, int correct, double total, double median, double slowest,
+                    int engineRejected, int repeated, int unstable, Integer rightCategory) {
 
         int count(Score s) {
             return counts.getOrDefault(s, 0);
@@ -55,6 +63,7 @@ final class Report {
     private final TestSet set;
     private final Map<String, Entry> byId;
     private final ConjugationEngine engine = new ConjugationEngine();
+    private final CorrectionChecker checker = new CorrectionChecker(engine);
 
     Report(TestSet set) {
         this.set = set;
@@ -63,17 +72,20 @@ final class Report {
 
     Measures measure(ModelRun run) {
         Map<Score, Integer> counts = new LinkedHashMap<>();
-        Map<Category, int[]> fixed = new LinkedHashMap<>();
-        Map<Category, Integer> wrong = new LinkedHashMap<>();
+        Map<MistakeCategory, int[]> fixed = new LinkedHashMap<>();
+        Map<MistakeCategory, Integer> wrong = new LinkedHashMap<>();
         set.entries().stream().filter(Entry::hasMistake)
                 .forEach(e -> fixed.computeIfAbsent(e.category(), k -> new int[2])[1]++);
         int rejected = 0;
+        int rightCategory = 0;
+        boolean categories = run.answers().stream().flatMap(a -> a.changes().stream()).anyMatch(c -> c.category() != null);
         for (Answer a : first(run)) {
             Entry e = byId.get(a.id());
             Score score = Scorer.score(e, a);
             counts.merge(score, 1, Integer::sum);
             if (score == Score.FIXED) {
                 fixed.get(e.category())[0]++;
+                rightCategory += savedCategories(e, a).contains(e.category()) ? 1 : 0;
             }
             if (score == Score.WRONGLY_CHANGED) {
                 wrong.merge(e.category(), 1, Integer::sum);
@@ -93,7 +105,23 @@ final class Report {
         int mistakes = (int) set.entries().stream().filter(Entry::hasMistake).count();
         return new Measures(run.setup(), counts, fixed, wrong, mistakes, set.entries().size() - mistakes,
                 first(run).stream().mapToDouble(Answer::seconds).sum(), median,
-                n == 0 ? 0 : times[n - 1], rejected, repeated.size(), unstable);
+                n == 0 ? 0 : times[n - 1], rejected, repeated.size(), unstable,
+                categories ? rightCategory : null);
+    }
+
+    /** The categories that the application would save for this answer. */
+    List<MistakeCategory> savedCategories(Entry e, Answer a) {
+        return mistakes(e, a).stream().map(WritingMistake::category).toList();
+    }
+
+    /** Whether the application would mark this correction as uncertain. */
+    boolean uncertain(Entry e, Answer a) {
+        return mistakes(e, a).stream().anyMatch(m -> m.formCheck() == FormCheck.UNCERTAIN);
+    }
+
+    private List<WritingMistake> mistakes(Entry e, Answer a) {
+        return checker.mistakes(e.text(), new ModelAnswer(a.corrected(), a.changes(), a.explanation(), null,
+                a.seconds(), a.outputTokens()));
     }
 
     /** All tables, the fastest runs first. */
@@ -119,13 +147,13 @@ final class Report {
                     yes(m.fastEnough()), m.complete() ? yes(m.suitable()) : "incomplete"));
         }
         s.append("\n## Fixed by category (wrong changes in brackets)\n\n| Model | Thinking | Instructions |");
-        for (Category c : Category.values()) {
+        for (MistakeCategory c : CATEGORIES) {
             s.append(' ').append(c.name().toLowerCase(Locale.ROOT).replace('_', ' ')).append(" |");
         }
-        s.append("\n|---|---|---|").append("---|".repeat(Category.values().length)).append('\n');
+        s.append("\n|---|---|---|").append("---|".repeat(CATEGORIES.size())).append('\n');
         for (Measures m : all) {
             List<Object> cells = new ArrayList<>(List.of(m.setup().model(), m.setup().thinking(), m.setup().instructions()));
-            for (Category c : Category.values()) {
+            for (MistakeCategory c : CATEGORIES) {
                 int[] f = m.fixedByCategory().getOrDefault(c, new int[2]);
                 int w = m.wrongByCategory().getOrDefault(c, 0);
                 cells.add(f[0] + "/" + f[1] + (w > 0 ? " (" + w + ")" : ""));
@@ -133,11 +161,12 @@ final class Report {
             s.append(row(cells.toArray()));
         }
         s.append("\n## Checks\n\n| Model | Thinking | Instructions | Wrong answers with a verb form the engine rejects "
-                + "| Repeated sentences scored differently |\n|---|---|---|---|---|\n");
+                + "| Repeated sentences scored differently | Right category, of the fixed |\n|---|---|---|---|---|---|\n");
         for (Measures m : all) {
             s.append(row(m.setup().model(), m.setup().thinking(), m.setup().instructions(), m.engineRejected() + " of "
                             + (m.count(Score.WRONGLY_CHANGED) + m.count(Score.WRONGLY_CORRECTED)),
-                    m.repeated() == 0 ? "not repeated" : m.unstable() + " of " + m.repeated()));
+                    m.repeated() == 0 ? "not repeated" : m.unstable() + " of " + m.repeated(),
+                    m.rightCategory() == null ? "not asked" : m.rightCategory() + " of " + m.count(Score.FIXED)));
         }
         s.append("\n## Runs\n\n| Model | Version | Parameters | Quantization | Size | Ollama | Instructions | Date |\n"
                 + "|---|---|---|---|---|---|---|---|\n");

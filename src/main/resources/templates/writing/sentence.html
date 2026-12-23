@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* One written sentence with its correction. Needs: s (the sentence), diffs. */-->
+<div th:fragment="sentence" class="written" th:id="'s' + ${s.id()}" th:with="waiting=${s.isWaiting()}">
+    <p class="original" lang="es" th:if="${waiting or s.state().name() == 'NO_MISTAKE_FOUND'}" th:text="${s.original()}">Hoy cocino.</p>
+
+    <th:block th:if="${waiting}">
+        <p class="feedback warn" th:text="#{writing.waiting}">Corectura nu e disponibilă acum.</p>
+        <form method="post" th:action="@{/writing/{id}/retry(id=${s.id()})}"
+              th:attr="hx-post=@{/writing/{id}/retry(id=${s.id()})}" hx-target="closest .written" hx-swap="outerHTML" hx-disabled-elt="find button">
+            <button type="submit" class="secondary" th:text="#{writing.retry}">Încearcă din nou</button>
+            <span class="htmx-indicator muted" th:text="#{writing.working}">Se corectează…</span>
+        </form>
+    </th:block>
+
+    <p class="feedback ok" th:if="${s.state().name() == 'NO_MISTAKE_FOUND' and s.hint() == null}" th:text="#{writing.noMistake}">Nu am găsit nicio greșeală.</p>
+
+    <th:block th:if="${s.state().name() == 'CORRECTED'}" th:with="diff=${diffs.of(s)}">
+        <p class="original" lang="es"><th:block th:each="p : ${diff.originalSegments()}"><del th:if="${p.changed()}" th:text="${p.text()}">es</del><th:block th:unless="${p.changed()}" th:text="${p.text()}">Mi casa </th:block></th:block></p>
+        <p class="corrected" lang="es"><th:block th:each="p : ${diff.correctedSegments()}"><ins th:if="${p.changed()}" th:text="${p.text()}">está</ins><th:block th:unless="${p.changed()}" th:text="${p.text()}">Mi casa </th:block></th:block></p>
+        <p class="feedback warn" th:if="${s.isUncertain()}" th:text="#{writing.uncertain}">Corectură nesigură</p>
+        <p class="explained" th:text="${s.explanation()}">explicația</p>
+        <ul class="mistakes">
+            <li th:each="m : ${s.mistakes()}">
+                <strong th:text="#{'writing.category.' + ${m.category()}}">timp</strong>
+                <th:block th:if="${m.formCheck().name() == 'CONFIRMED' and m.infinitive() != null}">·
+                    <span lang="es"><em th:text="${m.corrected()}">fui</em>: <th:block th:text="${m.infinitive()} + (${m.tense() == null} ? '' : ', ' + ${m.tense()?.spanishName()}) + (${m.person() == null} ? '' : ', ' + ${m.person()?.label()})">ir</th:block></span>
+                    <span class="checked" th:text="#{writing.formChecked}">formă verificată</span></th:block>
+                <th:block th:if="${m.formCheck().name() == 'UNCERTAIN'}">·
+                    <span th:text="${m.suggestion() == null} ? #{writing.formUnknown(${m.corrected()}, ${m.infinitive()})} : #{writing.formUnknown.suggestion(${m.corrected()}, ${m.infinitive()}, ${m.suggestion()})}">nu e o formă</span></th:block>
+            </li>
+        </ul>
+    </th:block>
+
+    <p class="feedback warn" th:if="${s.hint() != null}" th:text="#{writing.hint(${s.hint()})}">Verifică</p>
+
+    <form th:unless="${waiting}" class="report" method="post" th:action="@{/writing/{id}/report(id=${s.id()})}"
+          th:attr="hx-post=@{/writing/{id}/report(id=${s.id()})}" hx-target="closest .written" hx-swap="outerHTML">
+        <input type="hidden" name="reported" th:value="${!s.reported()}">
+        <span class="muted" th:if="${s.reported()}" th:text="#{writing.reported}">Semnalată</span>
+        <button type="submit" class="link" th:text="${s.reported()} ? #{writing.report.undo} : #{writing.report}">Corectura pare greșită</button>
+    </form>
+</div>
+</body>
+</html>

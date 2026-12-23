@@ -62,7 +62,9 @@
                 <li class="bad" th:text="#{drill.summary.wrong(${attempt.wrong()})}">greșite</li>
             </ul>
             <p class="actions">
-                <a class="button" th:href="@{/lessons}" th:text="#{drill.summary.next}">Lecțiile</a>
+                <a class="button" th:unless="${attempt.drill().isReview()}" th:href="@{/lessons/{id}/writing(id=${lesson.id})}"
+                   th:text="#{writing.offer}">Scrie 3 propoziții</a>
+                <a class="button" th:classappend="${attempt.drill().isReview()} ? '' : 'secondary'" th:href="@{/lessons}" th:text="#{drill.summary.next}">Lecțiile</a>
                 <a class="button secondary" th:unless="${attempt.drill().isReview()}" th:href="@{${againUrl}}"
                    th:text="#{drill.summary.again}">Repetă</a>
                 <a class="button secondary" th:if="${attempt.drill().isReview()}" th:href="@{/review/overview}"

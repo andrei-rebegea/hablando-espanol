@@ -14,7 +14,7 @@ The application should correct sentences written by a Romanian speaker who learn
 
 ## Decision
 
-Use **`gemma4:26b`** through Ollama, without thinking and with version 3 of the instructions, for the future correction feature. The feature itself does not exist yet.
+Use **`gemma4:26b`** through Ollama, without thinking. The model was chosen with version 3 of the instructions; the [writing practice](checked-corrections.md) uses version 5, which was measured the same way.
 
 ## How it was measured
 
@@ -25,7 +25,7 @@ Use **`gemma4:26b`** through Ollama, without thinking and with version 3 of the 
 
 ## Results
 
-Runs of at most 5 minutes with the final instructions, on the 80 sentences:
+Runs of at most 5 minutes with version 3 of the instructions, on the 80 sentences:
 
 | Model | Total time | Size | Fixed | Correct sentences changed | Median | Meets the limits |
 |---|---|---|---|---|---|---|
@@ -48,11 +48,22 @@ On the 40 new sentences:
 
 All runs, including the earlier instructions and the slower models, are in the [report](../../../src/test/resources/benchmark/results/report.md) and the [report on the new sentences](../../../src/test/resources/benchmark/results/corrections-new/report.md).
 
+### The version in the application
+
+The writing practice also needs the kind of each mistake, so version 5 adds a category to the answer and asks the model not to name tenses. A new field can change the results, so the rule for accepting it was fixed before the run: meet the limits, change no correct sentence, and fix at most one sentence fewer than version 3 on each set.
+
+| `gemma4:26b` | Fixed, 80 sentences | Fixed, 40 new | Correct sentences changed |
+|---|---|---|---|
+| Version 3 | 49/50 | 24/25 | 0/45 |
+| **Version 5** | **49/50** | **23/25** | **0/45** |
+
+It was accepted. A test fails the build when the application is set to a model or instructions without stored results.
+
 ### Explanations in Romanian
 
 A native Romanian speaker compared eight pairs of explanations from the two Gemma models without knowing which model wrote which. The 12B model was preferred three times, the 26B model twice, and three pairs were equal, so clarity does not separate them.
 
-Truth was judged separately, by the AI assistant. Both models called the simple past *jugué* a "perfect", which is misleading. The 12B model also gave a partly wrong rule for *se lo*. The feature should therefore take the names of tenses from the conjugation engine, not from the model.
+Truth was judged separately, by the AI assistant. Both models called the simple past *jugué* a "perfect", which is misleading. The 12B model also gave a partly wrong rule for *se lo*. The application therefore takes the names of tenses from the conjugation engine, not from the model.
 
 ## What was learned
 
@@ -73,7 +84,8 @@ Truth was judged separately, by the AI assistant. Both models called the simple 
 - 120 sentences can reject a bad model, but they cannot rank good ones that are one or two sentences apart.
 - The AI assistant wrote the sentences, the accepted corrections and the review. A native Spanish speaker should check them before the numbers are used as more than an internal decision.
 - Runs were not repeated, so stability was not measured.
-- The chosen model still misses mistakes: it accepted *dormieron* (for *durmieron*) and *¿Conoces mi novia?* (without the personal *a*). The conjugation engine can catch the first kind, not the second.
+- The chosen model still misses mistakes: it accepted *dormieron* (for *durmieron*) and *¿Conoces mi novia?* (without the personal *a*). The conjugation engine [catches the first kind](checked-corrections.md), not the second.
+- Each wrong test sentence has one mistake. Sentences with several mistakes were not measured.
 
 ## Licences
 
@@ -81,6 +93,8 @@ The seven models in the first table and `qwen4:35b-a3b` use Apache 2.0. `mistral
 
 ## In the code
 
-- [Benchmark and instructions](../../../src/test/java/dev/hablandoespanol/benchmark/OllamaCorrector.java), in the test sources, run only on request
+- [Instructions](../../../src/main/java/dev/hablandoespanol/writing/internal/Instructions.java) and [Ollama client](../../../src/main/java/dev/hablandoespanol/writing/internal/OllamaClient.java), shared by the application and the benchmark
+- [Benchmark](../../../src/test/java/dev/hablandoespanol/benchmark/OllamaCorrector.java) and [earlier instructions](../../../src/test/java/dev/hablandoespanol/benchmark/TriedInstructions.java), in the test sources, run only on request
+- [ApplicationModelTest](../../../src/test/java/dev/hablandoespanol/benchmark/ApplicationModelTest.java), the check that the application uses a measured combination
 - [Scoring](../../../src/test/java/dev/hablandoespanol/benchmark/Scorer.java) and [its tests](../../../src/test/java/dev/hablandoespanol/benchmark/ScoringTest.java), part of every build
 - [Test set](../../../src/test/resources/benchmark/corrections.yaml) and [new sentences](../../../src/test/resources/benchmark/corrections-new.yaml)

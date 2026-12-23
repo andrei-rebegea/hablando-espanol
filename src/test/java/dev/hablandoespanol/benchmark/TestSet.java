@@ -3,6 +3,7 @@ package dev.hablandoespanol.benchmark;
 import dev.hablandoespanol.conjugation.ConjugationEngine;
 import dev.hablandoespanol.conjugation.Person;
 import dev.hablandoespanol.conjugation.Tense;
+import dev.hablandoespanol.writing.MistakeCategory;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
@@ -19,12 +20,8 @@ import java.util.Map;
 /** The sentences of the benchmark. The format is described at the top of {@code benchmark/corrections.yaml}. */
 record TestSet(List<Entry> entries) {
 
-    enum Category {
-        VERB_FORM, SER_ESTAR, TENSE, SUBJUNCTIVE, PREPOSITION, PERSONAL_A, ARTICLE_GENDER, PRONOUN
-    }
-
     /** A sentence; {@code category} is null and {@code accepted} empty when it has no mistake. */
-    record Entry(String id, Category category, String text, List<String> accepted) {
+    record Entry(String id, MistakeCategory category, String text, List<String> accepted) {
         boolean hasMistake() {
             return category != null;
         }
@@ -63,7 +60,7 @@ record TestSet(List<Entry> entries) {
                 check(id, accepted.stream().allMatch(a -> forms.stream().anyMatch(x -> Scorer.containsWords(a, x))),
                         "a correction has none of the verb forms " + forms);
             }
-            check(id, entries.put(id, new Entry(id, Category.valueOf(f[1]), f[2], accepted)) == null, "repeated id");
+            check(id, entries.put(id, new Entry(id, MistakeCategory.valueOf(f[1]), f[2], accepted)) == null, "repeated id");
         }
         for (String[] f : rows(yaml.get("correct"))) {
             check(f[0], f.length == 2, "expected 2 fields");

@@ -105,3 +105,32 @@ progress::-moz-progress-bar { background: var(--accent); }
 @media (min-width: 1100px) {
     .lessons-layout .next-column .card + .card { margin-top: 1rem; }
 }
+
+/* Writing */
+.sentence-input { max-width: none; font-size: 1.15rem; }
+.written { margin: 0 0 1.4rem; }
+.written p { margin: .25rem 0; }
+.written .original, .written .corrected { font-size: 1.1rem; }
+.written del { color: var(--bad); }
+.written ins { color: var(--ok); font-weight: 600; text-decoration: none; }
+.written .mistakes { margin: .3rem 0; padding-left: 1.2rem; font-size: .95rem; }
+.written .checked { color: var(--ok); white-space: nowrap; }
+.written .report { font-size: .9rem; }
+/* The latest sentence first, next to the field. */
+.writing-layout .sentences { display: flex; flex-direction: column-reverse; }
+.writing-layout .history { margin-top: 1.5rem; }
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator { display: inline; }
+button.link { background: none; color: var(--muted); padding: 0; text-decoration: underline; font-size: .9rem; }
+button:disabled { opacity: .6; cursor: wait; }
+.category-counts { list-style: none; padding: .6rem 1.2rem; }
+.category-counts li { display: flex; justify-content: space-between; padding: .2rem 0; }
+.category-counts .current { font-weight: 700; }
+.site-header, .actions { flex-wrap: wrap; }
+.site-nav { flex-wrap: wrap; }
+@media (min-width: 1100px) {
+    .writing-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    .writing-layout .writing-task { position: sticky; top: 1rem; }
+    .writing-layout .item { position: static; }
+    .writing-layout .history { grid-column: 2; grid-row: 1; margin-top: 0; }
+}

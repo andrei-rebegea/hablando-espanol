@@ -9,6 +9,7 @@
     <th:block th:replace="~{explanation :: explanation(${explanation})}"/>
     <p class="actions">
         <a class="button" th:href="@{/lessons/{id}/drill(id=${lesson.id})}" th:text="#{lesson.practise}">Începe exercițiile</a>
+        <a class="button secondary" th:href="@{/lessons/{id}/writing(id=${lesson.id})}" th:text="#{writing.offer}">Scrie 3 propoziții</a>
     </p>
 </main>
 </body>

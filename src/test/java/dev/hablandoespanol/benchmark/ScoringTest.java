@@ -2,9 +2,12 @@ package dev.hablandoespanol.benchmark;
 
 import com.sun.net.httpserver.HttpServer;
 import dev.hablandoespanol.benchmark.Scorer.Score;
-import dev.hablandoespanol.benchmark.TestSet.Category;
 import dev.hablandoespanol.benchmark.TestSet.Entry;
 import dev.hablandoespanol.conjugation.ConjugationEngine;
+import dev.hablandoespanol.writing.MistakeCategory;
+import dev.hablandoespanol.writing.internal.Instructions;
+import dev.hablandoespanol.writing.internal.ModelAnswer;
+import dev.hablandoespanol.writing.internal.OllamaClient;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -25,11 +28,11 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 class ScoringTest {
 
     private static final ConjugationEngine ENGINE = new ConjugationEngine();
-    private static final Entry MISTAKE = new Entry("m", Category.PREPOSITION, "Gracias para tu ayuda.",
+    private static final Entry MISTAKE = new Entry("m", MistakeCategory.PREPOSITION, "Gracias para tu ayuda.",
             List.of("Gracias por tu ayuda."));
     private static final Entry CORRECT = new Entry("c", null, "Sentaos aquí, por favor.", List.of());
 
-    private static Answer answer(String id, String corrected, Answer.Change... changes) {
+    private static Answer answer(String id, String corrected, ModelAnswer.Change... changes) {
         return new Answer(id, 1, corrected, List.of(changes), "", null, 2, 10);
     }
 
@@ -42,7 +45,7 @@ class ScoringTest {
         TestSet set = TestSet.loadDefault();
         assertThat(set.entries().stream().filter(Entry::hasMistake)).hasSize(50);
         assertThat(set.entries().stream().filter(e -> !e.hasMistake())).hasSize(30);
-        assertThat(set.entries().stream().map(Entry::category)).contains(Category.values());
+        assertThat(set.entries().stream().map(Entry::category)).containsAll(Report.CATEGORIES);
     }
 
     @Test
@@ -50,15 +53,15 @@ class ScoringTest {
         TestSet set = TestSet.load("corrections-new");
         assertThat(set.entries().stream().filter(Entry::hasMistake)).hasSize(25);
         assertThat(set.entries().stream().filter(e -> !e.hasMistake())).hasSize(15);
-        assertThat(set.entries().stream().map(Entry::category)).contains(Category.values());
+        assertThat(set.entries().stream().map(Entry::category)).containsAll(Report.CATEGORIES);
         assertThat(set.entries().stream().map(Entry::text))
                 .doesNotContainAnyElementsOf(TestSet.loadDefault().entries().stream().map(Entry::text).toList());
     }
 
     @Test
     void theInstructionsDoNotContainTestSentences() {
-        for (String version : OllamaCorrector.VERSIONS) {
-            String text = OllamaCorrector.instructions(version);
+        for (Instructions i : TriedInstructions.ALL) {
+            String text = i.text();
             for (String set : List.of("corrections", "corrections-new")) {
                 assertThat(TestSet.load(set).entries()).noneMatch(e -> text.contains(e.text())
                         || e.accepted().stream().anyMatch(text::contains));
@@ -103,25 +106,25 @@ class ScoringTest {
 
     @Test
     void accentsCount() {
-        Entry e = new Entry("m", Category.VERB_FORM, "Ayer el salió.", List.of("Ayer él salió."));
+        Entry e = new Entry("m", MistakeCategory.VERB_FORM, "Ayer el salió.", List.of("Ayer él salió."));
         assertThat(Scorer.score(e, answer("m", "Ayer el salió."))).isEqualTo(Score.MISSED);
         assertThat(Scorer.score(e, answer("m", "Ayer él salió."))).isEqualTo(Score.FIXED);
     }
 
     @Test
     void engineRejectsAnInventedForm() {
-        var invented = new Answer.Change("hazo", "hazco", "hacer", "PRESENT_INDICATIVE", "YO");
-        var right = new Answer.Change("hazo", "hago", "hacer", "PRESENT_INDICATIVE", "YO");
-        var notAVerb = new Answer.Change("para", "por", "", "NONE", "NONE");
+        var invented = new ModelAnswer.Change("hazo", "hazco", "hacer", "PRESENT_INDICATIVE", "YO", null);
+        var right = new ModelAnswer.Change("hazo", "hago", "hacer", "PRESENT_INDICATIVE", "YO", null);
+        var notAVerb = new ModelAnswer.Change("para", "por", "", "NONE", "NONE", null);
         assertThat(Scorer.engineRejects(answer("m", "x", invented), ENGINE)).isTrue();
         assertThat(Scorer.engineRejects(answer("m", "x", right, notAVerb), ENGINE)).isFalse();
     }
 
     @Test
     void answerOutsideTheFormat() {
-        assertThat(OllamaCorrector.parse("m", 1, "Claro, aquí tienes", 1, 5).corrected()).isNull();
-        assertThat(OllamaCorrector.parse("m", 1, "{\"corrected\": \"Ho", 1, 5).raw()).startsWith("{");
-        assertThat(OllamaCorrector.parse("m", 1, "{\"corrected\":\"Hola.\",\"changes\":[]}", 1, 5).corrected())
+        assertThat(OllamaClient.parse("Claro, aquí tienes", 1, 5).corrected()).isNull();
+        assertThat(OllamaClient.parse("{\"corrected\": \"Ho", 1, 5).raw()).startsWith("{");
+        assertThat(OllamaClient.parse("{\"corrected\":\"Hola.\",\"changes\":[]}", 1, 5).corrected())
                 .isEqualTo("Hola.");
     }
 
@@ -129,7 +132,7 @@ class ScoringTest {
         List<Entry> entries = new ArrayList<>();
         List<Answer> answers = new ArrayList<>();
         for (int i = 0; i < 50; i++) {
-            entries.add(new Entry("m" + i, Category.PREPOSITION, MISTAKE.text(), MISTAKE.accepted()));
+            entries.add(new Entry("m" + i, MistakeCategory.PREPOSITION, MISTAKE.text(), MISTAKE.accepted()));
             answers.add(new Answer("m" + i, 1, i < fixed ? "Gracias por tu ayuda." : MISTAKE.text(), null, "", null,
                     seconds, 1));
         }
@@ -137,7 +140,7 @@ class ScoringTest {
             entries.add(new Entry("c" + i, null, "Hola.", List.of()));
             answers.add(new Answer("c" + i, 1, i < wronglyCorrected ? "Buenas." : "Hola.", null, "", null, seconds, 1));
         }
-        var setup = new ModelRun.Setup("m", "off", "d", "1B", "Q4", 1, 0.5, "1/2", "v", "1", "2026-12-23");
+        var setup = new ModelRun.Setup("m", "off", "d", "1B", "Q4", 1, 0.5, "1/2", "v", "1", "2026-12-23", null);
         return new Report(new TestSet(entries)).measure(new ModelRun(setup, answers));
     }
 
@@ -219,7 +222,7 @@ class ScoringTest {
     void acceptsJsonInsideAMarkdownFence() {
         String json = "{\"corrected\": \"Hola.\", \"changes\": [], \"explanation\": \"Corect.\"}";
         for (String text : List.of(json, "```json\n" + json + "\n```", "```\n" + json + "\n```\n")) {
-            assertThat(OllamaCorrector.parse("ok-01", 1, OllamaCorrector.withoutFence(text), 1, 1).corrected())
+            assertThat(OllamaClient.parse(text, 1, 1).corrected())
                     .isEqualTo("Hola.");
         }
     }

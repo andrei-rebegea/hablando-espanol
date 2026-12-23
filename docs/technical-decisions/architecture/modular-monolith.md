@@ -20,6 +20,7 @@ One Spring Boot application. Each package directly under `dev.hablandoespanol` i
 
 ```
 web -------> review, progress, curriculum, profile
+writing ---> curriculum, profile, conjugation
 review ----> progress, drills, curriculum, profile, conjugation
 progress --> drills, curriculum, dele, profile, conjugation
 drills ----> curriculum, conjugation, profile

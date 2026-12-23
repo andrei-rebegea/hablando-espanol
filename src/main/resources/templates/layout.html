@@ -14,6 +14,7 @@
     <nav class="site-nav" th:if="${currentProfile != null}">
         <a th:href="@{/lessons}" th:text="#{nav.lessons}">Lecții</a>
         <a th:href="@{/review/overview}" th:text="#{nav.review}">Recapitulare</a>
+        <a th:href="@{/writing/mistakes}" th:text="#{nav.mistakes}">Greșelile mele</a>
         <a th:href="@{/progress}" th:text="#{nav.progress}">Progresul meu</a>
         <a th:href="@{/profile/edit}" th:text="#{nav.profile}">Setări profil</a>
         <a th:href="@{/}" th:text="#{nav.switch}">Schimbă profilul</a>

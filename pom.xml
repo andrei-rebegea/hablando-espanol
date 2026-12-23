@@ -92,6 +92,12 @@
             <artifactId>webjars-locator-lite</artifactId>
         </dependency>
 
+        <!-- The plain Ollama client, not the starter: nothing is configured or contacted at startup. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-ollama</artifactId>
+            <version>${spring-ai.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -120,13 +126,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <!-- Correction benchmark only. The plain client, not the starter, so nothing is configured in the application. -->
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-ollama</artifactId>
-            <version>${spring-ai.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

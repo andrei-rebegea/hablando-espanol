@@ -5,7 +5,9 @@ import dev.hablandoespanol.conjugation.Paradigm;
 import dev.hablandoespanol.conjugation.Person;
 import dev.hablandoespanol.conjugation.Tense;
 
-import java.text.Normalizer;
+import dev.hablandoespanol.writing.internal.ModelAnswer;
+import dev.hablandoespanol.writing.internal.TextDiff;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -47,17 +49,12 @@ final class Scorer {
 
     /** Whether two sentences are equal, ignoring letter case, extra spaces and final punctuation. */
     static boolean same(String a, String b) {
-        return normalize(a).equals(normalize(b));
-    }
-
-    private static String normalize(String s) {
-        return Normalizer.normalize(s, Normalizer.Form.NFC).strip().replaceAll("\\s+", " ")
-                .replaceAll("[.!?…]+$", "").strip().toLowerCase(Locale.of("es"));
+        return TextDiff.sameSentence(a, b);
     }
 
     static boolean containsWords(String sentence, String words) {
-        String s = " " + normalize(sentence).replaceAll("[^\\p{L}\\p{N}]+", " ").strip() + " ";
-        return s.contains(" " + normalize(words) + " ");
+        String s = " " + TextDiff.normalize(sentence).replaceAll("[^\\p{L}\\p{N}]+", " ").strip() + " ";
+        return s.contains(" " + TextDiff.normalize(words) + " ");
     }
 
     /**
@@ -68,7 +65,7 @@ final class Scorer {
         return answer.changes().stream().anyMatch(c -> rejects(c, engine));
     }
 
-    private static boolean rejects(Answer.Change c, ConjugationEngine engine) {
+    private static boolean rejects(ModelAnswer.Change c, ConjugationEngine engine) {
         if (c.infinitive() == null || c.infinitive().isBlank() || c.to() == null) {
             return false;
         }

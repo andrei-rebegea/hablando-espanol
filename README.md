@@ -22,6 +22,9 @@ Under construction. What works today:
 - **Spaced repetition**: a daily review brings back the tenses and persons of past lessons shortly before they
   would be forgotten, missed verbs first. The schedule comes from the FSRS-6 memory model, replayed over all
   recorded answers.
+- **Writing practice** (optional, needs Ollama): after a drill the learner writes three sentences on the theme of
+  the lesson. A local model corrects them and explains in Romanian; the conjugation engine checks the verb forms
+  and marks doubtful corrections. Sentences and mistakes are saved, with an overview by category.
 - **Progress**: lessons today, the 14-day average, active days in the last 28, an estimate of the hours to the
   target, the needed and the recent pace ("on track" or "behind"), and practice per DELE grading group.
 - **Conjugation engine** (`dev.hablandoespanol.conjugation`): deterministic conjugation of Spanish verbs
@@ -44,6 +47,7 @@ The user interface is in Romanian. Planned changes are tracked with [OpenSpec](h
 - Java 25
 - Maven 3.8+
 - Podman (with `podman-compose`) or Docker, for the database and the database tests
+- Optional: [Ollama](https://ollama.com/) with `gemma4:26b` (18.7 GB), for the correction of written sentences
 
 ## Build and test
 
@@ -69,6 +73,11 @@ Then open http://localhost:8080: on an empty installation it asks you to create 
 the "who is learning today?" screen. Data is kept in the `hablando-pgdata` volume; `podman-compose down` stops
 the database without deleting it.
 
+Corrections need a running Ollama and the model (`ollama pull gemma4:26b`). Without them everything else works, and
+written sentences are saved to be corrected later. The address, model and timeout are under `hablando.writing` in
+`application.yaml`. The build accepts only a model and instructions that were measured with the
+[benchmark](docs/technical-decisions/ai/local-model-benchmark.md).
+
 The study-hour estimates per level step can be changed under `hablando.progress.level-hours` in
 `application.yaml` (defaults: 100 h A1→A2, 200 h for each later step; one lesson counts as 30 minutes).
 
@@ -91,6 +100,7 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
 | `progress` | Records sessions and answers from the drill events; statistics | conjugation, curriculum, dele, drills, profile |
 | `review` | Spaced repetition: FSRS schedule from the recorded answers, daily review, verbs to watch | conjugation, curriculum, drills, profile, progress |
+| `writing` | Sentences written by the learner: correction by a local model, checks, saved mistakes | conjugation, curriculum, profile |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress, review |
 
 Modules talk through events where one only reports what happened (drills → progress), recorded in the Spring

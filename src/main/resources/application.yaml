@@ -38,3 +38,8 @@ hablando:
       a2-b1: 200
       b1-b2: 200
       b2-c1: 200
+  writing:
+    # The model that corrects sentences. The build checks that it was measured (correction benchmark).
+    url: http://localhost:11434
+    model: gemma4:26b
+    timeout: 60s

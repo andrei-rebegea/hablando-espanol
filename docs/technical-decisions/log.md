@@ -4,4 +4,6 @@
 
 * **Creation**: Documented the decisions made so far, from the conjugation engine to spaced repetition.
 * **Creation**: Added the benchmark of local models and the choice of `gemma4:26b`.
-* **Update**: The page on deterministic code before an LLM now refers to the measured results.
+* **Creation**: Added the page on checked corrections, for the new writing practice.
+* **Update**: The benchmark page now covers version 5 of the instructions, the one the application uses.
+* **Update**: The page on deterministic code before an LLM now refers to the measured results and to the first feature that uses a model.

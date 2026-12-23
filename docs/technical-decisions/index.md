@@ -5,7 +5,7 @@ description: "The algorithms and technology decisions behind a local Spanish lea
 license: MIT
 ---
 
-Why Hablando Español is built the way it is. Each page covers one challenge: the decision, how it works, what was rejected and what it costs. For a quick tour, read [the conjugation engine](algorithms/conjugation-engine.md), [spaced repetition](algorithms/spaced-repetition.md) and [deterministic before LLM](ai/deterministic-before-llm.md).
+Why Hablando Español is built the way it is. Each page covers one challenge: the decision, how it works, what was rejected and what it costs. For a quick tour, read [the conjugation engine](algorithms/conjugation-engine.md), [spaced repetition](algorithms/spaced-repetition.md), [deterministic before LLM](ai/deterministic-before-llm.md) and [checking the corrections of an LLM](ai/checked-corrections.md).
 
 # Algorithms
 
@@ -32,6 +32,8 @@ Why Hablando Español is built the way it is. Each page covers one challenge: th
 
 * [Deterministic code before an LLM](ai/deterministic-before-llm.md) - What has one right answer is computed; language models are kept for open tasks and measured before use.
 * [Choosing a local model by measuring it](ai/local-model-benchmark.md) - Ten local models corrected the same Spanish sentences; gemma4:26b was chosen for accuracy without wrong corrections at about 1.5 seconds per answer.
+
+* [Checking the corrections of an LLM](ai/checked-corrections.md) - The model proposes a correction; code finds what changed, checks verb forms and says how far each change can be trusted.
 
 # Process
 

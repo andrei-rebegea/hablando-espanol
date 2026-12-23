@@ -21,15 +21,16 @@ Use an LLM only where the task is open, and check its output with deterministic 
 | Verb forms | [rules](../algorithms/conjugation-engine.md) | one right answer |
 | Feedback on a form | [paradigm search](../algorithms/answer-classification.md) | exact and immediate |
 | When to review | [FSRS](../algorithms/spaced-repetition.md) | a statistical model, not a language task |
-| Correcting free text, dialogue | a local LLM (planned) | open-ended |
+| Correcting free text | a local LLM, [checked by code](checked-corrections.md) | open-ended |
+| Dialogue | a local LLM (planned) | open-ended |
 
-Models will run locally through Ollama: the learner's data stays on the computer and there is no cost per request.
+Models run locally through Ollama: the learner's data stays on the computer and there is no cost per request.
 
 ## State
 
-**No LLM, RAG or MCP code is in the application yet.** What exists is a [benchmark of local models](local-model-benchmark.md), which chose `gemma4:26b`. It left every correct sentence unchanged and fixed 73 of 75 mistakes.
+One feature uses an LLM: learners write sentences and `gemma4:26b` corrects them. The model was chosen with a [benchmark](local-model-benchmark.md). With the instructions the application uses, it left all 45 correct sentences unchanged and fixed 72 of 75 mistakes. **RAG and MCP are not in the application yet.**
 
-It also showed where checks are still needed: the model accepted a verb form that does not exist, which the conjugation engine can catch, and a missing personal *a*, which nothing checks yet. It also named a tense wrongly in an explanation, so tense names should come from the engine.
+The benchmark also showed where checks are needed. The model accepted a verb form that does not exist, which the conjugation engine now catches. It named a tense wrongly in an explanation, so tense names now come from the engine. A missing personal *a* that the model overlooks is still caught by nothing.
 
 ## Trade-offs
 

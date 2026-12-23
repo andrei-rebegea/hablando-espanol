@@ -22,9 +22,11 @@ record ModelRun(Setup setup, List<Answer> answers) {
      * @param digest   identifies the exact model version
      * @param gpuShare the part of the model's weights on the graphics card, from 0 to 1, or {@code null} if unknown
      * @param gpuLayers the layers on the graphics card, such as "36/36"
+     * @param instructionsFingerprint identifies the text of the instructions; missing in early runs
      */
     record Setup(String model, String thinking, String digest, String parameters, String quantization, double sizeGb,
-                 Double gpuShare, String gpuLayers, String ollama, String instructions, String date) {
+                 Double gpuShare, String gpuLayers, String ollama, String instructions, String date,
+                 String instructionsFingerprint) {
     }
 
     private static final JsonMapper JSON = JsonMapper.builder().build();

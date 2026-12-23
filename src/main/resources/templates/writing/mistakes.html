@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{mistakes.title} + ' · ' + #{app.name}">Greșelile mele</title></head>
+<body>
+<main>
+    <h1 th:text="#{mistakes.title}">Greșelile mele</h1>
+    <p class="muted" th:text="#{mistakes.intro}">intro</p>
+    <p class="card" th:if="${overview.written() == 0}" th:text="#{mistakes.empty}">Încă nu ai scris</p>
+
+    <th:block th:if="${overview.written() > 0}">
+        <p class="card" th:if="${overview.counts().isEmpty()}" th:text="#{mistakes.none}">Nicio greșeală</p>
+        <ul class="card category-counts" th:unless="${overview.counts().isEmpty()}">
+            <li th:each="c : ${overview.counts()}">
+                <a th:href="@{/writing/mistakes(category=${c.key})}" th:classappend="${c.key == category} ? 'current'"
+                   th:text="#{'writing.category.' + ${c.key}}">timp</a>
+                <strong th:text="${c.value}">5</strong>
+            </li>
+        </ul>
+        <h2 th:text="${category == null} ? #{mistakes.sentences} : #{mistakes.sentences.category(#{'writing.category.' + ${category}})}">Propozițiile</h2>
+        <p th:if="${category != null}"><a th:href="@{/writing/mistakes}" th:text="#{mistakes.all}">Toate</a></p>
+        <section class="card" th:each="s : ${overview.sentences()}">
+            <p class="muted" th:text="${#temporals.format(s.writtenAt().atZone(T(java.time.ZoneId).systemDefault()), 'dd.MM.yyyy')} + ' · ' + ${titles.get(s.lessonId())}">23.12.2026</p>
+            <div th:replace="~{writing/sentence :: sentence}"></div>
+        </section>
+    </th:block>
+</main>
+</body>
+</html>

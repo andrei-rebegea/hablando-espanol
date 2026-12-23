@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{writing.title} + ' · ' + ${lesson.title} + ' · ' + #{app.name}">Scrie</title></head>
+<body>
+<main class="wide">
+    <p class="muted"><a th:href="@{/lessons}" th:text="#{drill.back}">Înapoi la lecții</a> ·
+        <a th:href="@{/lessons/{id}(id=${lesson.id})}" th:text="#{lesson.peek}">Vezi regulile</a></p>
+    <h1 th:text="#{writing.title}">Scrie propozițiile tale</h1>
+    <p class="lesson-theme"><th:block th:text="${lesson.title}">Lecție</th:block> · <th:block th:text="#{lesson.theme(${theme})}">Tema</th:block></p>
+
+    <div id="writing" class="writing-layout" th:fragment="writing">
+        <section class="writing-task">
+            <form class="card item" method="post" th:action="@{/lessons/{id}/writing(id=${lesson.id})}"
+                  th:attr="hx-post=@{/lessons/{id}/writing(id=${lesson.id})}" hx-target="#writing" hx-swap="outerHTML" hx-disabled-elt="find button">
+                <p th:text="#{writing.task(${wanted}, ${theme})}">Scrie 3 propoziții</p>
+                <p class="muted"><th:block th:text="#{writing.verbs}">Verbe:</th:block> <span lang="es" th:text="${verbs}">cocinar</span><br>
+                    <th:block th:text="#{writing.tenses}">Timpuri:</th:block> <span lang="es" th:text="${tenses}">presente</span></p>
+                <p class="status ok" th:if="${sentences.size() >= wanted}" th:text="#{writing.done(${sentences.size()})}">Gata</p>
+                <p class="muted" th:if="${sentences.size() < wanted}" th:text="#{writing.position(${sentences.size() + 1}, ${wanted})}">Propoziția 1 din 3</p>
+                <input type="text" class="sentence-input" name="text" lang="es" autocomplete="off" spellcheck="false" autofocus
+                       th:value="${text}" th:attr="aria-label=#{writing.field}">
+                <p class="error" role="alert" th:if="${error != null}" th:text="#{${error}(${maxLength}, ${length})}">prea lungă</p>
+                <p class="actions">
+                    <button type="submit" th:text="#{writing.submit}">Corectează</button>
+                    <a class="button secondary" th:if="${sentences.size() >= wanted}" th:href="@{/lessons}" th:text="#{drill.summary.next}">Înapoi la lecții</a>
+                    <span class="htmx-indicator muted" th:text="#{writing.working}">Se corectează…</span>
+                </p>
+                <p class="muted hint" th:text="#{writing.disclaimer}">Corecturile sunt făcute de un model AI</p>
+            </form>
+        </section>
+        <section class="history">
+            <h2 class="wide-only" th:text="#{writing.today}">Propozițiile tale de azi</h2>
+            <p class="muted wide-only" th:if="${sentences.isEmpty()}" th:text="#{writing.today.empty}">Aici apar</p>
+            <div class="sentences"><th:block th:each="s : ${sentences}"><div th:replace="~{writing/sentence :: sentence}"></div></th:block></div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

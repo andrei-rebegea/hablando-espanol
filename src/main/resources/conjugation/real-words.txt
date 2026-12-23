@@ -1,0 +1,15 @@
+# Spanish words that look like an irregular verb made regular but are right: "jugo" is juice, not a wrong "juego".
+# Written and reviewed by hand; not complete. Used by the recognition of regularised forms (openspec: verb-conjugation).
+
+# Nouns, adjectives, determiners, pronouns and numbers
+acorde acordes cabo cerro confesa confesas confeso continua continuas continuo costa costas coste costes costo dolo
+esta estas este estes esto fortaleza fortalezas haba habas jugo menta mentas mente mentes mora moras mores moro
+olas pedo reas reja rejas sala salas sega seis sola solas soles solo sones vario varia varias vena venas vías
+
+# Forms of other verbs that are not in the catalog (competer, mediar, podar, salar)
+compete competen medió poda podan podas pode poden podes podo salan
+
+# Second right forms accepted by the RAE
+argüe argüen argües erra erran erras erre erren erres erro freído predecido
+predeciré predecirás predecirá predeciremos predeciréis predecirán
+predeciría predecirías predeciríamos predeciríais predecirían
