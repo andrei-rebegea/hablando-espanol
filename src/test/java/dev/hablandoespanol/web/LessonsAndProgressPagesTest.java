@@ -102,7 +102,7 @@ class LessonsAndProgressPagesTest {
         choose(CefrLevel.A2);
         String page = mvc.perform(get("/lessons/a2-01").session(session)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        assertThat(page).contains(msg("lesson.rules"), msg("lesson.examples"), "habl<strong>áis</strong>",
+        assertThat(page).contains("Tema: La bucătărie", msg("lesson.rules"), msg("lesson.examples"), "habl<strong>áis</strong>",
                 "<strong>Trabajo</strong> en una oficina.", "Lucrez într-un birou.",
                 "class=\"button\" href=\"/lessons/a2-01/drill\"");
         mvc.perform(get("/lessons/zz-99").session(session)).andExpect(status().isNotFound());

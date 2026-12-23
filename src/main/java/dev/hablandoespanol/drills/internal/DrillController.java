@@ -3,6 +3,7 @@ package dev.hablandoespanol.drills.internal;
 import dev.hablandoespanol.curriculum.Curriculum;
 import dev.hablandoespanol.curriculum.Lesson;
 import dev.hablandoespanol.curriculum.LessonExplanations;
+import dev.hablandoespanol.curriculum.LessonSentences;
 import dev.hablandoespanol.profile.CurrentProfile;
 import dev.hablandoespanol.profile.Profile;
 import org.springframework.http.HttpStatus;
@@ -24,14 +25,16 @@ class DrillController {
 
     private final Curriculum curriculum;
     private final LessonExplanations explanations;
+    private final LessonSentences sentences;
     private final CurrentProfile current;
     private final DrillAttempts attempts;
     private final DrillService drills;
 
-    DrillController(Curriculum curriculum, LessonExplanations explanations, CurrentProfile current,
-                    DrillAttempts attempts, DrillService drills) {
+    DrillController(Curriculum curriculum, LessonExplanations explanations, LessonSentences sentences,
+                    CurrentProfile current, DrillAttempts attempts, DrillService drills) {
         this.curriculum = curriculum;
         this.explanations = explanations;
+        this.sentences = sentences;
         this.current = current;
         this.attempts = attempts;
         this.drills = drills;
@@ -49,6 +52,7 @@ class DrillController {
                     return started;
                 });
         model.addAttribute("explanation", explanations.of(lessonId, profile.castilian()));
+        model.addAttribute("theme", sentences.theme(lessonId));
         return show(model, lesson, attempt, "drills/drill");
     }
 

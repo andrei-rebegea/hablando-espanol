@@ -15,7 +15,8 @@ Under construction. What works today:
 - **A2 → B1 curriculum**: 46 lessons of 30 minutes, from the present tense to the present subjunctive.
 - **Lesson explanations**: every lesson opens with the rules in Romanian, a conjugation table and translated
   examples. The drill follows, with the explanation one click away.
-- **Conjugation drills** for every lesson, generated and checked by the conjugation engine (no LLM): the
+- **Conjugation drills in context**: every lesson has a theme (kitchen, travel, a wedding...) and complete
+  sentences to fill in, translated after each answer. The conjugation engine checks the answers (no LLM): the
   feedback tells a missing accent from another person or tense of the same verb, and names a missing
   reflexive pronoun.
 - **Progress**: lessons today, the 14-day average, active days in the last 28, an estimate of the hours to the
@@ -83,7 +84,7 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `conjugation` | Conjugation engine and verb catalog | – |
 | `dele` | Structure of the DELE B1, B2 and C1 exams, pass rule | – |
 | `profile` | Learner profiles, `CurrentProfile` (session today, login later) | – |
-| `curriculum` | Lesson skeleton, explanations and tense cues; next lesson, starting point | conjugation, dele, profile |
+| `curriculum` | Lesson skeleton, explanations and sentences; next lesson, starting point | conjugation, dele, profile |
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
 | `progress` | Records sessions and answers from the drill events; statistics | curriculum, dele, drills, profile |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress |
@@ -103,7 +104,8 @@ the build):
   *Plan Curricular* inventories for A2 and B1, in our own words.
 - `src/main/resources/curriculum/explanations.yaml`: the explanation of each lesson. Table forms come from the
   conjugation engine, and the verb forms marked in the examples are checked against it.
-- `src/main/resources/curriculum/tense-cues.yaml`: Spanish time and context markers per tense for drill items.
+- `src/main/resources/curriculum/sentences-a2.yaml`, `sentences-b1.yaml`: the theme and the 24 drill sentences of
+  each lesson, with translations. The format is described at the top of the first file.
 - `src/main/resources/messages.properties`: all Romanian user interface texts.
 
 `openspec/` holds the specifications (`specs/`) and the in-flight changes (`changes/`).

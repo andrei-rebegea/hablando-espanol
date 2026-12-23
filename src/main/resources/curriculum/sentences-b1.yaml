@@ -1,0 +1,534 @@
+# The theme and the drill sentences of every B1 lesson, written for this project.
+# The format is described in sentences-a2.yaml.
+
+b1-01:
+  theme: "Organizăm o petrecere"
+  sentences: |
+    yo tener | Mañana _ que limpiar toda la casa. | Mâine va trebui să fac curat în toată casa.
+    nosotros tener | _ unos treinta invitados. | Vom avea vreo treizeci de invitați.
+    vosotros tener | ¿_ sitio para tanta gente? | Veți avea loc pentru atâta lume?
+    tu poder | ¿_ traer unas sillas? | Vei putea aduce niște scaune?
+    ellos+ poder | Los niños _ dormir en la habitación de arriba. | Copiii vor putea dormi în camera de sus.
+    vosotros poder | ¿_ llegar un poco antes? | Veți putea ajunge puțin mai devreme?
+    yo saber | El jueves _ cuántos somos. | Joi voi ști câți suntem.
+    el+ saber | Nadie _ que es una sorpresa. | Nimeni nu va ști că este o surpriză.
+    yo hacer | _ dos tortillas y una ensalada. | Voi face două tortilla și o salată.
+    tu hacer | ¿_ tú la tarta? | Tu vei face tortul?
+    ellos+ hacer | Mis hermanos _ la barbacoa. | Frații mei vor face grătarul.
+    vosotros hacer | ¿Qué _ si llueve? | Ce veți face dacă plouă?
+    yo decir | Por teléfono _ que es una cena normal. | La telefon voi spune că e o cină obișnuită.
+    el+ decir | Mi padre _ unas palabras antes del brindis. | Tatăl meu va spune câteva cuvinte înainte de toast.
+    nosotros poner | _ luces de colores en el jardín. | Vom pune lumini colorate în grădină.
+    el+ poner | Mi primo _ la música. | Vărul meu va pune muzica.
+    vosotros poner | ¿Dónde _ las bebidas? | Unde veți pune băuturile?
+    yo salir | A las cinco _ a comprar hielo. | La cinci voi ieși să cumpăr gheață.
+    ellos+ salir | Los invitados _ a bailar a la terraza. | Invitații vor ieși să danseze pe terasă.
+    tu venir | ¿_ solo o con tu novia? | Vei veni singur sau cu prietena ta?
+    ellos+ venir | Los vecinos también _. | Vor veni și vecinii.
+    vosotros venir | ¿_ en taxi? | Veți veni cu taxiul?
+    ellos+ querer | Los niños _ jugar hasta tarde. | Copiii vor vrea să se joace până târziu.
+    el+ querer | Seguro que tu madre _ ayudar en la cocina. | Sigur mama ta va vrea să ajute la bucătărie.
+
+b1-02:
+  theme: "Casa visurilor"
+  sentences: |
+    yo poder | En una casa más grande _ tener un perro. | Într-o casă mai mare aș putea avea un câine.
+    tu poder | ¿_ enseñarme los planos? | Ai putea să-mi arăți planurile?
+    vosotros poder | _ poner una piscina en el jardín. | Ați putea pune o piscină în grădină.
+    yo deber | _ ahorrar más para la entrada. | Ar trebui să economisesc mai mult pentru avans.
+    tu deber | _ visitar el piso antes de decidir. | Ar trebui să vizitezi apartamentul înainte să te decizi.
+    nosotros deber | _ cambiar las ventanas viejas. | Ar trebui să schimbăm ferestrele vechi.
+    vosotros deber | _ hablar con un arquitecto. | Ar trebui să vorbiți cu un arhitect.
+    yo querer | _ una cocina con mucha luz. | Aș vrea o bucătărie cu multă lumină.
+    ellos+ querer | Mis hijos _ una casa en un árbol. | Copiii mei ar vrea o căsuță în copac.
+    nosotros querer | _ vivir más cerca del centro. | Am vrea să locuim mai aproape de centru.
+    yo tener | Con un garaje _ sitio para las bicis. | Cu un garaj aș avea loc pentru biciclete.
+    el+ tener | La casa ideal _ una chimenea. | Casa ideală ar avea un șemineu.
+    vosotros tener | En el campo _ más espacio. | La țară ați avea mai mult spațiu.
+    yo hacer | Con más dinero _ una biblioteca enorme. | Cu mai mulți bani mi-aș face o bibliotecă uriașă.
+    tu hacer | ¿Qué _ con una habitación más? | Ce ai face cu încă o cameră?
+    ellos+ hacer | Mis padres _ una reforma completa. | Părinții mei ar face o renovare completă.
+    yo decir | Yo _ que el salón es pequeño. | Eu aș zice că sufrageria e mică.
+    el+ decir | Mi mujer _ que no a un piso sin balcón. | Soția mea ar spune nu unui apartament fără balcon.
+    yo ir | _ al trabajo andando desde allí. | De acolo aș merge la serviciu pe jos.
+    nosotros ir | Con una casa en la playa _ cada fin de semana. | Cu o casă la mare am merge în fiecare weekend.
+    vosotros ir | ¿_ a ver la casa conmigo? | Ați merge să vedeți casa cu mine?
+    yo vivir | _ encantado en una casa de piedra. | Aș locui cu mare plăcere într-o casă de piatră.
+    el+ vivir | Mi marido no _ nunca en un décimo piso. | Soțul meu n-ar locui niciodată la etajul zece.
+    ellos+ vivir | Mis hijos _ felices con un jardín. | Copiii mei ar trăi fericiți cu o grădină.
+
+b1-03:
+  theme: "La aeroport"
+  sentences: |
+    yo llegar | Cuando abrieron el mostrador, ya _ al aeropuerto. | Când au deschis ghișeul, ajunsesem deja la aeroport.
+    el+ llegar | Mi maleta todavía no _. | Valiza mea încă nu ajunsese.
+    nosotros llegar | _ con tres horas de antelación. | Ajunseserăm cu trei ore înainte.
+    vosotros llegar | ¿_ ya cuando os llamé? | Ajunseserăți deja când v-am sunat?
+    ellos+ salir | Los pasajeros ya _ del avión. | Pasagerii coborâseră deja din avion.
+    tu salir | ¿Ya _ de casa cuando cancelaron el vuelo? | Plecaseși deja de acasă când au anulat zborul?
+    vosotros salir | ¿_ a comer algo antes del embarque? | Ieșiserăți să mâncați ceva înainte de îmbarcare?
+    yo ver | Nunca antes _ una cola tan larga. | Nu mai văzusem niciodată o coadă atât de lungă.
+    tu ver | ¿_ el cambio de puerta en la pantalla? | Văzuseși pe ecran schimbarea porții?
+    el+ ver | El policía ya _ mi pasaporte. | Polițistul îmi văzuse deja pașaportul.
+    vosotros ver | ¿_ ya las tiendas de la terminal? | Văzuserăți deja magazinele din terminal?
+    yo hacer | Por suerte _ la facturación por internet. | Din fericire făcusem check-in-ul pe internet.
+    tu hacer | ¿_ una copia del pasaporte? | Făcuseși o copie a pașaportului?
+    nosotros hacer | Antes de Madrid _ escala en Roma. | Înainte de Madrid făcuserăm escală la Roma.
+    ellos+ decir | Por megafonía _ que había retraso. | La megafon spuseseră că era întârziere.
+    el+ decir | La azafata nos _ que faltaban diez minutos. | Stewardesa ne spusese că mai erau zece minute.
+    vosotros decir | ¿_ que el vuelo era por la tarde? | Spuseserăți că zborul era după-amiaza?
+    yo volver | Me di cuenta de que _ sin la chaqueta. | Mi-am dat seama că mă întorsesem fără jachetă.
+    el+ volver | Mi padre _ al coche a por los billetes. | Tatăl meu se întorsese la mașină după bilete.
+    ellos+ volver | Los pilotos _ a la terminal por la niebla. | Piloții se întorseseră la terminal din cauza ceții.
+    yo escribir | En el formulario _ mal mi apellido. | În formular îmi scrisesem greșit numele de familie.
+    tu escribir | ¿_ tu dirección en la maleta? | Îți scriseseși adresa pe valiză?
+    el+ escribir | Mi hermana me _ desde el avión. | Sora mea îmi scrisese din avion.
+    nosotros escribir | Ya _ una queja a la compañía. | Scriseserăm deja o reclamație companiei.
+
+b1-04:
+  theme: "O noapte misterioasă"
+  sentences: |
+    yo estar imperfecto | _ solo en casa cuando sonó el teléfono. | Eram singur acasă când a sunat telefonul.
+    ellos+ estar imperfecto | Las luces del castillo _ apagadas. | Luminile castelului erau stinse.
+    nosotros estar indefinido | Aquella noche _ despiertos hasta el amanecer. | În noaptea aceea am stat treji până în zori.
+    vosotros estar pluscuamperfecto | ¿_ antes en aquel bosque? | Mai fuseserăți înainte în pădurea aceea?
+    ellos+ ser imperfecto | _ las doce de la noche y no había luna. | Era miezul nopții și nu era lună.
+    el+ ser indefinido | Al final, todo _ un sueño. | În cele din urmă, totul a fost un vis.
+    el+ ser pluscuamperfecto | Aquella casa _ un hospital. | Casa aceea fusese spital.
+    yo ir indefinido | Sin hacer ruido, _ hasta la puerta. | Fără să fac zgomot, m-am dus până la ușă.
+    nosotros ir imperfecto | _ por el bosque cuando oímos un grito. | Mergeam prin pădure când am auzit un țipăt.
+    ellos+ ir pluscuamperfecto | Los dueños _ de viaje. | Proprietarii plecaseră în călătorie.
+    vosotros ir indefinido | ¿Por qué _ al sótano? | De ce v-ați dus în pivniță?
+    yo tener imperfecto | _ las manos heladas de miedo. | Aveam mâinile înghețate de frică.
+    tu tener indefinido | ¿_ valor para abrir la puerta? | Ai avut curajul să deschizi ușa?
+    vosotros tener imperfecto | ¿_ una linterna? | Aveați o lanternă?
+    yo ver indefinido | De pronto _ una sombra en la escalera. | Deodată am văzut o umbră pe scară.
+    tu ver pluscuamperfecto | ¿_ antes a ese hombre? | Îl mai văzuseși pe bărbatul acela?
+    ellos+ ver indefinido | Los vecinos _ una luz extraña. | Vecinii au văzut o lumină ciudată.
+    nosotros ver imperfecto | Con la niebla apenas _ el camino. | Din cauza ceții abia vedeam drumul.
+    el+ decir indefinido | El viejo no _ su nombre. | Bătrânul nu și-a spus numele.
+    ellos+ decir imperfecto | En el pueblo _ que la casa estaba encantada. | În sat se spunea că locul era bântuit.
+    vosotros decir pluscuamperfecto | Más tarde supe que _ la verdad. | Mai târziu am aflat că spuseserăți adevărul.
+    yo empezar indefinido | Al oír los pasos, _ a correr. | Când am auzit pașii, am început să alerg.
+    el+ empezar pluscuamperfecto | Cuando salimos, ya _ la tormenta. | Când am ieșit, începuse deja furtuna.
+    ellos+ empezar indefinido | De repente los perros _ a ladrar. | Deodată câinii au început să latre.
+
+b1-05:
+  theme: "La muzeu"
+  sentences: |
+    tu hablar | _ tan alto en la sala. | Nu vorbi atât de tare în sală.
+    vosotros hablar | _ durante la explicación. | Nu vorbiți în timpul explicației.
+    el hablar | Señor, _ por teléfono aquí. | Domnule, nu vorbiți la telefon aici.
+    ellos hablar | _ con los actores, por favor. | Nu vorbiți cu actorii, vă rog.
+    tu comer | _ el bocadillo delante de los cuadros. | Nu mânca sandvișul în fața tablourilor.
+    vosotros comer | _ dentro del museo. | Nu mâncați în muzeu.
+    el comer | _ aquí, señora; hay una cafetería abajo. | Nu mâncați aici, doamnă; e o cafenea jos.
+    ellos comer | _ en la biblioteca del museo. | Nu mâncați în biblioteca muzeului.
+    tu escribir | _ en la pared. | Nu scrie pe perete.
+    vosotros escribir | _ en el folleto, es para todos. | Nu scrieți pe pliant, e pentru toți.
+    el escribir | _ en esta hoja, por favor. | Nu scrieți pe foaia aceasta, vă rog.
+    ellos escribir | _ en los bancos de madera. | Nu scrieți pe băncile de lemn.
+    tu abrir | _ esa puerta, es de emergencia. | Nu deschide ușa aceea, e de urgență.
+    vosotros abrir | _ las mochilas en la sala. | Nu deschideți rucsacurile în sală.
+    el abrir | _ el paraguas dentro. | Nu deschideți umbrela înăuntru.
+    ellos abrir | _ las ventanas de la galería. | Nu deschideți ferestrele galeriei.
+    tu tocar | _ la escultura, es muy frágil. | Nu atinge sculptura, e foarte fragilă.
+    vosotros tocar | Niños, _ nada. | Copii, nu atingeți nimic.
+    el tocar | _ el cristal, por favor. | Nu atingeți geamul, vă rog.
+    ellos tocar | _ las obras de arte. | Nu atingeți operele de artă.
+    tu llegar | _ tarde a la visita guiada. | Nu întârzia la turul ghidat.
+    vosotros llegar | _ después de las cinco, que cierran. | Nu ajungeți după ora cinci, că închid.
+    el llegar | _ sin entrada los domingos. | Nu veniți fără bilet duminica.
+    ellos llegar | _ con maletas grandes. | Nu veniți cu valize mari.
+
+b1-06:
+  theme: "Sfaturi la volan"
+  sentences: |
+    tu hacer | _ caso al GPS, conozco un camino mejor. | Nu te lua după GPS, știu un drum mai bun.
+    vosotros hacer | _ tanto ruido, papá está conduciendo. | Nu faceți atâta zgomot, tata conduce.
+    el hacer | _ ese giro, está prohibido. | Nu faceți virajul acela, este interzis.
+    ellos hacer | _ fotos mientras conducen. | Nu faceți poze în timp ce conduceți.
+    tu poner | _ los pies en el asiento. | Nu pune picioarele pe scaun.
+    vosotros poner | _ la música tan alta. | Nu puneți muzica atât de tare.
+    el poner | _ el coche en la acera. | Nu lăsați mașina pe trotuar.
+    tu salir | _ del coche por ese lado. | Nu coborî din mașină pe partea aceea.
+    vosotros salir | _ de la autopista todavía. | Nu ieșiți încă de pe autostradă.
+    ellos salir | _ de viaje sin revisar las ruedas. | Nu plecați la drum fără să verificați roțile.
+    tu tener | _ prisa, vamos bien de tiempo. | Nu te grăbi, stăm bine cu timpul.
+    vosotros tener | _ miedo, el puente es seguro. | Nu vă temeți, podul este sigur.
+    el tener | _ el móvil en la mano. | Nu țineți telefonul în mână.
+    tu venir | _ por el centro, hay un atasco. | Nu veni prin centru, e ambuteiaj.
+    vosotros venir | _ en coche, es imposible aparcar. | Nu veniți cu mașina, e imposibil de parcat.
+    ellos venir | _ por la carretera de la costa. | Nu veniți pe drumul de coastă.
+    tu decir | _ tonterías, yo aparco muy bien. | Nu spune prostii, eu parchez foarte bine.
+    vosotros decir | _ nada al conductor ahora. | Nu-i spuneți nimic șoferului acum.
+    el decir | _ que no ha visto el semáforo. | Nu spuneți că n-ați văzut semaforul.
+    tu ir | _ tan rápido, hay un radar. | Nu merge așa repede, e un radar.
+    vosotros ir | _ sin cinturón. | Nu mergeți fără centură.
+    ellos ir | _ por ese camino, está cortado. | Nu mergeți pe drumul acela, este blocat.
+    tu ser | _ tan impaciente con los demás conductores. | Nu fi atât de nerăbdător cu ceilalți șoferi.
+    vosotros ser | _ pesados, llegamos en diez minutos. | Nu fiți enervanți, ajungem în zece minute.
+
+b1-07:
+  theme: "O viață sănătoasă"
+  sentences: |
+    tu levantarse afirmativo | _ y estira las piernas cada hora. | Ridică-te și întinde-ți picioarele în fiecare oră.
+    tu levantarse negativo | _ de la mesa sin desayunar. | Nu te ridica de la masă fără să iei micul dejun.
+    vosotros levantarse afirmativo | _ temprano para salir a correr. | Treziți-vă devreme ca să ieșiți la alergat.
+    el levantarse negativo | _ de golpe, señor. | Nu vă ridicați brusc, domnule.
+    tu sentarse afirmativo | _ con la espalda recta. | Stai cu spatele drept.
+    tu sentarse negativo | _ delante de la tele después de cenar. | Nu te așeza în fața televizorului după cină.
+    vosotros sentarse negativo | _ en el suelo frío. | Nu vă așezați pe podeaua rece.
+    el sentarse afirmativo | _ en la camilla, por favor. | Așezați-vă pe patul de consultație, vă rog.
+    tu preocuparse negativo | _ tanto por el peso. | Nu-ți face atâtea griji pentru greutate.
+    vosotros preocuparse afirmativo | _ por dormir bien. | Aveți grijă să dormiți bine.
+    ellos preocuparse negativo | _, los análisis están bien. | Nu vă îngrijorați, analizele sunt bune.
+    vosotros preocuparse negativo | _ por un día sin ejercicio. | Nu vă faceți griji pentru o zi fără exerciții.
+    tu irse afirmativo | _ a caminar media hora. | Du-te să mergi pe jos o jumătate de oră.
+    tu irse negativo | _ a la cama con el móvil. | Nu te duce în pat cu telefonul.
+    el irse negativo | _ sin la receta. | Nu plecați fără rețetă.
+    vosotros irse afirmativo | _ al parque, hace un día precioso. | Mergeți în parc, e o zi superbă.
+    tu ponerse afirmativo | _ crema antes de salir al sol. | Dă-te cu cremă înainte să ieși la soare.
+    el ponerse afirmativo | _ esta pomada dos veces al día. | Dați-vă cu alifia aceasta de două ori pe zi.
+    tu ponerse negativo | _ nervioso, es solo una vacuna. | Nu te enerva, e doar un vaccin.
+    vosotros ponerse negativo | _ a dieta sin hablar con el médico. | Nu vă apucați de dietă fără să vorbiți cu medicul.
+    tu acostarse afirmativo | _ siempre a la misma hora. | Culcă-te mereu la aceeași oră.
+    tu acostarse negativo | _ justo después de cenar. | Nu te culca imediat după cină.
+    ellos acostarse afirmativo | _ antes de las once. | Culcați-vă înainte de unsprezece.
+    el acostarse negativo | _ sobre el lado derecho. | Nu vă culcați pe partea dreaptă.
+
+b1-08:
+  theme: "Educația copiilor"
+  sentences: |
+    yo hablar | La maestra quiere que _ con mi hijo sobre los deberes. | Învățătoarea vrea să vorbesc cu fiul meu despre teme.
+    tu hablar | Es importante que _ con ellos todos los días. | Este important să vorbești cu ei în fiecare zi.
+    ellos+ hablar | Queremos que nuestros hijos _ dos idiomas. | Vrem ca fiii noștri să vorbească două limbi.
+    vosotros hablar | Es mejor que _ con calma. | E mai bine să vorbiți cu calm.
+    yo trabajar | Mis hijos prefieren que _ desde casa. | Copiii mei preferă să lucrez de acasă.
+    el+ trabajar | Necesitamos que el grupo _ en silencio. | Avem nevoie ca grupul să lucreze în liniște.
+    nosotros trabajar | Es necesario que los padres y los maestros _ juntos. | Este necesar ca noi, părinții și învățătorii, să lucrăm împreună.
+    vosotros trabajar | Ojalá _ menos horas y tengáis más tiempo para ellos. | Sper să lucrați mai puține ore și să aveți mai mult timp pentru ei.
+    ellos+ comer | Quiero que los niños _ más fruta. | Vreau ca toți copiii să mănânce mai multe fructe.
+    el+ comer | Me preocupa que mi hija _ tan poco. | Mă îngrijorează că fiica mea mănâncă atât de puțin.
+    nosotros comer | Los niños quieren que _ todos juntos. | Copiii vor să mâncăm toți împreună.
+    vosotros comer | Niños, no quiero que _ con el móvil en la mesa. | Copii, nu vreau să mâncați cu telefonul la masă.
+    ellos+ aprender | Es bueno que los pequeños _ a perder. | E bine ca toți cei mici să învețe să piardă.
+    tu aprender | Tu padre quiere que _ a nadar. | Tatăl tău vrea să înveți să înoți.
+    el+ aprender | Espero que Leo _ a leer este año. | Sper că Leo va învăța să citească anul acesta.
+    vosotros aprender | Espero que _ de vuestros errores. | Sper să învățați din greșelile voastre.
+    ellos+ vivir | Queremos que nuestros hijos _ en un ambiente tranquilo. | Vrem ca fiii noștri să trăiască într-un mediu liniștit.
+    nosotros vivir | A los niños les gusta que _ cerca de los abuelos. | Copiilor le place că locuim aproape de bunici.
+    el+ vivir | Es una pena que su padre _ tan lejos. | Păcat că tatăl lor locuiește atât de departe.
+    vosotros vivir | Me alegro de que _ al lado del colegio. | Mă bucur că locuiți lângă școală.
+    yo escribir | Mi hija quiere que _ un cuento para ella. | Fiica mea vrea să scriu o poveste pentru ea.
+    tu escribir | Te aconsejo que _ las normas en la nevera. | Te sfătuiesc să scrii regulile pe frigider.
+    ellos+ escribir | El profesor pide que los alumnos _ a mano. | Profesorul cere ca elevii să scrie de mână.
+    nosotros escribir | El director quiere que _ una carta a la clase. | Directorul vrea să scriem o scrisoare clasei.
+
+b1-09:
+  theme: "O petrecere-surpriză"
+  sentences: |
+    yo hacer | Todos quieren que _ mi famosa tarta. | Toți vor să fac faimosul meu tort.
+    tu hacer | Necesito que _ la lista de la compra. | Am nevoie să faci lista de cumpărături.
+    vosotros hacer | No quiero que _ ruido cuando llegue Ana. | Nu vreau să faceți zgomot când ajunge Ana.
+    el+ tener | Ojalá Ana no _ otros planes. | Sper ca Ana să n-aibă alte planuri.
+    nosotros tener | Es posible que _ que cambiar la fecha. | Este posibil să trebuiască să schimbăm data.
+    vosotros tener | Espero que _ las llaves del local. | Sper că aveți cheile localului.
+    yo poner | ¿Quieres que _ las velas ya? | Vrei să pun deja lumânările?
+    tu poner | Prefiero que _ música tranquila. | Prefer să pui muzică liniștită.
+    ellos+ poner | Es mejor que los niños _ los globos. | E mai bine ca toți copiii să pună baloanele.
+    ellos+ salir | Quiero que todos _ de detrás del sofá a la vez. | Vreau ca toți să iasă de după canapea deodată.
+    el+ salir | Espero que la sorpresa _ bien. | Sper ca surpriza să iasă bine.
+    vosotros salir | Es necesario que _ antes que ella. | Este necesar să plecați înaintea ei.
+    tu decir | Te pido que _ que es una cena normal. | Te rog să spui că e o cină obișnuită.
+    ellos+ decir | Tengo miedo de que los niños _ algo. | Mi-e teamă să nu spună copiii ceva.
+    vosotros decir | Es importante que _ todos lo mismo. | Este important să spuneți toți același lucru.
+    ellos+ venir | Ojalá _ todos sus amigos. | Sper să vină toți prietenii ei.
+    tu venir | Quiero que _ una hora antes. | Vreau să vii cu o oră mai devreme.
+    vosotros venir | Me alegro de que _ a ayudarme. | Mă bucur că veniți să mă ajutați.
+    yo conocer | Ana quiere que _ a sus compañeros. | Ana vrea să-i cunosc pe colegii ei.
+    nosotros conocer | Es raro que _ a tan poca gente en esta fiesta. | E ciudat că noi cunoaștem atât de puțină lume la petrecerea asta.
+    el+ conocer | No creo que Ana _ este restaurante. | Nu cred că Ana cunoaște restaurantul acesta.
+    yo traer | ¿Quieres que _ algo de beber? | Vrei să aduc ceva de băut?
+    ellos+ traer | Es posible que mis primos _ una guitarra. | Este posibil ca verii mei să aducă o chitară.
+    nosotros traer | Marta prefiere que _ postres. | Marta preferă să aducem deserturi.
+
+b1-10:
+  theme: "Sport și echipă"
+  sentences: |
+    tu pensar | El entrenador quiere que _ antes de pasar el balón. | Antrenorul vrea să te gândești înainte să pasezi mingea.
+    ellos+ pensar | No me importa que los rivales _ eso. | Nu mă interesează dacă adversarii cred asta.
+    vosotros pensar | Es importante que _ como un equipo. | Este important să gândiți ca o echipă.
+    el+ querer | Ojalá Marcos _ entrenar con nosotros. | Sper că Marcos va vrea să se antreneze cu noi.
+    nosotros querer | No basta con que _ ganar. | Nu e suficient să vrem să câștigăm.
+    vosotros querer | Me alegro de que _ mejorar. | Mă bucur că vreți să progresați.
+    yo poder | El médico duda que _ correr mañana. | Medicul se îndoiește că voi putea alerga mâine.
+    tu poder | Espero que _ jugar el domingo. | Sper că vei putea juca duminică.
+    ellos+ poder | No creo que los mayores _ seguir este ritmo. | Nu cred că cei mai în vârstă pot ține ritmul acesta.
+    vosotros poder | Ojalá _ venir al partido. | Sper să puteți veni la meci.
+    el+ volver | Queremos que el capitán _ pronto. | Vrem să se întoarcă repede căpitanul.
+    nosotros volver | El entrenador pide que _ al campo. | Antrenorul cere să ne întoarcem pe teren.
+    yo pedir | Es mejor que _ un cambio, estoy agotado. | E mai bine să cer o schimbare, sunt epuizat.
+    nosotros pedir | El capitán prefiere que _ perdón al árbitro. | Căpitanul preferă să-i cerem scuze arbitrului.
+    vosotros pedir | No hace falta que _ permiso para entrenar. | Nu e nevoie să cereți voie ca să vă antrenați.
+    yo dormir | La entrenadora quiere que _ ocho horas. | Antrenoarea vrea să dorm opt ore.
+    nosotros dormir | Es necesario que _ bien antes de la final. | Este necesar să dormim bine înainte de finală.
+    ellos+ dormir | Es raro que los jugadores _ tan poco. | E ciudat că jucătorii dorm atât de puțin.
+    tu sentir | Es normal que _ dolor después del maratón. | E normal să simți durere după maraton.
+    nosotros sentir | El público quiere que _ su apoyo. | Publicul vrea să-i simțim susținerea.
+    vosotros sentir | Es lógico que _ presión antes de la final. | E logic să simțiți presiune înainte de finală.
+    el+ jugar | Mi hija prefiere que su equipo _ en casa. | Fiica mea preferă ca echipa ei să joace acasă.
+    ellos+ jugar | Ojalá los nuestros _ mejor hoy. | Sper ca ai noștri să joace mai bine azi.
+    vosotros jugar | Espero que _ con ganas. | Sper să jucați cu poftă.
+
+b1-11:
+  theme: "Interviul de angajare"
+  sentences: |
+    tu ser | Es importante que _ puntual. | Este important să fii punctual.
+    el+ ser | Ojalá el sueldo _ bueno. | Sper ca salariul să fie bun.
+    ellos+ ser | No creo que las preguntas _ difíciles. | Nu cred că întrebările sunt grele.
+    vosotros ser | La empresa espera que _ sinceros. | Firma se așteaptă să fiți sinceri.
+    yo estar | Mi jefa quiere que _ en la reunión. | Șefa mea vrea să fiu la ședință.
+    tu estar | Espero que _ tranquilo. | Sper că ești liniștit.
+    el+ estar | Es posible que el director _ de viaje. | Este posibil ca directorul să fie plecat într-o călătorie.
+    vosotros estar | Me alegro de que _ contentos con el puesto. | Mă bucur că sunteți mulțumiți de post.
+    yo ir | Me piden que _ a la oficina el lunes. | Mi se cere să merg la birou luni.
+    tu ir | Te aconsejo que _ con traje. | Te sfătuiesc să mergi în costum.
+    nosotros ir | La empresa quiere que _ a la entrevista por separado. | Firma vrea să mergem la interviu separat.
+    vosotros ir | Es mejor que _ en metro. | E mai bine să mergeți cu metroul.
+    yo saber | Es imposible que _ todas las respuestas. | E imposibil să știu toate răspunsurile.
+    el+ saber | Buscamos a alguien que _ alemán. | Căutăm pe cineva care să știe germană.
+    ellos+ saber | No quiero que mis compañeros _ que busco otro trabajo. | Nu vreau să știe colegii mei că îmi caut alt loc de muncă.
+    vosotros saber | Es necesario que _ usar este programa. | Este necesar să știți să folosiți programul acesta.
+    yo dar | Quieren que _ mi respuesta mañana. | Vor să dau mâine răspunsul meu.
+    ellos+ dar | Ojalá me _ el trabajo. | Sper să-mi dea postul.
+    tu dar | Es mejor que _ ejemplos concretos. | E mai bine să dai exemple concrete.
+    vosotros dar | Os pido que _ vuestra opinión. | Vă rog să vă spuneți părerea.
+    yo ver | Prefieren que _ la oficina antes de firmar. | Preferă să văd biroul înainte să semnez.
+    tu ver | Quiero que _ mi currículum. | Vreau să-mi vezi CV-ul.
+    el+ ver | Espero que la directora _ mi experiencia. | Sper ca directoarea să-mi vadă experiența.
+    nosotros ver | Es necesario que _ el contrato juntos. | Este necesar să vedem contractul împreună.
+
+b1-12:
+  theme: "La drum, cu mașina închiriată"
+  sentences: |
+    yo llegar | Mi mujer no quiere que _ de noche. | Soția mea nu vrea să ajung noaptea.
+    nosotros llegar | Espero que _ antes de las diez. | Sper să ajungem înainte de zece.
+    vosotros llegar | Avísame cuando _ al hotel. | Anunță-mă când ajungeți la hotel.
+    ellos+ llegar | Es raro que mis amigos no _ todavía. | E ciudat că prietenii mei nu ajung încă.
+    tu buscar | Necesito que _ una gasolinera. | Am nevoie să cauți o benzinărie.
+    nosotros buscar | Es mejor que _ otro camino. | E mai bine să căutăm alt drum.
+    vosotros buscar | Os aconsejo que _ un aparcamiento vigilado. | Vă sfătuiesc să căutați o parcare păzită.
+    yo pagar | Quieren que _ el seguro completo. | Vor să plătesc asigurarea completă.
+    el+ pagar | Prefiero que mi primo _ el peaje. | Prefer ca vărul meu să plătească taxa de drum.
+    vosotros pagar | No hace falta que _ en efectivo. | Nu e nevoie să plătiți cash.
+    el+ empezar | Vámonos antes de que _ el atasco. | Să plecăm înainte să înceapă ambuteiajul.
+    nosotros empezar | El empleado quiere que _ por revisar el coche. | Angajatul vrea să începem prin a verifica mașina.
+    ellos+ empezar | No quiero que los niños _ a discutir. | Nu vreau să înceapă copiii să se certe.
+    tu elegir | Prefiero que _ tú el coche. | Prefer să alegi tu mașina.
+    vosotros elegir | Ojalá _ un modelo cómodo. | Sper să alegeți un model confortabil.
+    ellos+ elegir | Dejo que mis hijos _ la música. | Îi las pe copiii mei să aleagă muzica.
+    yo seguir | El GPS dice que _ todo recto. | GPS-ul zice să merg tot înainte.
+    tu seguir | Es importante que _ las señales. | Este important să urmezi indicatoarele.
+    nosotros seguir | La policía pide que _ por la derecha. | Poliția cere să mergem mai departe pe dreapta.
+    vosotros seguir | Os pido que _ a mi coche. | Vă rog să-mi urmați mașina.
+    yo conducir | Mi marido prefiere que _ yo por la ciudad. | Soțul meu preferă să conduc eu prin oraș.
+    tu conducir | No quiero que _ tan cansado. | Nu vreau să conduci atât de obosit.
+    el+ conducir | Me da miedo que mi hijo _ de noche. | Mi-e teamă când fiul meu conduce noaptea.
+    vosotros conducir | Es mejor que _ despacio por la montaña. | E mai bine să conduceți încet la munte.
+
+b1-13:
+  theme: "Viața de student"
+  sentences: |
+    tu venir | Quiero que _ a estudiar a mi casa. | Vreau să vii să înveți la mine acasă.
+    ellos+ venir | Ojalá _ buenos profesores este curso. | Sper să vină profesori buni anul acesta.
+    vosotros venir | La profesora prefiere que _ a su despacho. | Profesoara preferă să veniți la ea în birou.
+    yo hacer | Mis padres quieren que _ un máster. | Părinții mei vor să fac un master.
+    tu hacer | Te aconsejo que _ un esquema. | Te sfătuiesc să faci o schemă.
+    nosotros hacer | El profesor pide que _ el trabajo en grupo. | Profesorul cere să facem lucrarea în grup.
+    vosotros hacer | Es mejor que _ preguntas en clase. | E mai bine să puneți întrebări la curs.
+    yo ir | Mi compañera quiere que _ con ella a la biblioteca. | Colega mea vrea să merg cu ea la bibliotecă.
+    tu ir | Es importante que _ a todas las clases. | Este important să mergi la toate cursurile.
+    ellos+ ir | Me gusta que mis amigos _ a la misma universidad. | Îmi place că prietenii mei merg la aceeași universitate.
+    yo estudiar | Mi madre espera que _ más. | Mama se așteaptă să învăț mai mult.
+    el+ estudiar | Sus padres prefieren que Marta _ Derecho. | Părinții ei preferă ca Marta să studieze Dreptul.
+    nosotros estudiar | Es necesario que _ los verbos irregulares. | Este necesar să învățăm verbele neregulate.
+    vosotros estudiar | Os recomiendo que _ un poco cada día. | Vă recomand să învățați câte puțin în fiecare zi.
+    tu llamar | Mis abuelos quieren que _ a casa el domingo. | Bunicii mei vor să suni acasă duminică.
+    ellos+ llamar | Espero que me _ de la residencia. | Sper să mă sune cei de la cămin.
+    vosotros llamar | Prefiero que _ antes de venir. | Prefer să sunați înainte să veniți.
+    yo tener | Mi tutor quiere que _ más confianza. | Îndrumătorul meu vrea să am mai multă încredere.
+    tu tener | Espero que _ suerte en el examen. | Sper să ai noroc la examen.
+    nosotros tener | Es una pena que _ tan poco tiempo. | Păcat că avem atât de puțin timp.
+    vosotros tener | Ojalá _ buenas notas. | Sper să aveți note bune.
+    el+ ser | Espero que el examen no _ el lunes. | Sper ca examenul să nu fie luni.
+    ellos+ ser | Es bueno que las clases _ por la mañana. | E bine că orele sunt dimineața.
+    vosotros ser | Me alegro de que _ compañeros de piso. | Mă bucur că sunteți colegi de apartament.
+
+b1-14:
+  theme: "Un weekend la Madrid"
+  sentences: |
+    yo llegar subjuntivo | Cuando _ a Madrid, dejaré la maleta en el hotel. | Când voi ajunge la Madrid, îmi voi lăsa valiza la hotel.
+    tu llegar subjuntivo | Llámame cuando _ a la estación. | Sună-mă când ajungi la gară.
+    ellos+ llegar futuro | Mis amigos _ en el tren de las nueve. | Prietenii mei vor ajunge cu trenul de nouă.
+    vosotros llegar subjuntivo | En cuanto _, iremos a comer. | Imediat ce ajungeți, vom merge să mâncăm.
+    yo terminar subjuntivo | Cuando _ de trabajar, haré la maleta. | Când voi termina de lucrat, îmi voi face valiza.
+    el+ terminar futuro | La visita al palacio _ a la una. | Vizita la palat se va termina la unu.
+    nosotros terminar subjuntivo | Cuando _ de comer, pasearemos por el Retiro. | Când vom termina de mâncat, ne vom plimba prin Retiro.
+    vosotros terminar futuro | ¿A qué hora _ la ruta de tapas? | La ce oră veți termina turul de tapas?
+    yo tener futuro | El sábado _ toda la tarde libre. | Sâmbătă voi avea toată după-amiaza liberă.
+    tu tener subjuntivo | Cuando _ hambre, buscaremos un bar. | Când ți se va face foame, vom căuta un bar.
+    nosotros tener futuro | _ entradas para el Bernabéu. | Vom avea bilete la Bernabéu.
+    vosotros tener subjuntivo | Mandadme fotos cuando _ un rato. | Trimiteți-mi poze când aveți puțin timp.
+    yo poder futuro | Por fin _ ver el Guernica. | În sfârșit voi putea vedea Guernica.
+    tu poder subjuntivo | Reserva la mesa en cuanto _. | Rezervă masa imediat ce poți.
+    ellos+ poder futuro | Los niños _ remar en el lago. | Copiii vor putea vâsli pe lac.
+    vosotros poder futuro | ¿_ quedaros hasta el lunes? | Veți putea rămâne până luni?
+    yo salir futuro | _ del hotel a las diez en punto. | Voi ieși din hotel la zece fix.
+    nosotros salir subjuntivo | Cuando _ del museo, tomaremos chocolate con churros. | Când vom ieși din muzeu, vom lua ciocolată caldă cu churros.
+    ellos+ salir futuro | Los trenes _ cada treinta minutos. | Trenurile vor pleca la fiecare treizeci de minute.
+    vosotros salir subjuntivo | Cerrad bien la puerta cuando _. | Închideți bine ușa când ieșiți.
+    tu ver subjuntivo | Cuando _ la Gran Vía, te va a encantar. | Când vei vedea Gran Vía, o să-ți placă la nebunie.
+    yo ver futuro | Mañana _ a mis primos madrileños. | Mâine mă voi vedea cu verii mei madrileni.
+    nosotros ver futuro | El domingo _ el Rastro. | Duminică vom vedea piața de vechituri El Rastro.
+    ellos+ ver subjuntivo | Cuando mis padres _ el palacio, no querrán irse. | Când părinții mei vor vedea palatul, nu vor mai vrea să plece.
+
+b1-15:
+  theme: "Tehnologia"
+  sentences: |
+    el+ ser presente | Creo que este móvil _ demasiado caro. | Cred că telefonul acesta este prea scump.
+    ellos+ ser subjuntivo | No creo que las redes sociales _ tan malas. | Nu cred că rețelele sociale sunt atât de rele.
+    nosotros ser presente | Es verdad que _ dependientes del teléfono. | E adevărat că suntem dependenți de telefon.
+    vosotros ser subjuntivo | No creo que _ expertos en informática. | Nu cred că sunteți experți în informatică.
+    yo estar presente | Creo que _ demasiado tiempo conectado. | Cred că sunt conectat prea mult timp.
+    el+ estar subjuntivo | Es posible que el ordenador _ roto. | Este posibil ca acest calculator să fie stricat.
+    ellos+ estar presente | Me parece que los auriculares _ sin batería. | Mi se pare că sunt descărcate căștile.
+    vosotros estar presente | Veo que _ siempre en línea. | Văd că sunteți mereu online.
+    yo tener subjuntivo | Mis hijos dudan que _ una cuenta en esa red. | Copiii mei se îndoiesc că am cont pe rețeaua aceea.
+    tu tener presente | Creo que _ un virus en el portátil. | Cred că ai un virus în laptop.
+    el+ tener subjuntivo | No me parece que esta aplicación _ muchas ventajas. | Nu mi se pare că aplicația aceasta are multe avantaje.
+    vosotros tener subjuntivo | Dudo que _ la contraseña correcta. | Mă îndoiesc că aveți parola corectă.
+    yo saber presente | Es verdad que _ poco de ordenadores. | E adevărat că știu puține despre calculatoare.
+    ellos+ saber subjuntivo | No creo que mis abuelos _ usar esta aplicación. | Nu cred că bunicii mei știu să folosească aplicația aceasta.
+    tu saber presente | Está claro que _ mucho de programación. | E clar că știi multe despre programare.
+    vosotros saber subjuntivo | Dudo que _ instalar el programa. | Mă îndoiesc că știți să instalați programul.
+    yo poder subjuntivo | No creo que _ vivir sin internet. | Nu cred că pot trăi fără internet.
+    el+ poder presente | Pienso que un robot _ limpiar la casa. | Cred că un robot poate face curat în casă.
+    nosotros poder presente | Creo que _ arreglar la impresora. | Cred că putem repara imprimanta.
+    vosotros poder subjuntivo | No creo que _ abrir el archivo. | Nu cred că puteți deschide fișierul.
+    el+ venir presente | Me parece que el técnico _ hoy. | Mi se pare că tehnicianul vine azi.
+    ellos+ venir subjuntivo | No creo que los coches nuevos _ con lector de CD. | Nu cred că mașinile noi vin cu CD player.
+    tu venir subjuntivo | Dudo que _ a la oficina si puedes teletrabajar. | Mă îndoiesc că vii la birou dacă poți lucra de acasă.
+    nosotros venir presente | Es verdad que _ de un mundo sin pantallas. | E adevărat că venim dintr-o lume fără ecrane.
+
+b1-16:
+  theme: "Prieteni și relații"
+  sentences: |
+    yo acordarse perfecto | Hoy _ de un viejo amigo. | Azi mi-am amintit de un vechi prieten.
+    tu acordarse indefinido | ¿_ de felicitar a Elena ayer? | Ți-ai amintit s-o feliciți pe Elena ieri?
+    el+ acordarse subjuntivo | Me gusta que mi novio _ de las fechas importantes. | Îmi place că iubitul meu își amintește de datele importante.
+    vosotros acordarse perfecto | ¿_ de invitar a Jorge? | V-ați amintit să-l invitați pe Jorge?
+    yo despedirse indefinido | Ayer _ de mis compañeros. | Ieri mi-am luat rămas-bun de la colegii mei.
+    el+ despedirse indefinido | Sara _ con un abrazo. | Sara și-a luat rămas-bun cu o îmbrățișare.
+    nosotros despedirse perfecto | Esta mañana _ en la estación. | În dimineața asta ne-am luat rămas-bun la gară.
+    vosotros despedirse subjuntivo | No quiero que _ sin hablar. | Nu vreau să vă despărțiți fără să vorbiți.
+    yo divertirse indefinido | El sábado _ muchísimo con mis amigas. | Sâmbătă m-am distrat foarte mult cu prietenele mele.
+    ellos+ divertirse indefinido | Mis amigos _ en la cena. | Prietenii mei s-au distrat la cină.
+    tu divertirse subjuntivo | Quiero que _ con tus amigos. | Vreau să te distrezi cu prietenii tăi.
+    vosotros divertirse perfecto | ¿_ en la cita doble? | V-ați distrat la întâlnirea în patru?
+    yo quedarse perfecto | Hoy _ hablando con Inés hasta las tres. | Azi am rămas la vorbă cu Inés până la trei.
+    tu quedarse subjuntivo | Mi madre quiere que _ a cenar. | Mama vrea să rămâi la cină.
+    nosotros quedarse indefinido | Anoche _ solos en el bar. | Aseară am rămas singuri în bar.
+    ellos+ quedarse perfecto | Mis suegros _ en casa toda la semana. | Socrii mei au stat la noi toată săptămâna.
+    yo sentirse perfecto | Esta semana _ un poco solo. | Săptămâna asta m-am simțit puțin singur.
+    el+ sentirse indefinido | Laura _ muy querida en su fiesta. | Laura s-a simțit foarte iubită la petrecerea ei.
+    vosotros sentirse subjuntivo | Queremos que _ como en casa. | Vrem să vă simțiți ca acasă.
+    nosotros sentirse subjuntivo | Es importante que _ cómodos con ellos. | Este important să ne simțim confortabil cu ei.
+    yo enfadarse indefinido | Ayer _ con mi mejor amigo. | Ieri m-am supărat pe cel mai bun prieten al meu.
+    tu enfadarse subjuntivo | No quiero que _ conmigo. | Nu vreau să te superi pe mine.
+    el+ enfadarse perfecto | Mi hermana _ por una tontería. | Sora mea s-a supărat dintr-o prostie.
+    vosotros enfadarse indefinido | ¿Por qué _ la semana pasada? | De ce v-ați supărat săptămâna trecută?
+
+b1-17:
+  theme: "Bani și planuri"
+  sentences: |
+    yo tener futuro | El mes que viene _ menos gastos. | Luna viitoare voi avea mai puține cheltuieli.
+    vosotros tener condicional | Con otro trabajo _ mejor sueldo. | Cu alt loc de muncă ați avea un salariu mai bun.
+    nosotros tener futuro | Dentro de cinco años _ la casa pagada. | Peste cinci ani vom avea casa plătită.
+    tu poder condicional | ¿_ prestarme veinte euros? | Ai putea să-mi împrumuți douăzeci de euro?
+    ellos+ poder futuro | Mis hijos _ estudiar en el extranjero. | Copiii mei vor putea studia în străinătate.
+    vosotros poder condicional | Con ese dinero _ montar un negocio. | Cu banii aceia ați putea deschide o afacere.
+    yo saber condicional | Con un buen consejo _ en qué invertir. | Cu un sfat bun aș ști în ce să investesc.
+    tu saber futuro | Mañana _ si te dan el préstamo. | Mâine vei ști dacă îți dau împrumutul.
+    yo hacer condicional | Con un millón _ un viaje alrededor del mundo. | Cu un milion aș face o călătorie în jurul lumii.
+    nosotros hacer futuro | En enero _ un presupuesto. | În ianuarie vom face un buget.
+    vosotros hacer condicional | ¿Qué _ con el dinero de la lotería? | Ce ați face cu banii de la loterie?
+    el+ decir futuro | El banco nos _ la respuesta el viernes. | Banca ne va spune răspunsul vineri.
+    yo decir condicional | Yo _ que es una mala inversión. | Eu aș zice că e o investiție proastă.
+    tu poner condicional | ¿Cuánto _ para el regalo? | Cât ai pune pentru cadou?
+    yo poner futuro | Cada mes _ cien euros en la hucha. | În fiecare lună voi pune o sută de euro în pușculiță.
+    vosotros poner futuro | ¿_ el piso a la venta? | Veți scoate apartamentul la vânzare?
+    el+ salir condicional | Alquilar un coche _ más barato. | Să închiriem o mașină ar ieși mai ieftin.
+    ellos+ salir futuro | Las cuentas _ bien este año. | Socotelile vor ieși bine anul acesta.
+    yo venir condicional | Con un sueldo mejor _ encantado a esta empresa. | Cu un salariu mai bun aș veni cu plăcere la firma aceasta.
+    ellos+ venir futuro | Seguro que _ tiempos mejores. | Sigur vor veni vremuri mai bune.
+    vosotros venir futuro | ¿_ conmigo al banco? | Veți veni cu mine la bancă?
+    yo querer condicional | _ abrir una cuenta, por favor. | Aș vrea să deschid un cont, vă rog.
+    nosotros querer condicional | _ ahorrar para las vacaciones. | Am vrea să economisim pentru vacanță.
+    ellos+ querer futuro | Los dueños _ más dinero. | Proprietarii vor vrea mai mulți bani.
+
+b1-18:
+  theme: "Povestea unei familii"
+  sentences: |
+    el+ ser imperfecto | Mi bisabuela _ una mujer muy fuerte. | Străbunica mea era o femeie foarte puternică.
+    ellos+ ser indefinido | Mis abuelos _ los primeros en emigrar. | Bunicii mei au fost primii care au emigrat.
+    nosotros ser perfecto | Siempre _ una familia unida. | Am fost mereu o familie unită.
+    vosotros ser imperfecto | ¿_ muchos hermanos en casa? | Erați mulți frați acasă?
+    yo ir perfecto | Este verano _ al pueblo de mis antepasados. | Vara asta am fost în satul strămoșilor mei.
+    el+ ir indefinido | En 1960 mi abuelo _ a trabajar a Alemania. | În 1960 bunicul meu s-a dus să lucreze în Germania.
+    ellos+ ir pluscuamperfecto | Cuando nací, mis tíos ya _ a vivir a Francia. | Când m-am născut, unchii mei plecaseră deja să locuiască în Franța.
+    vosotros ir imperfecto | ¿_ cada domingo a comer con los abuelos? | Mergeați în fiecare duminică să mâncați cu bunicii?
+    tu hacer perfecto | ¿_ alguna vez un árbol genealógico? | Ai făcut vreodată un arbore genealogic?
+    el+ hacer imperfecto | Mi abuela _ el pan en casa. | Bunica mea făcea pâinea acasă.
+    ellos+ hacer indefinido | Mis padres _ una gran fiesta en 1990. | Părinții mei au făcut o mare petrecere în 1990.
+    vosotros hacer indefinido | ¿Qué _ con la casa antigua? | Ce ați făcut cu casa veche?
+    el+ decir imperfecto | Mi abuelo siempre _ que el trabajo es salud. | Bunicul meu spunea mereu că munca înseamnă sănătate.
+    ellos+ decir pluscuamperfecto | Mis padres nunca me _ la verdad. | Părinții mei nu-mi spuseseră niciodată adevărul.
+    vosotros decir perfecto | ¿_ a la abuela que venimos? | I-ați spus bunicii că venim?
+    tu poner indefinido | ¿Dónde _ las fotos antiguas ayer? | Unde ai pus ieri fotografiile vechi?
+    el+ poner pluscuamperfecto | Mi madre _ las cartas en una caja. | Mama pusese scrisorile într-o cutie.
+    ellos+ poner perfecto | Mis hijos _ el nombre del abuelo al gato. | Copiii mei i-au pus pisicii numele bunicului.
+    yo ver pluscuamperfecto | Nunca _ a mi padre llorar. | Nu-l văzusem niciodată pe tata plângând.
+    nosotros ver perfecto | Hoy _ un vídeo de la boda de mis padres. | Azi ne-am uitat la un filmuleț de la nunta părinților mei.
+    vosotros ver indefinido | ¿_ la casa donde nació el abuelo? | Ați văzut casa în care s-a născut bunicul?
+    el+ volver indefinido | Mi tío _ a España en 1985. | Unchiul meu s-a întors în Spania în 1985.
+    ellos+ volver pluscuamperfecto | Cuando llegó la democracia, mis abuelos ya _. | Când a venit democrația, bunicii mei se întorseseră deja.
+    yo volver perfecto | Este año _ dos veces a mi pueblo. | Anul acesta m-am întors de două ori în satul meu.
+
+b1-19:
+  theme: "Curățenie generală"
+  sentences: |
+    tu hacer afirmativo | _ la cama antes de salir. | Fă patul înainte să ieși.
+    vosotros hacer negativo | _ más ruido con la aspiradora. | Nu mai faceți zgomot cu aspiratorul.
+    vosotros hacer subjuntivo | Quiero que _ la limpieza el sábado. | Vreau să faceți curățenie sâmbătă.
+    yo hacer subjuntivo | Mi marido espera que _ yo la plancha. | Soțul meu se așteaptă să calc eu rufele.
+    tu decir negativo | _ que ya está limpio: mira el suelo. | Nu spune că e deja curat: uită-te la podea.
+    vosotros decir afirmativo | _ quién friega hoy los platos. | Spuneți cine spală azi vasele.
+    ellos+ decir subjuntivo | No quiero que los invitados _ que la casa está sucia. | Nu vreau ca oaspeții să spună că locuința e murdară.
+    tu ir afirmativo | _ a tirar la basura, por favor. | Du-te să arunci gunoiul, te rog.
+    vosotros ir negativo | _ descalzos, el suelo está mojado. | Nu umblați desculți, podeaua e udă.
+    nosotros ir subjuntivo | Es necesario que _ a comprar detergente. | Este necesar să mergem să cumpărăm detergent.
+    tu poner negativo | _ la ropa blanca con la negra. | Nu pune rufele albe cu cele negre.
+    vosotros poner afirmativo | _ los juguetes en su sitio. | Puneți jucăriile la locul lor.
+    el poner afirmativo | _ la lavadora en marcha, por favor. | Porniți mașina de spălat, vă rog.
+    el+ poner subjuntivo | Prefiero que Dani _ el lavavajillas. | Prefer să pornească Dani mașina de spălat vase.
+    tu venir afirmativo | _ a ayudarme con las ventanas. | Vino să mă ajuți cu geamurile.
+    ellos venir negativo | _ con los zapatos sucios. | Nu veniți cu pantofii murdari.
+    ellos+ venir subjuntivo | Terminamos antes de que _ los abuelos. | Terminăm înainte să vină bunicii.
+    vosotros salir negativo | _ sin ordenar la habitación. | Nu ieșiți fără să faceți ordine în cameră.
+    tu salir afirmativo | _ al balcón a sacudir la alfombra. | Ieși pe balcon să scuturi covorul.
+    el+ salir subjuntivo | Ojalá esta mancha _ con jabón. | Sper ca pata asta să iasă cu săpun.
+    tu tener negativo | _ tantas cosas encima de la mesa. | Nu ține atâtea lucruri pe masă.
+    el tener afirmativo | _ cuidado, señora, el suelo resbala. | Aveți grijă, doamnă, podeaua alunecă.
+    yo tener subjuntivo | Es una pena que _ tan poco tiempo para limpiar. | Păcat că am atât de puțin timp pentru curățenie.
+    vosotros tener afirmativo | _ paciencia, casi hemos terminado. | Aveți răbdare, aproape am terminat.

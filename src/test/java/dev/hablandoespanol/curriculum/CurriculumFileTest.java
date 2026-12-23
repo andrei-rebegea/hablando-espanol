@@ -75,12 +75,6 @@ class CurriculumFileTest {
     }
 
     @Test
-    void everyTenseUsedHasCues() {
-        CURRICULUM.lessons().forEach(l -> l.tenses().forEach(t ->
-                assertThat(CURRICULUM.cues(t)).as(l.id() + " " + t).isNotEmpty()));
-    }
-
-    @Test
     void imperativeWithAllPersonsLeavesOutYo() {
         assertThat(CURRICULUM.lessons()).flatExtracting(Lesson::grammar)
                 .filteredOn(g -> g.tense().name().startsWith("IMPERATIVE"))

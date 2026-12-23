@@ -108,12 +108,16 @@ class DrillPageTest {
     void htmxAnswerReturnsTheFeedbackFragment() throws Exception {
         mvc.perform(get("/lessons/a2-15/drill").session(session));
         DrillItem first = attempt().current();
+        mvc.perform(get("/lessons/a2-15/drill").session(session))
+                .andExpect(content().string(containsString("Tema: Vacanța trecută")))
+                .andExpect(content().string(not(containsString(first.romanian()))));
         mvc.perform(post("/lessons/a2-15/drill/answer").session(session).header("HX-Request", "true")
                         .param("answer", expected(first)))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<div id=\"drill\">")))
                 .andExpect(content().string(not(containsString("<html"))))
                 .andExpect(content().string(containsString(msg("drill.feedback.correct"))))
+                .andExpect(content().string(containsString(first.romanian())))
                 .andExpect(content().string(containsString(msg("drill.position", 2, 15, "pretérito indefinido"))));
     }
 

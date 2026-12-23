@@ -3,6 +3,7 @@ package dev.hablandoespanol.web;
 import dev.hablandoespanol.curriculum.Curriculum;
 import dev.hablandoespanol.curriculum.Lesson;
 import dev.hablandoespanol.curriculum.LessonExplanations;
+import dev.hablandoespanol.curriculum.LessonSentences;
 import dev.hablandoespanol.curriculum.StartingPoint;
 import dev.hablandoespanol.profile.CefrLevel;
 import dev.hablandoespanol.profile.CurrentProfile;
@@ -32,13 +33,15 @@ class LessonsController {
     private final CurrentProfile current;
     private final Curriculum curriculum;
     private final LessonExplanations explanations;
+    private final LessonSentences sentences;
     private final LearningProgress progress;
 
     LessonsController(CurrentProfile current, Curriculum curriculum, LessonExplanations explanations,
-                      LearningProgress progress) {
+                      LessonSentences sentences, LearningProgress progress) {
         this.current = current;
         this.curriculum = curriculum;
         this.explanations = explanations;
+        this.sentences = sentences;
         this.progress = progress;
     }
 
@@ -57,6 +60,7 @@ class LessonsController {
         model.addAttribute("availability", start.availability().name());
         model.addAttribute("nextLesson", curriculum.nextLesson(level, finished).orElse(null));
         model.addAttribute("lessonsByLevel", byLevel);
+        model.addAttribute("sentences", sentences);
         model.addAttribute("finished", finished);
         model.addAttribute("suggestedLevel", completed && level != CefrLevel.C1
                 ? CefrLevel.values()[level.ordinal() + 1] : null);
@@ -69,6 +73,7 @@ class LessonsController {
         Lesson lesson = curriculum.lesson(lessonId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("lesson", lesson);
+        model.addAttribute("theme", sentences.theme(lessonId));
         model.addAttribute("explanation", explanations.of(lessonId, current.require().castilian()));
         return "lesson";
     }

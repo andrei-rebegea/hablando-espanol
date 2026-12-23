@@ -36,7 +36,7 @@ class DrillService {
     }
 
     DrillAttempt start(Lesson lesson, Profile profile) {
-        var drill = generator.generate(lesson, profile.castilian(), RandomGenerator.getDefault());
+        var drill = generator.generate(lesson.id(), profile.castilian(), RandomGenerator.getDefault());
         return new DrillAttempt(profile.id(), drill, now());
     }
 

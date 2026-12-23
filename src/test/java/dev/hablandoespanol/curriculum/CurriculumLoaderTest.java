@@ -18,18 +18,12 @@ class CurriculumLoaderTest {
     private static final CurriculumLoader LOADER =
             new CurriculumLoader(new ConjugationEngine(), DeleStructure.loadDefault());
 
-    private static final String CUES = """
-            present_indicative: ["Hoy"]
-            preterite: ["Ayer"]
-            imperative_affirmative: ["Por favor,"]
-            """;
-
     private static InputStream in(String s) {
         return new ByteArrayInputStream(s.getBytes(StandardCharsets.UTF_8));
     }
 
     private static Curriculum load(String lessons) {
-        return LOADER.load(in(lessons), in(CUES));
+        return LOADER.load(in(lessons));
     }
 
     private static String lesson(String id, String verbs, String extra) {
@@ -95,12 +89,6 @@ class CurriculumLoaderTest {
         String yaml = file(lesson("a2-01", "hablar", "")
                 .replace("present_indicative, persons: all", "imperative_affirmative, persons: [yo]"));
         assertThatThrownBy(() -> load(yaml)).hasMessageContaining("no imperative_affirmative form for yo");
-    }
-
-    @Test
-    void tenseWithoutCuesIsRejected() {
-        String yaml = file(lesson("a2-01", "hablar", "").replace("present_indicative", "future"));
-        assertThatThrownBy(() -> load(yaml)).hasMessageContaining("no cues for tense future");
     }
 
     @Test

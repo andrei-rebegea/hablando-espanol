@@ -1,0 +1,767 @@
+# The theme and the drill sentences of every A2 lesson, written for this project.
+#
+# One sentence per line:   person verb [tense] | Spanish sentence with _ for the verb | Romanian translation
+#
+# person: yo, tu, el, nosotros, vosotros, ellos. A "+" (el+, ellos+) means that the sentence names its subject, so
+#         the pronoun is not shown. It is not shown either when the sentence contains it (yo, tú, usted...).
+# tense:  only in lessons with several tenses: presente, perfecto, indefinido, imperfecto, pluscuamperfecto,
+#         futuro, condicional, subjuntivo, afirmativo, negativo.
+#
+# The pronoun is shown right before the blank, so "no" or an object pronoun must not come right before "_" unless
+# the person has a "+". The correct form comes from the conjugation engine. Checked at startup.
+
+a2-01:
+  theme: "La bucătărie"
+  sentences: |
+    yo cocinar | Los domingos _ para toda la familia. | Duminica gătesc pentru toată familia.
+    tu cocinar | ¿_ con aceite de oliva o con mantequilla? | Gătești cu ulei de măsline sau cu unt?
+    el+ cocinar | Mi padre _ muy bien el pescado. | Tatăl meu gătește foarte bine peștele.
+    vosotros cocinar | ¡Qué bien huele! ¿Qué _ hoy? | Ce bine miroase! Ce gătiți azi?
+    yo comer | Por las mañanas _ pan con tomate. | Dimineața mănânc pâine cu roșii.
+    nosotros comer | Los viernes _ paella en la cocina. | Vinerea mâncăm paella în bucătărie.
+    ellos+ comer | Los niños _ fruta después de cenar. | Copiii mănâncă fructe după cină.
+    vosotros comer | ¿A qué hora _ los domingos? | La ce oră mâncați duminica la prânz?
+    tu beber | ¿_ agua o vino con la comida? | Bei apă sau vin la masă?
+    el+ beber | Mi abuela _ un té con limón cada tarde. | Bunica mea bea un ceai cu lămâie în fiecare după-amiază.
+    vosotros beber | En casa siempre _ zumo de naranja natural. | Acasă beți mereu suc natural de portocale.
+    nosotros aprender | En este curso _ a hacer tortilla. | La cursul acesta învățăm să facem tortilla.
+    yo aprender | Con mi madre _ recetas nuevas. | Cu mama învăț rețete noi.
+    ellos+ aprender | Mis hijos _ a preparar una ensalada. | Copiii mei învață să pregătească o salată.
+    yo escribir | Siempre _ la lista de la compra en un papel. | Scriu mereu lista de cumpărături pe o hârtie.
+    tu escribir | ¿_ las recetas en un cuaderno? | Îți scrii rețetele într-un caiet?
+    el+ escribir | Mi tía _ un blog de cocina. | Mătușa mea scrie un blog de gătit.
+    nosotros hablar | Mientras cenamos, _ de nuestro día. | În timp ce cinăm, vorbim despre ziua noastră.
+    vosotros hablar | ¿_ con el cocinero antes de pedir? | Vorbiți cu bucătarul înainte să comandați?
+    el+ trabajar | Mi hermano _ en la cocina de un hotel. | Fratele meu lucrează în bucătăria unui hotel.
+    ellos+ trabajar | Los cocineros _ muchas horas de pie. | Bucătarii lucrează multe ore în picioare.
+    tu estudiar | ¿_ cocina o pastelería? | Studiezi gastronomie sau cofetărie?
+    yo estudiar | Por la noche _ español en la mesa de la cocina. | Seara învăț spaniolă la masa din bucătărie.
+    nosotros vivir | _ encima de una panadería muy buena. | Locuim deasupra unei brutării foarte bune.
+
+a2-02:
+  theme: "Familia"
+  sentences: |
+    yo ser | _ el hermano mayor de tres. | Sunt fratele cel mare din trei.
+    tu ser | ¿_ la prima de Carlos? | Ești verișoara lui Carlos?
+    el+ ser | Mi madre _ profesora de música. | Mama mea este profesoară de muzică.
+    nosotros ser | En mi familia _ seis personas. | În familia mea suntem șase persoane.
+    vosotros ser | ¿_ hermanos o primos? | Sunteți frați sau veri?
+    ellos+ ser | Mis abuelos _ de un pueblo de Asturias. | Bunicii mei sunt dintr-un sat din Asturias.
+    yo estar | Hoy _ en casa de mis padres. | Azi sunt acasă la părinții mei.
+    tu estar | ¿_ cansado de cuidar a los niños? | Ești obosit de la îngrijitul copiilor?
+    el+ estar | Mi tía _ enferma esta semana. | Mătușa mea este bolnavă săptămâna asta.
+    nosotros estar | _ muy contentos con el bebé. | Suntem foarte fericiți cu bebelușul.
+    vosotros estar | ¿_ en el jardín con los abuelos? | Sunteți în grădină cu bunicii?
+    ellos+ estar | Mis hijos _ en el colegio hasta las cinco. | Copiii mei sunt la școală până la cinci.
+    yo tener | _ dos hermanas y un hermano. | Am două surori și un frate.
+    tu tener | ¿_ una foto de tu familia? | Ai o fotografie cu familia ta?
+    el+ tener | Mi sobrina _ cuatro años. | Nepoata mea are patru ani.
+    nosotros tener | _ una comida familiar el domingo. | Avem o masă în familie duminică.
+    vosotros tener | ¿Cuántos hijos _? | Câți copii aveți?
+    ellos+ tener | Mis tíos _ una casa en el campo. | Unchii mei au o casă la țară.
+    yo ir | Los sábados _ al mercado con mi madre. | Sâmbăta merg la piață cu mama.
+    tu ir | ¿_ a visitar a tus abuelos este fin de semana? | Te duci să-ți vizitezi bunicii în weekend?
+    el+ ir | Mi hija _ al colegio en autobús. | Fiica mea merge la școală cu autobuzul.
+    nosotros ir | En verano _ todos juntos a la playa. | Vara mergem toți împreună la plajă.
+    vosotros ir | ¿_ a la boda de vuestro primo? | Mergeți la nunta vărului vostru?
+    ellos+ ir | Mis padres _ al cine los miércoles. | Părinții mei merg la cinema miercurea.
+
+a2-03:
+  theme: "La cumpărături"
+  sentences: |
+    yo pensar | _ comprar un abrigo nuevo este invierno. | Mă gândesc să-mi cumpăr un palton nou iarna asta.
+    tu pensar | ¿Qué _ de estos zapatos? | Ce părere ai despre pantofii ăștia?
+    nosotros pensar | _ que la chaqueta es demasiado cara. | Credem că jacheta este prea scumpă.
+    vosotros pensar | ¿_ pagar con tarjeta? | Aveți de gând să plătiți cu cardul?
+    yo querer | _ una camisa blanca de la talla cuarenta. | Vreau o cămașă albă mărimea patruzeci.
+    tu querer | ¿_ probarte el vestido rojo? | Vrei să probezi rochia roșie?
+    el+ querer | Mi hija _ unas zapatillas azules. | Fiica mea vrea niște adidași albaștri.
+    vosotros querer | ¿_ una bolsa? | Vreți o pungă?
+    ellos+ querer | Los clientes _ precios más bajos. | Clienții vor prețuri mai mici.
+    el+ empezar | La temporada de rebajas _ el siete de enero. | Sezonul reducerilor începe pe șapte ianuarie.
+    ellos+ empezar | Las rebajas de verano _ en julio. | Reducerile de vară încep în iulie.
+    nosotros empezar | Siempre _ por la planta de abajo. | Începem mereu cu etajul de jos.
+    el+ cerrar | La zapatería _ a las ocho y media. | Magazinul de pantofi se închide la opt și jumătate.
+    ellos+ cerrar | Muchas tiendas _ a mediodía. | Multe magazine se închid la prânz.
+    vosotros cerrar | ¿A qué hora _ la tienda hoy? | La ce oră închideți magazinul azi?
+    yo preferir | _ pagar en efectivo. | Prefer să plătesc cash.
+    tu preferir | ¿_ el jersey verde o el gris? | Preferi puloverul verde sau pe cel gri?
+    el+ preferir | Mi marido _ comprar por internet. | Soțul meu preferă să cumpere pe internet.
+    nosotros preferir | _ las tiendas pequeñas del barrio. | Preferăm magazinele mici din cartier.
+    yo entender | _ el precio, pero no la oferta. | Înțeleg prețul, dar nu și oferta.
+    tu entender | ¿_ lo que pone en la etiqueta? | Înțelegi ce scrie pe etichetă?
+    vosotros entender | ¿_ al vendedor cuando habla rápido? | Îl înțelegeți pe vânzător când vorbește repede?
+    yo perder | Siempre _ el tique de compra. | Pierd mereu bonul de cumpărături.
+    el+ perder | Mi mujer nunca _ el tiempo en los centros comerciales. | Soția mea nu-și pierde niciodată timpul în mall-uri.
+
+a2-04:
+  theme: "În vacanță"
+  sentences: |
+    yo poder | En vacaciones _ levantarme tarde. | În vacanță pot să mă trezesc târziu.
+    tu poder | ¿_ hacernos una foto, por favor? | Poți să ne faci o poză, te rog?
+    el+ poder | Desde el hotel se _ ver el mar. | De la hotel se poate vedea marea.
+    nosotros poder | Mañana _ alquilar unas bicicletas. | Mâine putem închiria niște biciclete.
+    vosotros poder | ¿_ esperar diez minutos en recepción? | Puteți aștepta zece minute la recepție?
+    yo volver | El lunes _ al trabajo, ¡qué pena! | Luni mă întorc la muncă, ce păcat!
+    tu volver | ¿Cuándo _ de Mallorca? | Când te întorci din Mallorca?
+    el+ volver | El barco _ al puerto a las siete. | Vaporul se întoarce în port la șapte.
+    vosotros volver | ¿_ andando al hotel? | Vă întoarceți pe jos la hotel?
+    yo dormir | En la playa _ una siesta todos los días. | La plajă dorm de după-amiază în fiecare zi.
+    ellos+ dormir | Los niños _ en una tienda de campaña. | Copiii dorm într-un cort.
+    nosotros dormir | En el camping _ muy bien. | La camping dormim foarte bine.
+    vosotros dormir | ¿_ en un hotel o en un apartamento? | Dormiți la hotel sau la apartament?
+    yo encontrar | Siempre _ algún restaurante bueno cerca de la playa. | Găsesc mereu câte un restaurant bun lângă plajă.
+    tu encontrar | ¿_ el pasaporte en la maleta? | Găsești pașaportul în valiză?
+    ellos+ encontrar | Los turistas _ la plaza sin problemas. | Turiștii găsesc piața fără probleme.
+    el+ contar | El guía _ historias de la ciudad. | Ghidul spune povești despre oraș.
+    yo contar | Cada noche _ el dinero que me queda. | În fiecare seară îmi număr banii rămași.
+    ellos+ contar | Mis amigos siempre _ anécdotas de sus viajes. | Prietenii mei povestesc mereu întâmplări din călătoriile lor.
+    tu recordar | ¿_ el nombre de aquella playa? | Îți amintești numele plajei aceleia?
+    nosotros recordar | Todavía _ aquel verano en Cádiz. | Încă ne amintim de vara aceea la Cádiz.
+    el+ jugar | Mi hijo _ en la arena toda la tarde. | Fiul meu se joacă în nisip toată după-amiaza.
+    ellos+ jugar | Mis primos _ al voleibol en la playa. | Verii mei joacă volei pe plajă.
+    vosotros jugar | ¿_ a las cartas después de cenar? | Jucați cărți după cină?
+
+a2-05:
+  theme: "La restaurant"
+  sentences: |
+    yo pedir | Siempre _ una mesa cerca de la ventana. | Cer mereu o masă lângă fereastră.
+    tu pedir | ¿Qué _ de postre? | Ce comanzi la desert?
+    el+ pedir | Mi madre _ sopa de primero. | Mama comandă supă la felul întâi.
+    nosotros pedir | Hoy _ el menú del día. | Azi comandăm meniul zilei.
+    vosotros pedir | ¿_ la cuenta ya? | Cereți nota deja?
+    ellos+ pedir | Mis amigos _ unas croquetas para compartir. | Prietenii mei comandă niște crochete de împărțit.
+    el+ servir | El camarero _ las bebidas primero. | Chelnerul servește întâi băuturile.
+    ellos+ servir | En este bar _ el mejor pulpo de la ciudad. | În barul acesta se servește cea mai bună caracatiță din oraș.
+    vosotros servir | ¿_ comidas hasta las cuatro? | Serviți prânzul până la patru?
+    nosotros servir | En nuestro restaurante _ platos caseros. | La restaurantul nostru servim mâncăruri de casă.
+    yo servir | Yo _ el vino y tú cortas el pan. | Eu torn vinul, iar tu tai pâinea.
+    yo repetir | La paella está tan rica que _ siempre. | Paella e atât de bună, că îmi iau mereu încă o porție.
+    tu repetir | ¿_ el pedido, por favor? | Repeți comanda, te rog?
+    el+ repetir | El camarero _ los platos del día. | Chelnerul repetă felurile zilei.
+    vosotros repetir | ¿_ postre o preferís café? | Mai luați o porție de desert sau preferați cafea?
+    yo seguir | _ la recomendación del chef. | Urmez recomandarea bucătarului-șef.
+    tu seguir | ¿_ una dieta especial? | Urmezi o dietă specială?
+    el+ seguir | El restaurante _ abierto en agosto. | Restaurantul este în continuare deschis în august.
+    nosotros seguir | _ al camarero hasta la mesa. | Îl urmăm pe chelner până la masă.
+    yo elegir | Casi siempre _ el pescado del día. | Aproape mereu aleg peștele zilei.
+    tu elegir | Hoy _ tú el restaurante. | Azi alegi tu restaurantul.
+    el+ elegir | Mi novia _ el vino. | Prietena mea alege vinul.
+    vosotros elegir | ¿_ carne o pescado? | Alegeți carne sau pește?
+    ellos+ elegir | Muchos clientes _ la terraza. | Mulți clienți aleg terasa.
+
+a2-06:
+  theme: "O excursie cu mașina"
+  sentences: |
+    yo hacer | Antes del viaje _ una lista de cosas. | Înainte de călătorie fac o listă de lucruri.
+    tu hacer | ¿_ las maletas la noche anterior? | Îți faci bagajele cu o seară înainte?
+    vosotros hacer | ¿_ muchas paradas en el camino? | Faceți multe opriri pe drum?
+    yo poner | Siempre _ gasolina antes de salir. | Pun mereu benzină înainte să plec.
+    tu poner | ¿_ música en el coche? | Pui muzică în mașină?
+    nosotros poner | _ las bicicletas encima del coche. | Punem bicicletele deasupra mașinii.
+    yo salir | Los sábados _ de casa muy temprano. | Sâmbăta plec de acasă foarte devreme.
+    vosotros salir | ¿_ a las seis para evitar el tráfico? | Plecați la șase ca să evitați traficul?
+    ellos+ salir | Muchos coches _ de Madrid los viernes. | Multe mașini ies din Madrid vinerea.
+    yo traer | _ bocadillos para todos. | Aduc sandvișuri pentru toți.
+    el+ traer | Mi suegro siempre _ un mapa de papel. | Socrul meu aduce mereu o hartă de hârtie.
+    yo saber | _ cambiar una rueda. | Știu să schimb o roată.
+    tu saber | ¿_ dónde está la gasolinera? | Știi unde este benzinăria?
+    vosotros saber | ¿_ aparcar en sitios pequeños? | Știți să parcați în locuri mici?
+    yo conocer | _ una carretera muy bonita por la costa. | Cunosc un drum foarte frumos pe coastă.
+    nosotros conocer | _ un mirador cerca de aquí. | Cunoaștem un punct de belvedere în apropiere.
+    ellos+ conocer | Mis amigos _ todos los pueblos de la sierra. | Prietenii mei cunosc toate satele de la munte.
+    yo dar | A veces _ una vuelta en coche por la tarde. | Uneori dau o tură cu mașina după-amiaza.
+    el+ dar | Mi hermano me _ las llaves del coche. | Fratele meu îmi dă cheile mașinii.
+    yo ver | Desde aquí _ las montañas. | De aici văd munții.
+    tu ver | ¿_ aquella señal? | Vezi semnul acela?
+    yo conducir | Normalmente _ yo y mi mujer descansa. | De obicei conduc eu, iar soția mea se odihnește.
+    el+ conducir | Mi padre _ despacio por la montaña. | Tatăl meu conduce încet la munte.
+    vosotros conducir | ¿_ de noche? | Conduceți noaptea?
+
+a2-07:
+  theme: "Vecinii și casa nouă"
+  sentences: |
+    yo decir | Siempre _ buenos días a los vecinos. | Le spun mereu bună dimineața vecinilor.
+    tu decir | ¿Qué _ del color de la fachada? | Ce zici de culoarea fațadei?
+    el+ decir | El arquitecto _ que la casa estará lista en mayo. | Arhitectul spune că locuința va fi gata în mai.
+    nosotros decir | A veces _ que necesitamos un garaje. | Spunem uneori că avem nevoie de un garaj.
+    vosotros decir | ¿Qué _ del jardín? ¿Os gusta? | Ce ziceți de grădină? Vă place?
+    ellos+ decir | Los vecinos _ que el barrio es tranquilo. | Vecinii spun că e un cartier liniștit.
+    yo venir | _ a ver las obras todos los viernes. | Vin să văd lucrările în fiecare vineri.
+    tu venir | ¿_ a cenar a la casa nueva? | Vii la cină în casa nouă?
+    el+ venir | El fontanero _ mañana por la mañana. | Instalatorul vine mâine-dimineață.
+    nosotros venir | _ a presentarnos: somos los vecinos del tercero. | Venim să ne prezentăm: suntem vecinii de la trei.
+    vosotros venir | ¿_ a ver el piso esta tarde? | Veniți să vedeți apartamentul în după-amiaza asta?
+    ellos+ venir | Mis suegros _ a ayudarnos con la mudanza. | Socrii mei vin să ne ajute la mutare.
+    yo oír | Por la noche _ la tele del vecino. | Noaptea aud televizorul vecinului.
+    tu oír | ¿_ ese ruido en el techo? | Auzi zgomotul acela din tavan?
+    el+ oír | Mi abuelo no _ el timbre. | Bunicul meu nu aude soneria.
+    nosotros oír | Desde la cocina _ los pájaros. | Din bucătărie auzim păsările.
+    vosotros oír | ¿_ a los niños de arriba? | Îi auziți pe copiii de sus?
+    ellos+ oír | Los vecinos lo _ todo. | Vecinii aud totul.
+    yo construir | Con mi hijo _ una casa para el perro. | Împreună cu fiul meu construiesc o cușcă pentru câine.
+    tu construir | ¿_ tú mismo la valla? | Construiești chiar tu gardul?
+    el+ construir | Mi cuñado _ casas de madera. | Cumnatul meu construiește case din lemn.
+    nosotros construir | Este año _ una terraza. | Anul acesta construim o terasă.
+    vosotros construir | ¿_ la casa con piedra? | Construiți casa din piatră?
+    ellos+ construir | Los albañiles _ la segunda planta. | Zidarii construiesc etajul al doilea.
+
+a2-08:
+  theme: "Dimineața, acasă"
+  sentences: |
+    yo levantarse | Entre semana _ a las seis y media. | În timpul săptămânii mă trezesc la șase și jumătate.
+    tu levantarse | ¿_ temprano también los domingos? | Te trezești devreme și duminica?
+    el+ levantarse | Mi mujer _ antes que yo. | Soția mea se trezește înaintea mea.
+    vosotros levantarse | ¿A qué hora _ para ir a trabajar? | La ce oră vă treziți ca să mergeți la muncă?
+    yo despertarse | Casi siempre _ sin despertador. | Mă trezesc aproape mereu fără ceas deșteptător.
+    tu despertarse | ¿_ con el ruido de la calle? | Te trezești din cauza zgomotului de pe stradă?
+    el+ despertarse | El bebé _ a las cinco. | Bebelușul se trezește la cinci.
+    nosotros despertarse | Los sábados _ sin prisa. | Sâmbăta ne trezim fără grabă.
+    yo ducharse | Por la mañana _ con agua fría. | Dimineața fac duș cu apă rece.
+    nosotros ducharse | Después del gimnasio _ en casa. | După sală facem duș acasă.
+    vosotros ducharse | ¿_ antes o después del desayuno? | Faceți duș înainte sau după micul dejun?
+    ellos+ ducharse | Mis hijos _ por la noche. | Copiii mei fac duș seara.
+    yo vestirse | _ rápido y salgo de casa. | Mă îmbrac repede și ies din casă.
+    tu vestirse | ¿_ antes de desayunar? | Te îmbraci înainte să iei micul dejun?
+    el+ vestirse | Mi hija pequeña ya _ sola. | Fiica mea cea mică se îmbracă deja singură.
+    vosotros vestirse | ¿_ de forma elegante para la oficina? | Vă îmbrăcați elegant la birou?
+    yo acostarse | Los lunes _ pronto porque estoy cansado. | Lunea mă culc devreme, pentru că sunt obosit.
+    tu acostarse | ¿A qué hora _ normalmente? | La ce oră te culci de obicei?
+    ellos+ acostarse | Los niños _ a las nueve. | Copiii se culcă la nouă.
+    nosotros acostarse | En verano _ muy tarde. | Vara ne culcăm foarte târziu.
+    yo llamarse | Hola, _ Andrés y vivo en el segundo. | Bună, mă numesc Andrés și locuiesc la etajul doi.
+    el+ llamarse | Mi gato _ Bigotes y me despierta cada día. | Pisica mea se numește Bigotes și mă trezește în fiecare zi.
+    vosotros llamarse | ¿Cómo _? | Cum vă numiți?
+    ellos+ llamarse | Mis hijos _ Leo y Marta. | Copiii mei se numesc Leo și Marta.
+
+a2-09:
+  theme: "La școală"
+  sentences: |
+    yo ser | _ profesor de matemáticas. | Sunt profesor de matematică.
+    vosotros ser | ¿_ alumnos de este colegio? | Sunteți elevi la școala aceasta?
+    el+ ser | El examen de historia _ el jueves. | Examenul de istorie este joi.
+    yo ir | Todos los días _ al colegio en bici. | În fiecare zi merg la școală cu bicicleta.
+    nosotros ir | El viernes _ de excursión con la clase. | Vineri mergem în excursie cu clasa.
+    vosotros ir | ¿_ a la biblioteca después de clase? | Mergeți la bibliotecă după ore?
+    ellos+ ir | Mis hijos _ a un colegio público. | Copiii mei merg la o școală de stat.
+    yo hacer | Por la tarde _ los deberes con mi hijo. | După-amiaza fac temele cu fiul meu.
+    tu hacer | ¿Qué _ en el recreo? | Ce faci în recreație?
+    vosotros hacer | ¿_ muchos exámenes este trimestre? | Dați multe examene trimestrul acesta?
+    yo tener | Hoy _ clase de inglés a las diez. | Azi am oră de engleză la zece.
+    tu tener | ¿_ un bolígrafo rojo? | Ai un pix roșu?
+    nosotros tener | Este año _ una profesora nueva. | Anul acesta avem o profesoară nouă.
+    tu poder | ¿_ explicarme este ejercicio? | Poți să-mi explici exercițiul acesta?
+    ellos+ poder | Los alumnos _ usar el diccionario. | Elevii pot folosi dicționarul.
+    vosotros poder | ¿_ hablar más bajo, por favor? | Puteți vorbi mai încet, vă rog?
+    yo pedir | Cuando no entiendo, _ ayuda a la profesora. | Când nu înțeleg, îi cer ajutorul profesoarei.
+    el+ pedir | El profesor _ silencio en clase. | Profesorul cere liniște în clasă.
+    nosotros pedir | Siempre _ más tiempo para el examen. | Cerem mereu mai mult timp la examen.
+    yo conocer | _ a todos los padres de la clase. | Îi cunosc pe toți părinții din clasă.
+    tu conocer | ¿_ a la nueva directora? | O cunoști pe noua directoare?
+    yo levantarse | _ a las siete para llegar a clase. | Mă trezesc la șapte ca să ajung la ore.
+    el+ levantarse | Mi hija _ sin ganas los lunes. | Fiica mea se trezește fără chef lunea.
+    ellos+ levantarse | Los alumnos _ cuando entra el director. | Elevii se ridică în picioare când intră directorul.
+
+a2-10:
+  theme: "Călătorii"
+  sentences: |
+    yo hablar | Hoy _ con la agencia de viajes. | Azi am vorbit cu agenția de turism.
+    tu hablar | ¿_ con el hotel esta mañana? | Ai vorbit cu hotelul în dimineața asta?
+    el+ hablar | El guía _ en tres idiomas. | Ghidul a vorbit în trei limbi.
+    vosotros hablar | ¿_ con la gente del pueblo? | Ați vorbit cu oamenii din sat?
+    yo comer | En este viaje _ de maravilla. | În călătoria asta am mâncat minunat.
+    tu comer | ¿_ alguna vez comida japonesa? | Ai mâncat vreodată mâncare japoneză?
+    nosotros comer | Hoy _ en un restaurante del puerto. | Azi am mâncat la un restaurant din port.
+    vosotros comer | ¿_ ya en el avión? | Ați mâncat deja în avion?
+    yo vivir | _ en cuatro países diferentes. | Am locuit în patru țări diferite.
+    el+ vivir | Mi hermana siempre _ en el extranjero. | Sora mea a locuit mereu în străinătate.
+    ellos+ vivir | Mis tíos _ muchas aventuras en África. | Unchii mei au trăit multe aventuri în Africa.
+    nosotros vivir | Esta semana _ una experiencia increíble. | Săptămâna asta am trăit o experiență incredibilă.
+    yo trabajar | Este verano _ de guía turístico. | Vara asta am lucrat ca ghid turistic.
+    tu trabajar | ¿_ alguna vez en un hotel? | Ai lucrat vreodată la un hotel?
+    ellos+ trabajar | Mis amigos _ en un crucero este año. | Prietenii mei au lucrat pe un vas de croazieră anul acesta.
+    yo viajar | Este año _ mucho en tren. | Anul acesta am călătorit mult cu trenul.
+    tu viajar | ¿_ alguna vez a Canarias? | Ai călătorit vreodată în Canare?
+    el+ viajar | Mi padre nunca _ en avión. | Tatăl meu n-a călătorit niciodată cu avionul.
+    nosotros viajar | Este mes _ por toda Andalucía. | Luna aceasta am călătorit prin toată Andaluzia.
+    vosotros viajar | ¿_ con mucho equipaje? | Ați călătorit cu multe bagaje?
+    yo comprar | Esta mañana _ los billetes de avión. | În dimineața asta am cumpărat biletele de avion.
+    tu comprar | ¿_ ya los recuerdos? | Ai cumpărat deja suvenirurile?
+    ellos+ comprar | Mis padres _ una maleta nueva. | Părinții mei au cumpărat o valiză nouă.
+    vosotros comprar | ¿_ el seguro de viaje? | Ați cumpărat asigurarea de călătorie?
+
+a2-11:
+  theme: "O petrecere de ziua cuiva"
+  sentences: |
+    yo hacer | Esta mañana _ una tarta de chocolate. | În dimineața asta am făcut un tort de ciocolată.
+    tu hacer | ¿_ la lista de invitados? | Ai făcut lista de invitați?
+    vosotros hacer | ¡Qué bien! ¿_ vosotros la decoración? | Ce frumos! Voi ați făcut decorațiunile?
+    yo decir | Hoy _ una mentira para guardar el secreto. | Azi am spus o minciună ca să păstrez secretul.
+    el+ decir | Marta _ que viene a las ocho. | Marta a spus că vine la opt.
+    ellos+ decir | Mis primos _ que traen la bebida. | Verii mei au spus că aduc băutura.
+    yo ver | Por fin _ el regalo perfecto en una tienda. | În sfârșit am văzut cadoul perfect într-un magazin.
+    tu ver | ¿_ los globos en el salón? | Ai văzut baloanele din sufragerie?
+    vosotros ver | ¿_ las fotos de la fiesta? | Ați văzut pozele de la petrecere?
+    yo escribir | _ una tarjeta para Lucía. | Am scris o felicitare pentru Lucía.
+    nosotros escribir | Esta tarde _ las invitaciones. | În după-amiaza asta am scris invitațiile.
+    ellos+ escribir | Sus amigos _ un poema divertido. | Prietenii ei au scris o poezie amuzantă.
+    yo poner | _ las velas en la tarta. | Am pus lumânările pe tort.
+    nosotros poner | _ la mesa para veinte personas. | Am pus masa pentru douăzeci de persoane.
+    vosotros poner | ¿Dónde _ los vasos? | Unde ați pus paharele?
+    el+ volver | Mi marido _ a la tienda por más hielo. | Soțul meu s-a întors la magazin după încă niște gheață.
+    tu volver | ¿Ya _ del supermercado? | Te-ai întors deja de la supermarket?
+    ellos+ volver | Los vecinos _ a quejarse del ruido. | Vecinii s-au plâns din nou de zgomot.
+    el+ abrir | Lucía _ todos los regalos. | Lucía a deschis toate cadourile.
+    tu abrir | ¿_ la botella de cava? | Ai deschis sticla de cava?
+    vosotros abrir | ¿_ la puerta a los invitados? | Le-ați deschis ușa invitaților?
+    yo romper | ¡Lo siento! _ una copa sin querer. | Îmi pare rău! Am spart un pahar din greșeală.
+    el+ romper | El perro _ dos globos. | Câinele a spart două baloane.
+    ellos+ romper | Los niños _ la piñata. | Copiii au spart piñata.
+
+a2-12:
+  theme: "O duminică leneșă"
+  sentences: |
+    yo levantarse | Hoy _ a las once. | Azi m-am trezit la unsprezece.
+    tu levantarse | ¿_ tarde esta mañana? | Te-ai trezit târziu în dimineața asta?
+    el+ levantarse | Pablo todavía no _. | Pablo încă nu s-a trezit.
+    nosotros levantarse | Este domingo _ sin despertador. | Duminica aceasta ne-am trezit fără ceas.
+    vosotros levantarse | ¿_ ya o seguís en la cama? | V-ați trezit deja sau sunteți tot în pat?
+    yo ducharse | _ después de desayunar. | Am făcut duș după micul dejun.
+    tu ducharse | ¿_ antes de salir a pasear? | Ai făcut duș înainte să ieși la plimbare?
+    el+ ducharse | Mi hijo _ en cinco minutos. | Fiul meu a făcut duș în cinci minute.
+    vosotros ducharse | ¿_ con agua caliente? | Ați făcut duș cu apă caldă?
+    ellos+ ducharse | Los niños _ después de la piscina. | Copiii au făcut duș după piscină.
+    yo quedarse | Esta tarde _ en el sofá con un libro. | În după-amiaza asta am rămas pe canapea cu o carte.
+    tu quedarse | ¿_ en casa todo el día? | Ai rămas acasă toată ziua?
+    el+ quedarse | El gato _ dormido encima de mí. | Pisica a adormit pe mine.
+    nosotros quedarse | Hoy _ en pijama hasta mediodía. | Azi am rămas în pijama până la prânz.
+    vosotros quedarse | ¿_ en casa por la lluvia? | Ați rămas acasă din cauza ploii?
+    yo divertirse | _ mucho con ese juego de mesa. | M-am distrat mult cu jocul acela de societate.
+    nosotros divertirse | Esta tarde _ viendo películas antiguas. | În după-amiaza asta ne-am distrat uitându-ne la filme vechi.
+    vosotros divertirse | ¿_ en el parque? | V-ați distrat în parc?
+    ellos+ divertirse | Mis sobrinos _ en la cocina haciendo galletas. | Nepoții mei s-au distrat în bucătărie făcând biscuiți.
+    yo acostarse | Hoy _ un rato después de comer. | Azi m-am întins puțin după masă.
+    tu acostarse | ¿_ muy tarde esta noche? | Te-ai culcat foarte târziu noaptea asta?
+    el+ acostarse | Mi mujer _ pronto porque mañana trabaja. | Soția mea s-a culcat devreme, pentru că mâine lucrează.
+    nosotros acostarse | Esta semana _ tarde todos los días. | Săptămâna asta ne-am culcat târziu în fiecare zi.
+    ellos+ acostarse | Los abuelos _ a dormir la siesta. | Bunicii s-au culcat să-și facă siesta.
+
+a2-13:
+  theme: "O seară în oraș"
+  sentences: |
+    yo hablar | Anoche _ con el dueño del bar. | Aseară am vorbit cu patronul barului.
+    tu hablar | ¿_ con Marcos en la fiesta? | Ai vorbit cu Marcos la petrecere?
+    vosotros hablar | ¿De qué _ toda la noche? | Despre ce ați vorbit toată noaptea?
+    ellos+ hablar | Mis amigas _ de música hasta las dos. | Prietenele mele au vorbit despre muzică până la două.
+    yo trabajar | El sábado _ hasta las nueve y luego fui al centro. | Sâmbătă am lucrat până la nouă și apoi m-am dus în centru.
+    el+ trabajar | Mi hermana _ de camarera el verano pasado. | Sora mea a lucrat ca ospătăriță vara trecută.
+    tu trabajar | ¿_ anoche en el bar? | Ai lucrat aseară la bar?
+    yo comer | Ayer _ unas tapas buenísimas. | Ieri am mâncat niște tapas grozave.
+    nosotros comer | El viernes _ una pizza antes del cine. | Vineri am mâncat o pizza înainte de film.
+    vosotros comer | ¿Dónde _ el sábado? | Unde ați mâncat sâmbătă?
+    el+ comer | Luis _ demasiado y no quiso bailar. | Luis a mâncat prea mult și n-a vrut să danseze.
+    yo beber | Anoche _ solo agua porque conducía. | Aseară am băut doar apă, pentru că eram cu mașina.
+    tu beber | ¿_ un cóctel en la azotea? | Ai băut un cocktail pe terasa de pe acoperiș?
+    ellos+ beber | Mis amigos _ sidra en un bar asturiano. | Prietenii mei au băut cidru într-un bar asturian.
+    yo vivir | En 2015 _ una noche inolvidable en Sevilla. | În 2015 am trăit o noapte de neuitat la Sevilla.
+    nosotros vivir | _ tres años en el centro, al lado de los teatros. | Am locuit trei ani în centru, lângă teatre.
+    vosotros vivir | ¿_ mucho tiempo en ese barrio? | Ați locuit mult timp în cartierul acela?
+    el+ escribir | Ana me _ a medianoche para salir. | Ana mi-a scris la miezul nopții ca să ieșim.
+    tu escribir | ¿_ el nombre del local? | Ai scris numele localului?
+    ellos+ escribir | Los músicos _ esa canción en un café. | Muzicienii au scris cântecul acela într-o cafenea.
+    yo salir | El sábado pasado _ con mis compañeros. | Sâmbăta trecută am ieșit cu colegii mei.
+    nosotros salir | Anoche _ del teatro a las once. | Aseară am ieșit de la teatru la unsprezece.
+    vosotros salir | ¿Con quién _ anoche? | Cu cine ați ieșit aseară?
+    el+ salir | Carmen _ temprano de la discoteca. | Carmen a plecat devreme din discotecă.
+
+a2-14:
+  theme: "La concert"
+  sentences: |
+    yo llegar | Anoche _ al concierto una hora antes. | Aseară am ajuns la concert cu o oră mai devreme.
+    tu llegar | ¿_ a tiempo para la primera canción? | Ai ajuns la timp pentru primul cântec?
+    vosotros llegar | ¿Cómo _ al estadio? | Cum ați ajuns la stadion?
+    ellos+ llegar | Los músicos _ en furgoneta. | Muzicienii au ajuns cu duba.
+    yo buscar | Ayer _ entradas por internet. | Ieri am căutat bilete pe internet.
+    el+ buscar | Mi amiga _ su asiento en la oscuridad. | Prietena mea și-a căutat locul pe întuneric.
+    nosotros buscar | _ un sitio cerca del escenario. | Am căutat un loc aproape de scenă.
+    yo pagar | _ cincuenta euros por la entrada. | Am plătit cincizeci de euro pe bilet.
+    tu pagar | ¿Cuánto _ por la camiseta del grupo? | Cât ai plătit pe tricoul formației?
+    vosotros pagar | ¿_ las bebidas con tarjeta? | Ați plătit băuturile cu cardul?
+    yo empezar | El año pasado _ a tocar la guitarra. | Anul trecut am început să cânt la chitară.
+    el+ empezar | El concierto _ con media hora de retraso. | Concertul a început cu o jumătate de oră întârziere.
+    vosotros empezar | ¿Cuándo _ a cantar juntos? | Când ați început să cântați împreună?
+    yo tocar | Ayer _ el piano delante de mucha gente. | Ieri am cântat la pian în fața multor oameni.
+    el+ tocar | El grupo _ sus mejores canciones. | Formația a cântat cele mai bune piese ale sale.
+    ellos+ tocar | Los violinistas _ de pie. | Violoniștii au cântat în picioare.
+    yo leer | Ayer _ una entrevista con la cantante. | Ieri am citit un interviu cu cântăreața.
+    el+ leer | Mi hermano _ la noticia en el periódico. | Fratele meu a citit știrea în ziar.
+    vosotros leer | ¿_ la crítica del concierto? | Ați citit cronica concertului?
+    ellos+ oír | Los vecinos _ la música desde casa. | Vecinii au auzit muzica de acasă.
+    el+ oír | Mi abuela _ esa canción por la radio. | Bunica mea a auzit cântecul acela la radio.
+    tu oír | ¿_ al público cantar? | Ai auzit publicul cântând?
+    ellos+ creer | Los fans no _ la noticia. | Fanii n-au crezut știrea.
+    el+ creer | Al principio, el cantante _ que era una broma. | La început, cântărețul a crezut că era o glumă.
+
+a2-15:
+  theme: "Vacanța trecută"
+  sentences: |
+    el+ ser | El viaje _ larguísimo. | Călătoria a fost foarte lungă.
+    ellos+ ser | Las vacaciones _ demasiado cortas. | Vacanța a fost prea scurtă.
+    nosotros ser | _ los primeros en llegar a la playa. | Am fost primii care au ajuns la plajă.
+    vosotros ser | ¿_ los ganadores del concurso de paellas? | Voi ați fost câștigătorii concursului de paella?
+    yo ser | En aquel viaje _ el traductor del grupo. | În călătoria aceea am fost traducătorul grupului.
+    tu ser | ¿_ tú quien reservó el hotel? | Tu ai fost cel care a rezervat hotelul?
+    yo ir | El verano pasado _ a Menorca. | Vara trecută am mers în Menorca.
+    tu ir | ¿_ en avión o en barco? | Ai mers cu avionul sau cu vaporul?
+    el+ ir | Mi hija _ a un campamento en julio. | Fiica mea a mers într-o tabără în iulie.
+    nosotros ir | El último día _ de compras. | În ultima zi am mers la cumpărături.
+    vosotros ir | ¿_ a la isla en ferri? | Ați mers pe insulă cu feribotul?
+    ellos+ ir | Mis padres _ a un balneario. | Părinții mei au mers la o stațiune balneară.
+    yo estar | _ dos semanas en un pueblo de pescadores. | Am stat două săptămâni într-un sat de pescari.
+    tu estar | ¿Cuánto tiempo _ en Granada? | Cât timp ai stat la Granada?
+    el+ estar | El tiempo _ fatal toda la semana. | Vremea a fost îngrozitoare toată săptămâna.
+    nosotros estar | _ tres horas en el aeropuerto. | Am stat trei ore în aeroport.
+    vosotros estar | ¿_ en el mismo hotel que nosotros? | Ați stat la același hotel ca noi?
+    ellos+ estar | Los niños _ en la piscina todo el día. | Copiii au stat la piscină toată ziua.
+    yo tener | _ que cambiar el vuelo. | A trebuit să schimb zborul.
+    tu tener | ¿_ algún problema con la reserva? | Ai avut vreo problemă cu rezervarea?
+    el+ tener | Mi mujer _ fiebre el primer día. | Soția mea a avut febră în prima zi.
+    nosotros tener | _ mucha suerte con el tiempo. | Am avut mult noroc cu vremea.
+    vosotros tener | ¿_ una habitación con vistas al mar? | Ați avut o cameră cu vedere la mare?
+    ellos+ tener | Mis amigos _ un accidente sin importancia. | Prietenii mei au avut un accident neînsemnat.
+
+a2-16:
+  theme: "Mutarea și decorarea casei"
+  sentences: |
+    yo hacer | Ayer _ una estantería con madera vieja. | Ieri am făcut o etajeră din lemn vechi.
+    tu hacer | ¿_ las cortinas tú sola? | Ai făcut perdelele singură?
+    el+ hacer | Mi suegro _ una mesa para el comedor. | Socrul meu a făcut o masă pentru sufragerie.
+    vosotros hacer | ¿Cuándo _ la mudanza? | Când v-ați mutat?
+    yo poder | Al final _ subir el sofá por la escalera. | Până la urmă am putut urca pe scări canapeaua.
+    nosotros poder | _ pintar el salón en un día. | Am putut zugrăvi sufrageria într-o zi.
+    vosotros poder | ¿_ colgar la lámpara? | Ați putut să agățați lampa?
+    ellos+ poder | Los técnicos no _ instalar el horno. | Tehnicienii n-au putut instala cuptorul.
+    yo poner | _ dos cuadros encima del sofá. | Am pus două tablouri deasupra canapelei.
+    tu poner | ¿Dónde _ el espejo grande? | Unde ai pus oglinda mare?
+    nosotros poner | _ una alfombra en el dormitorio. | Am pus un covor în dormitor.
+    ellos+ poner | Mis hijos _ pegatinas en la pared. | Copiii mei au pus abțibilduri pe perete.
+    yo querer | _ pintar la cocina de azul, pero era muy oscuro. | Am vrut să zugrăvesc bucătăria în albastru, dar era prea închis.
+    el+ querer | El dueño no _ bajar el alquiler. | Proprietarul n-a vrut să scadă chiria.
+    vosotros querer | ¿_ comprar el piso del centro? | Ați vrut să cumpărați apartamentul din centru?
+    tu venir | ¿_ a la inauguración de la casa? | Ai venit la petrecerea de casă nouă?
+    el+ venir | El electricista _ el martes. | Electricianul a venit marți.
+    ellos+ venir | Nuestros amigos _ a ayudar con las cajas. | Prietenii noștri au venit să ne ajute cu cutiile.
+    vosotros venir | ¿_ en furgoneta con los muebles? | Ați venit cu duba cu mobila?
+    yo saber | Ayer _ que el piso ya estaba vendido. | Ieri am aflat că apartamentul era deja vândut.
+    tu saber | ¿Cómo _ que buscábamos casa? | Cum ai aflat că ne căutam casă?
+    nosotros saber | Enseguida _ que era nuestra casa ideal. | Am știut imediat că era casa noastră ideală.
+    ellos+ saber | Los vecinos _ la noticia antes que nosotros. | Vecinii au aflat vestea înaintea noastră.
+    nosotros venir | _ a vivir aquí hace tres años. | Am venit să locuim aici acum trei ani.
+
+a2-17:
+  theme: "Oaspeți din străinătate"
+  sentences: |
+    yo decir | Por teléfono _ que podían quedarse en casa. | La telefon am spus că pot sta la noi.
+    tu decir | ¿Qué _ cuando los viste en la puerta? | Ce ai spus când i-ai văzut la ușă?
+    el+ decir | Mi amigo alemán _ "gracias" veinte veces. | Prietenul meu german a spus „mulțumesc” de douăzeci de ori.
+    vosotros decir | ¿_ algo en inglés? | Ați spus ceva în engleză?
+    ellos+ decir | Nuestros invitados _ que la cena estaba riquísima. | Invitații noștri au spus că mâncarea era delicioasă.
+    yo traer | Del viaje _ queso y chocolate. | Din călătorie am adus brânză și ciocolată.
+    el+ traer | Sophie _ regalos para los niños. | Sophie a adus cadouri pentru copii.
+    vosotros traer | ¿Qué _ de Italia? | Ce ați adus din Italia?
+    ellos+ traer | Mis primos _ una botella de vino francés. | Verii mei au adus o sticlă de vin franțuzesc.
+    yo conducir | _ hasta el aeropuerto para recogerlos. | Am condus până la aeroport ca să-i iau.
+    nosotros conducir | _ toda la noche para llegar a tiempo. | Am condus toată noaptea ca să ajungem la timp.
+    ellos+ conducir | Nuestros amigos _ desde París. | Prietenii noștri au condus de la Paris.
+    yo traducir | En la cena _ para todos. | La cină am tradus pentru toți.
+    tu traducir | ¿_ la carta del restaurante? | Ai tradus meniul restaurantului?
+    el+ traducir | Mi hija _ las canciones al inglés. | Fiica mea a tradus cântecele în engleză.
+    vosotros traducir | ¿_ el chiste? | Ați tradus gluma?
+    yo dar | El domingo _ una vuelta con ellos por el barrio. | Duminică am făcut o tură cu ei prin cartier.
+    el+ dar | Mi madre les _ la mejor habitación. | Mama le-a dat cea mai bună cameră.
+    nosotros dar | _ una fiesta de bienvenida. | Am dat o petrecere de bun venit.
+    vosotros dar | ¿_ un paseo por el centro? | Ați făcut o plimbare prin centru?
+    tu ver | ¿_ a los invitados en la estación? | I-ai văzut pe invitați la gară?
+    el+ ver | John _ el mar por primera vez. | John a văzut marea pentru prima dată.
+    nosotros ver | Con ellos _ el Museo del Prado. | Împreună cu ei am văzut Muzeul Prado.
+    vosotros ver | ¿_ un espectáculo de flamenco? | Ați văzut un spectacol de flamenco?
+
+a2-18:
+  theme: "O nuntă"
+  sentences: |
+    yo pedir | En la boda _ una canción al músico. | La nuntă i-am cerut un cântec muzicianului.
+    el+ pedir | El novio _ silencio para hablar. | Mirele a cerut liniște ca să vorbească.
+    ellos+ pedir | Los invitados _ un beso de los novios. | Invitații au cerut un sărut al mirilor.
+    vosotros pedir | ¿_ permiso para salir antes del trabajo? | Ați cerut voie să plecați mai devreme de la muncă?
+    el+ servir | El camarero _ el cava muy frío. | Chelnerul a servit cava foarte rece.
+    ellos+ servir | Los camareros _ marisco de primero. | Chelnerii au servit fructe de mare la felul întâi.
+    nosotros servir | _ la tarta a medianoche. | Am servit tortul la miezul nopții.
+    yo repetir | _ postre porque estaba buenísimo. | Am mai luat o porție de desert, pentru că era grozav.
+    el+ repetir | La novia _ las palabras del alcalde. | Mireasa a repetat cuvintele primarului.
+    ellos+ repetir | Los músicos _ la última canción. | Muzicienii au repetat ultimul cântec.
+    yo sentir | Al verlos bailar, _ mucha alegría. | Când i-am văzut dansând, am simțit multă bucurie.
+    el+ sentir | El padre de la novia _ una gran emoción. | Tatăl miresei a simțit o mare emoție.
+    vosotros sentir | ¿_ frío durante la ceremonia? | V-a fost frig în timpul ceremoniei?
+    tu preferir | ¿_ la carne o el pescado? | Ai preferat carnea sau peștele?
+    el+ preferir | Mi abuelo _ sentarse cerca de la puerta. | Bunicul meu a preferat să stea lângă ușă.
+    ellos+ preferir | Los novios _ una boda pequeña. | Mirii au preferat o nuntă mică.
+    vosotros preferir | ¿Por qué _ ir en taxi? | De ce ați preferat să mergeți cu taxiul?
+    yo dormir | Después de la boda _ hasta mediodía. | După nuntă am dormit până la prânz.
+    tu dormir | ¿_ en el hotel de los invitados? | Ai dormit la hotelul invitaților?
+    el+ dormir | El bebé _ durante toda la ceremonia. | Bebelușul a dormit toată ceremonia.
+    ellos+ dormir | Mis tíos _ solo tres horas. | Unchii mei au dormit doar trei ore.
+    vosotros dormir | ¿_ bien después de la fiesta? | Ați dormit bine după petrecere?
+    el+ morir | El abuelo de la novia _ el año anterior. | Bunicul miresei murise cu un an înainte.
+    ellos+ morir | Los novios casi _ de risa con el discurso. | Mirii aproape că au murit de râs la discurs.
+
+a2-19:
+  theme: "Orașe de vizitat"
+  sentences: |
+    yo hacer perfecto | Hoy _ cien fotos en Toledo. | Azi am făcut o sută de poze la Toledo.
+    tu hacer indefinido | ¿Qué _ ayer en Salamanca? | Ce ai făcut ieri la Salamanca?
+    vosotros hacer perfecto | ¿_ ya la visita guiada? | Ați făcut deja turul ghidat?
+    nosotros hacer indefinido | El año pasado _ una ruta por Galicia. | Anul trecut am făcut un traseu prin Galicia.
+    yo ir indefinido | Anteayer _ a la catedral. | Alaltăieri am mers la catedrală.
+    tu ir perfecto | ¿_ alguna vez a Bilbao? | Ai fost vreodată la Bilbao?
+    ellos+ ir perfecto | Esta mañana los turistas _ al castillo. | În dimineața asta turiștii au mers la castel.
+    vosotros ir indefinido | ¿Cuándo _ a Barcelona? | Când ați fost la Barcelona?
+    yo ver perfecto | Esta semana _ tres museos. | Săptămâna asta am văzut trei muzee.
+    el+ ver indefinido | Mi mujer _ la Alhambra en 2018. | Soția mea a văzut Alhambra în 2018.
+    nosotros ver perfecto | Hoy _ la Sagrada Familia por fuera. | Azi am văzut Sagrada Familia pe dinafară.
+    vosotros ver indefinido | ¿_ el acueducto cuando pasasteis por Segovia? | Ați văzut apeductul când ați trecut prin Segovia?
+    yo estar perfecto | Este año _ dos veces en Valencia. | Anul acesta am fost de două ori la Valencia.
+    tu estar indefinido | ¿_ en Lisboa el mes pasado? | Ai fost la Lisabona luna trecută?
+    el+ estar perfecto | Mi hermano nunca _ en Córdoba. | Fratele meu n-a fost niciodată la Córdoba.
+    ellos+ estar indefinido | Mis padres _ en Roma hace dos años. | Părinții mei au fost la Roma acum doi ani.
+    yo comer indefinido | Anoche _ churros en la plaza Mayor. | Aseară am mâncat churros în Plaza Mayor.
+    tu comer perfecto | ¿_ ya pinchos en San Sebastián? | Ai mâncat deja pinchos la San Sebastián?
+    nosotros comer perfecto | Hoy _ cerca del río. | Azi am mâncat lângă râu.
+    vosotros comer indefinido | ¿Qué _ ayer en Valencia? | Ce ați mâncat ieri la Valencia?
+    yo viajar perfecto | Este mes _ a tres ciudades. | Luna aceasta am călătorit în trei orașe.
+    el+ viajar indefinido | Marta _ a Praga la semana pasada. | Marta a călătorit la Praga săptămâna trecută.
+    ellos+ viajar perfecto | Mis hijos nunca _ solos. | Copiii mei n-au călătorit niciodată singuri.
+    nosotros viajar indefinido | En 2020 _ a Sevilla en tren. | În 2020 am călătorit la Sevilla cu trenul.
+
+a2-20:
+  theme: "Copilăria"
+  sentences: |
+    yo hablar | De niño _ solo con mis juguetes. | Când eram copil, vorbeam singur cu jucăriile mele.
+    el+ hablar | Mi hermana _ muchísimo en clase. | Sora mea vorbea foarte mult în clasă.
+    nosotros hablar | En casa siempre _ rumano. | Acasă vorbeam mereu română.
+    vosotros hablar | ¿_ en clase sin permiso? | Vorbeați în clasă fără voie?
+    yo jugar | Todas las tardes _ en la calle. | În fiecare după-amiază mă jucam pe stradă.
+    tu jugar | ¿_ con muñecas o con coches? | Te jucai cu păpuși sau cu mașinuțe?
+    nosotros jugar | En el recreo _ al escondite. | În recreație ne jucam de-a v-ați ascunselea.
+    vosotros jugar | ¿A qué _ en el parque? | De-a ce vă jucați în parc?
+    ellos+ jugar | Los niños del barrio _ al fútbol en la plaza. | Copiii din cartier jucau fotbal în piață.
+    yo comer | De pequeño _ pocas verduras: ahora me encantan. | Când eram mic, mâncam puține legume; acum îmi plac la nebunie.
+    tu comer | ¿_ en el comedor del colegio? | Mâncai la cantina școlii?
+    nosotros comer | Los domingos _ en casa de la abuela. | Duminica mâncam la bunica.
+    ellos+ comer | Mis hermanos _ más que yo. | Frații mei mâncau mai mult decât mine.
+    yo vivir | De niño _ cerca de un bosque. | Când eram copil, locuiam lângă o pădure.
+    tu vivir | ¿Dónde _ cuando eras pequeña? | Unde locuiai când erai mică?
+    el+ vivir | Mi mejor amigo _ en la misma calle. | Cel mai bun prieten al meu locuia pe aceeași stradă.
+    vosotros vivir | ¿_ en una casa con jardín? | Locuiați într-o casă cu grădină?
+    yo tener | _ miedo a la oscuridad. | Îmi era frică de întuneric.
+    tu tener | ¿_ una bici de pequeño? | Aveai bicicletă când erai mic?
+    el+ tener | Nuestra maestra _ mucha paciencia. | Învățătoarea noastră avea multă răbdare.
+    vosotros tener | ¿_ muchos juguetes? | Aveați multe jucării?
+    yo querer | De pequeño _ ser astronauta. | Când eram mic, voiam să fiu astronaut.
+    ellos+ querer | Mis padres _ una casa más grande. | Părinții mei voiau o casă mai mare.
+    nosotros querer | Siempre _ quedarnos un rato más. | Voiam mereu să mai rămânem puțin.
+
+a2-21:
+  theme: "Bunicii și viața la sat"
+  sentences: |
+    yo ser | Cuando _ pequeño, pasaba los veranos en el pueblo. | Când eram mic, îmi petreceam verile la sat.
+    tu ser | ¿_ el nieto favorito de tu abuela? | Erai nepotul preferat al bunicii tale?
+    el+ ser | Mi abuelo _ panadero. | Bunicul meu era brutar.
+    nosotros ser | En el pueblo _ pocos niños. | La sat eram puțini copii.
+    vosotros ser | ¿_ amigos del hijo del alcalde? | Erați prieteni cu fiul primarului?
+    ellos+ ser | Las calles _ de tierra. | Străzile erau de pământ.
+    el+ ser | La casa de mis abuelos _ muy fría en invierno. | Casa bunicilor mei era foarte rece iarna.
+    ellos+ ser | En aquella época las familias _ más grandes. | Pe vremea aceea familiile erau mai mari.
+    yo ir | Cada mañana _ a por leche fresca. | În fiecare dimineață mă duceam după lapte proaspăt.
+    tu ir | ¿_ al río con tus primos? | Mergeai la râu cu verii tăi?
+    el+ ir | Mi abuela _ a misa todos los domingos. | Bunica mea mergea la biserică în fiecare duminică.
+    nosotros ir | En agosto _ a las fiestas del pueblo. | În august mergeam la sărbătorile satului.
+    vosotros ir | ¿_ al campo en burro? | Mergeați la câmp cu măgarul?
+    ellos+ ir | Los niños _ a la escuela a pie. | Copiii mergeau la școală pe jos.
+    el+ ir | Mi abuelo siempre _ con sombrero. | Bunicul meu umbla mereu cu pălărie.
+    vosotros ir | ¿Con quién _ a coger setas? | Cu cine mergeați la cules de ciuperci?
+    yo ver | Desde mi cama _ las estrellas. | Din patul meu vedeam stelele.
+    tu ver | ¿_ a tus abuelos cada verano? | Îți vedeai bunicii în fiecare vară?
+    el+ ver | Mi abuela no _ bien sin gafas. | Bunica mea nu vedea bine fără ochelari.
+    nosotros ver | Desde la ventana _ las vacas. | De la fereastră vedeam vacile.
+    vosotros ver | ¿_ la tele en casa de los abuelos? | Vă uitați la televizor la bunici?
+    ellos+ ver | Mis abuelos solo _ las noticias. | Bunicii mei se uitau doar la știri.
+    yo ir | Los sábados _ con mi abuelo al mercado. | Sâmbăta mergeam cu bunicul la piață.
+    nosotros ver | En Navidad _ a toda la familia. | De Crăciun ne vedeam cu toată familia.
+
+a2-22:
+  theme: "O zi cu ghinion"
+  sentences: |
+    yo estar imperfecto | _ en la ducha cuando se cortó el agua. | Eram la duș când s-a oprit apa.
+    el+ estar imperfecto | El coche _ en doble fila cuando pasó la grúa. | Mașina era parcată pe a doua bandă când a trecut platforma.
+    nosotros estar indefinido | Ayer _ una hora en el ascensor. | Ieri am stat o oră în lift.
+    vosotros estar imperfecto | ¿Dónde _ cuando empezó la tormenta? | Unde erați când a început furtuna?
+    el+ ser indefinido | Ayer _ el peor día del año. | Ieri a fost cea mai proastă zi din an.
+    ellos+ ser imperfecto | _ las ocho y ya iba tarde. | Era ora opt și eram deja în întârziere.
+    yo tener imperfecto | _ mucha prisa y olvidé las llaves. | Eram foarte grăbit și mi-am uitat cheile.
+    tu tener imperfecto | ¿_ el móvil sin batería? | Aveai telefonul descărcat?
+    ellos+ tener indefinido | Mis compañeros _ que esperarme media hora. | Colegii mei au trebuit să mă aștepte o jumătate de oră.
+    vosotros tener indefinido | ¿_ un accidente con la moto? | Ați avut un accident cu motocicleta?
+    el+ hacer imperfecto | _ mucho frío y salí sin abrigo. | Era foarte frig și am ieșit fără palton.
+    yo hacer indefinido | En la reunión _ el ridículo. | La ședință m-am făcut de râs.
+    tu hacer indefinido | ¿Y qué _ sin dinero ni teléfono? | Și ce ai făcut fără bani și fără telefon?
+    vosotros hacer indefinido | ¿Qué _ al ver el coche roto? | Ce ați făcut când ați văzut mașina stricată?
+    yo ir imperfecto | _ por la calle cuando me caí. | Mergeam pe stradă când am căzut.
+    nosotros ir indefinido | Después _ al hospital en taxi. | Apoi am mers la spital cu taxiul.
+    vosotros ir imperfecto | ¿Adónde _ con tanta prisa? | Unde vă duceați atât de grăbiți?
+    yo llegar indefinido | _ tarde a la entrevista. | Am ajuns târziu la interviu.
+    el+ llegar indefinido | El autobús no _ nunca. | Autobuzul n-a mai ajuns deloc.
+    ellos+ llegar imperfecto | Los trenes siempre _ con retraso. | Trenurile ajungeau mereu cu întârziere.
+    yo ver indefinido | De repente _ el perro con mi zapato. | Deodată am văzut câinele cu pantoful meu.
+    tu ver indefinido | ¿_ la mancha en la camisa? | Ai văzut pata de pe cămașă?
+    el+ ver imperfecto | El conductor no _ nada por la niebla. | Șoferul nu vedea nimic din cauza ceții.
+    nosotros ser imperfecto | _ diez personas y solo quedaban dos sillas. | Eram zece oameni și mai rămăseseră doar două scaune.
+
+a2-23:
+  theme: "În clasă"
+  sentences: |
+    tu hablar | _ más alto, por favor. | Vorbește mai tare, te rog.
+    vosotros hablar | _ en español, no en rumano. | Vorbiți în spaniolă, nu în română.
+    el hablar | Por favor, _ más despacio. | Vorbiți mai rar, vă rog.
+    ellos hablar | Señores, _ con la directora. | Domnilor, vorbiți cu directoarea.
+    tu comer | _ el bocadillo en el recreo. | Mănâncă sandvișul în recreație.
+    vosotros comer | Chicos, _ algo antes del examen. | Copii, mâncați ceva înainte de examen.
+    el comer | Señor Ruiz, _ con nosotros en el comedor. | Domnule Ruiz, mâncați cu noi la cantină.
+    ellos comer | _ ustedes primero, los profesores pueden esperar. | Mâncați dumneavoastră întâi, profesorii pot aștepta.
+    tu escribir | _ tu nombre en la hoja. | Scrie-ți numele pe foaie.
+    vosotros escribir | _ una redacción sobre vuestra familia. | Scrieți o compunere despre familia voastră.
+    el escribir | _ aquí su número de teléfono, por favor. | Scrieți aici numărul dumneavoastră de telefon, vă rog.
+    ellos escribir | Señoras, _ sus datos en este formulario. | Doamnelor, scrieți-vă datele în acest formular.
+    tu abrir | _ la ventana, hace calor en clase. | Deschide fereastra, e cald în clasă.
+    vosotros abrir | _ el libro por la página veinte. | Deschideți cartea la pagina douăzeci.
+    el abrir | _ usted el sobre del examen. | Deschideți dumneavoastră plicul cu examenul.
+    ellos abrir | Señores padres, _ el correo del colegio. | Stimați părinți, deschideți e-mailul de la școală.
+    tu mirar | _ la pizarra, por favor. | Uită-te la tablă, te rog.
+    vosotros mirar | _ esta foto y describidla. | Uitați-vă la poza aceasta și descrieți-o.
+    el mirar | _ estas notas, señora López. | Uitați-vă la notele acestea, doamnă López.
+    ellos mirar | _ ustedes el horario en la puerta. | Uitați-vă la orarul de pe ușă.
+    tu escuchar | _ el diálogo dos veces. | Ascultă dialogul de două ori.
+    vosotros escuchar | _ con atención la pregunta. | Ascultați cu atenție întrebarea.
+    el escuchar | _ un momento, por favor, señor director. | Ascultați o clipă, vă rog, domnule director.
+    ellos escuchar | Señores, _ las instrucciones. | Domnilor, ascultați instrucțiunile.
+
+a2-24:
+  theme: "Pregătim masa de sărbătoare"
+  sentences: |
+    tu hacer | _ la ensalada mientras frío las patatas. | Fă salata în timp ce prăjesc cartofii.
+    vosotros hacer | _ sitio en la nevera para la tarta. | Faceți loc în frigider pentru tort.
+    el hacer | Señora, _ una foto de la mesa, por favor. | Doamnă, faceți o poză mesei, vă rog.
+    tu poner | _ el mantel blanco. | Pune fața de masă albă.
+    vosotros poner | _ los platos y las copas. | Puneți farfuriile și paharele.
+    ellos poner | _ los abrigos en el dormitorio, por favor. | Puneți paltoanele în dormitor, vă rog.
+    tu salir | _ a comprar pan. | Ieși să cumperi pâine.
+    vosotros salir | Niños, _ de la cocina, que quema. | Copii, ieșiți din bucătărie, că arde.
+    el salir | _ usted al jardín, hace una noche estupenda. | Ieșiți în grădină, e o seară minunată.
+    tu tener | _ paciencia: el cordero necesita dos horas. | Ai răbdare: mielul are nevoie de două ore.
+    vosotros tener | _ cuidado con el horno. | Aveți grijă la cuptor.
+    el tener | _, señor, su copa de vino. | Poftiți, domnule, paharul dumneavoastră cu vin.
+    tu venir | _ a probar la salsa. | Vino să guști sosul.
+    vosotros venir | ¡_ a la mesa, que se enfría! | Veniți la masă, că se răcește!
+    ellos venir | _ ustedes a las nueve. | Veniți la ora nouă.
+    tu decir | _ a tu hermano que la cena está lista. | Spune-i fratelui tău că e gata cina.
+    vosotros decir | _ qué queréis beber. | Spuneți ce vreți să beți.
+    el decir | _, ¿le gusta el pescado? | Spuneți-mi, vă place peștele?
+    tu ir | _ a por las sillas del garaje. | Du-te după scaunele din garaj.
+    vosotros ir | _ a lavaros las manos. | Duceți-vă să vă spălați pe mâini.
+    el ir | _ al salón, ahora llevo el café. | Mergeți în sufragerie, aduc acum cafeaua.
+    tu ser | _ amable con los invitados. | Fii amabil cu invitații.
+    vosotros ser | _ puntuales, por favor. | Fiți punctuali, vă rog.
+    ellos ser | ¡_ bienvenidos a nuestra casa! | Bine ați venit în casa noastră!
+
+a2-25:
+  theme: "O dimineață pe fugă"
+  sentences: |
+    tu levantarse | _, ya son las siete y media. | Trezește-te, e deja șapte și jumătate.
+    vosotros levantarse | ¡_, dormilones! | Treziți-vă, somnoroșilor!
+    el levantarse | _ despacio, señor, está mareado. | Ridicați-vă încet, domnule, sunteți amețit.
+    ellos levantarse | _, por favor, vamos a cerrar la sala. | Ridicați-vă, vă rog, urmează să închidem sala.
+    tu sentarse | _ a desayunar, solo tienes cinco minutos. | Așază-te la micul dejun, ai doar cinci minute.
+    vosotros sentarse | _ en el coche, que nos vamos. | Așezați-vă în mașină, că plecăm.
+    el sentarse | _ aquí, el doctor viene ahora. | Luați loc aici, doctorul vine imediat.
+    ellos sentarse | _ donde quieran. | Așezați-vă unde doriți.
+    tu ducharse | _ rápido, tu hermana también espera. | Fă duș repede, așteaptă și sora ta.
+    vosotros ducharse | _ antes de cenar, así mañana vamos más rápido. | Faceți duș înainte de cină, așa mâine ne mișcăm mai repede.
+    el ducharse | _ con agua tibia, señor Vega. | Faceți duș cu apă călduță, domnule Vega.
+    tu quedarse | _ en la cama si tienes fiebre. | Rămâi în pat dacă ai febră.
+    vosotros quedarse | _ con la abuela hasta las ocho. | Rămâneți cu bunica până la opt.
+    el quedarse | _ con el cambio. | Păstrați restul.
+    ellos quedarse | _ en la fila, por favor. | Rămâneți la rând, vă rog.
+    tu ponerse | _ la bufanda, hace mucho frío. | Pune-ți fularul, e foarte frig.
+    vosotros ponerse | _ los zapatos ya. | Încălțați-vă imediat.
+    el ponerse | _ el cinturón, por favor. | Puneți-vă centura, vă rog.
+    ellos ponerse | _ las gafas para ver la película. | Puneți-vă ochelarii ca să vedeți filmul.
+    tu irse | _ ya o pierdes el autobús. | Pleacă odată sau pierzi autobuzul.
+    vosotros irse | _ sin mí, llego tarde. | Plecați fără mine, întârzii.
+    el irse | _ tranquilo, yo cierro la puerta. | Plecați liniștit, închid eu ușa.
+    ellos irse | _ por la otra calle, esta está cortada. | Luați-o pe cealaltă stradă, aceasta e blocată.
+    ellos ducharse | _ antes de entrar en la piscina. | Faceți duș înainte să intrați în piscină.
+
+a2-26:
+  theme: "Planuri de viitor"
+  sentences: |
+    yo hablar | Dentro de un año _ español sin problemas. | Peste un an voi vorbi spaniola fără probleme.
+    tu hablar | ¿_ con tu jefe sobre el ascenso? | Vei vorbi cu șeful tău despre promovare?
+    el+ hablar | Mi hija _ tres idiomas. | Fiica mea va vorbi trei limbi.
+    vosotros hablar | ¿Cuándo _ con los abuelos? | Când veți vorbi cu bunicii?
+    yo comer | A partir de enero _ más sano. | Din ianuarie voi mânca mai sănătos.
+    nosotros comer | El próximo domingo _ en un sitio nuevo. | Duminica viitoare vom mânca într-un loc nou.
+    ellos+ comer | En el futuro las personas _ menos carne. | În viitor oamenii vor mânca mai puțină carne.
+    vosotros comer | ¿_ con nosotros en Navidad? | Veți mânca cu noi de Crăciun?
+    yo vivir | Algún día _ cerca del mar. | Într-o zi voi locui aproape de mare.
+    tu vivir | ¿_ solo o con amigos? | Vei locui singur sau cu prieteni?
+    el+ vivir | Mi hermano _ en Madrid dos años más. | Fratele meu va mai locui doi ani la Madrid.
+    ellos+ vivir | Nuestros hijos _ en un mundo diferente. | Copiii noștri vor trăi într-o lume diferită.
+    yo viajar | El año que viene _ por toda España. | La anul voi călători prin toată Spania.
+    nosotros viajar | En primavera _ a Japón. | La primăvară vom călători în Japonia.
+    vosotros viajar | ¿_ en avión o en coche? | Veți călători cu avionul sau cu mașina?
+    ellos+ viajar | Mis padres _ más cuando se jubilen. | Părinții mei vor călători mai mult când se vor pensiona.
+    yo estudiar | El próximo curso _ fotografía. | Anul viitor de studii voi studia fotografia.
+    tu estudiar | ¿Qué _ en la universidad? | Ce vei studia la universitate?
+    el+ estudiar | Mi sobrino _ medicina. | Nepotul meu va studia medicina.
+    vosotros estudiar | ¿_ juntos para el examen? | Veți învăța împreună pentru examen?
+    yo llegar | Mañana _ a casa sobre las ocho. | Mâine voi ajunge acasă pe la opt.
+    el+ llegar | El bebé _ en marzo. | Bebelușul va veni în martie.
+    nosotros llegar | Con esfuerzo _ muy lejos. | Cu efort vom ajunge foarte departe.
+    vosotros llegar | ¿A qué hora _ el sábado? | La ce oră veți ajunge sâmbătă?
+
+a2-27:
+  theme: "Sănătatea"
+  sentences: |
+    yo ir perfecto | Esta mañana _ al médico. | În dimineața asta am fost la medic.
+    vosotros ir indefinido | ¿_ a urgencias anoche? | Ați mers la urgențe aseară?
+    yo ir imperfecto | Antes _ al gimnasio tres veces por semana. | Înainte mergeam la sală de trei ori pe săptămână.
+    ellos+ ir indefinido | Mis padres _ al dentista el martes. | Părinții mei au mers la dentist marți.
+    yo tener perfecto | Esta semana _ mucha tos. | Săptămâna asta am avut o tuse puternică.
+    tu tener indefinido | ¿_ fiebre anoche? | Ai avut febră aseară?
+    el+ tener imperfecto | De pequeño, mi hijo _ alergia a la leche. | Când era mic, fiul meu avea alergie la lapte.
+    vosotros tener perfecto | ¿_ dolor de cabeza hoy? | V-a durut capul azi?
+    yo estar indefinido | La semana pasada _ en cama tres días. | Săptămâna trecută am stat la pat trei zile.
+    el+ estar perfecto | Mi mujer _ enferma toda la semana. | Soția mea a fost bolnavă toată săptămâna.
+    nosotros estar imperfecto | Antes _ más en forma. | Înainte eram mai în formă.
+    vosotros estar indefinido | ¿Cuánto tiempo _ en el hospital? | Cât timp ați stat în spital?
+    el+ ser indefinido | La operación _ un éxito. | Operația a fost un succes.
+    ellos+ ser imperfecto | Antes las pastillas _ muy amargas. | Înainte pastilele erau foarte amare.
+    nosotros ser perfecto | Hoy _ los primeros en la consulta. | Azi am fost primii la cabinet.
+    yo hacer perfecto | Hoy _ media hora de ejercicio. | Azi am făcut o jumătate de oră de exerciții.
+    tu hacer imperfecto | ¿_ deporte cuando eras joven? | Făceai sport când erai tânăr?
+    ellos+ hacer indefinido | Los médicos me _ una radiografía. | Medicii mi-au făcut o radiografie.
+    vosotros hacer imperfecto | ¿_ yoga antes de tener hijos? | Făceați yoga înainte să aveți copii?
+    el+ ver perfecto | El médico ya _ los resultados. | Medicul a văzut deja rezultatele.
+    nosotros ver indefinido | Ayer _ al abuelo en el hospital. | Ieri l-am văzut pe bunicul la spital.
+    yo ver imperfecto | Sin gafas no veo; antes _ perfectamente. | Fără ochelari nu văd; înainte vedeam perfect.
+    el+ decir indefinido | La doctora _ que era una gripe. | Doctorița a spus că era o gripă.
+    tu decir perfecto | ¿_ al médico que eres alérgico? | I-ai spus medicului că ești alergic?

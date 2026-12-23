@@ -22,7 +22,7 @@ levels:
     - id: a2-01
       title: "Prezentul verbelor regulate: -ar, -er, -ir"
       grammar: [{tense: present_indicative, persons: all}]
-      verbs: [hablar, trabajar, estudiar, comer, beber, aprender, vivir, escribir]
+      verbs: [hablar, trabajar, cocinar, estudiar, comer, beber, aprender, vivir, escribir]
     - id: a2-02
       title: "Prezentul lui ser, estar, tener și ir"
       grammar: [{tense: present_indicative, persons: all}]

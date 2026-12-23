@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -26,25 +25,22 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Reads and validates the lesson file and the tense cue table. Every error names the lesson (and the verb, tense
+ * Reads and validates the lesson file. Every error names the lesson (and the verb, tense
  * or task) it is about, so a broken file fails startup and the build with a useful message.
  * <p>
  * Lesson file format: {@code defaults} (minutes, skill, dele) and {@code levels}, a map from level to an ordered
  * list of lessons ({@code id}, {@code title}, {@code grammar}: list of {@code tense} + {@code persons},
  * {@code verbs}, optional {@code skill}, {@code dele}, {@code minutes}). Persons are {@code all} or a list of
  * {@code yo, tu, el, nosotros, vosotros, ellos}; {@code all} leaves out {@code yo} for the imperative.
- * <p>
- * Cue file format: a map from tense (lower-case enum name) to a list of Spanish cues.
  */
 public final class CurriculumLoader {
 
     public static final String LESSONS_RESOURCE = "curriculum/a2-b1.yaml";
-    public static final String CUES_RESOURCE = "curriculum/tense-cues.yaml";
 
     private static final Set<String> LESSON_KEYS = Set.of("id", "title", "grammar", "verbs", "skill", "dele",
             "minutes");
     private static final Set<String> DEFAULT_KEYS = Set.of("minutes", "skill", "dele");
-    private static final Map<String, Person> PERSONS = Map.of("yo", Person.YO, "tu", Person.TU, "el", Person.EL,
+    static final Map<String, Person> PERSONS = Map.of("yo", Person.YO, "tu", Person.TU, "el", Person.EL,
             "nosotros", Person.NOSOTROS, "vosotros", Person.VOSOTROS, "ellos", Person.ELLOS);
 
     private final ConjugationEngine engine;
@@ -56,20 +52,11 @@ public final class CurriculumLoader {
     }
 
     public Curriculum loadDefault() {
-        return load(resource(LESSONS_RESOURCE), resource(CUES_RESOURCE));
+        return load(resource(LESSONS_RESOURCE));
     }
 
-    public Curriculum load(InputStream lessons, InputStream cues) {
-        Map<Tense, List<String>> cueTable = cues(cues);
-        List<Lesson> list = lessons(lessons);
-        for (Lesson lesson : list) {
-            for (Tense tense : lesson.tenses()) {
-                if (cueTable.getOrDefault(tense, List.of()).isEmpty()) {
-                    throw error(lesson.id(), "no cues for tense " + key(tense) + " in " + CUES_RESOURCE);
-                }
-            }
-        }
-        return new Curriculum(list, cueTable);
+    public Curriculum load(InputStream lessons) {
+        return new Curriculum(lessons(lessons));
     }
 
     private List<Lesson> lessons(InputStream in) {
@@ -187,18 +174,6 @@ public final class CurriculumLoader {
             throw error(id, "persons must not be empty");
         }
         return new GrammarTarget(tense, persons);
-    }
-
-    private static Map<Tense, List<String>> cues(InputStream in) {
-        Map<Tense, List<String>> table = new EnumMap<>(Tense.class);
-        map(yaml(in), "the cue file").forEach((key, value) -> {
-            List<String> cues = strings(value, "cues", key);
-            if (cues.isEmpty() || cues.stream().anyMatch(String::isBlank)) {
-                throw error("cues", "tense " + key + " needs non-empty cues");
-            }
-            table.put(parseTense(key, "cues"), cues);
-        });
-        return table;
     }
 
     private static Tense parseTense(String key, String where) {

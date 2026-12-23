@@ -1,9 +1,7 @@
 package dev.hablandoespanol.curriculum;
 
-import dev.hablandoespanol.conjugation.Tense;
 import dev.hablandoespanol.profile.CefrLevel;
 
-import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -12,24 +10,20 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * The fixed lesson sequence and the tense cue table. Immutable. Planning methods are pure functions of a level
+ * The fixed lesson sequence. Immutable. Planning methods are pure functions of a level
  * and the set of lesson ids the learner has finished.
  */
 public final class Curriculum {
 
     private final List<Lesson> lessons;
     private final Map<String, Lesson> byId;
-    private final Map<Tense, List<String>> cues;
 
-    public Curriculum(List<Lesson> lessons, Map<Tense, List<String>> cues) {
+    public Curriculum(List<Lesson> lessons) {
         if (lessons.isEmpty()) {
             throw new IllegalArgumentException("A curriculum needs at least one lesson");
         }
         this.lessons = List.copyOf(lessons);
         this.byId = lessons.stream().collect(Collectors.toUnmodifiableMap(Lesson::id, Function.identity()));
-        var copy = new EnumMap<Tense, List<String>>(Tense.class);
-        cues.forEach((t, c) -> copy.put(t, List.copyOf(c)));
-        this.cues = Map.copyOf(copy);
     }
 
     /** All lessons in sequence order. */
@@ -47,11 +41,6 @@ public final class Curriculum {
 
     public boolean hasContent(CefrLevel level) {
         return lessons.stream().anyMatch(l -> l.level() == level);
-    }
-
-    /** Spanish time or context markers that introduce a sentence in this tense, for example {@code ayer}. */
-    public List<String> cues(Tense tense) {
-        return cues.getOrDefault(tense, List.of());
     }
 
     /**

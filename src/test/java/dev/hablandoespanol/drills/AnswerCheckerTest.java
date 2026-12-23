@@ -14,7 +14,7 @@ class AnswerCheckerTest {
     private final AnswerChecker checker = new AnswerChecker(new ConjugationEngine());
 
     private CheckResult check(String verb, Tense tense, Person person, String answer) {
-        return checker.check(new DrillItem(1, verb, tense, person, "Ayer"), answer);
+        return checker.check(new DrillItem(1, verb, tense, person, "Ayer ", ".", "Ieri.", false), answer);
     }
 
     @Test

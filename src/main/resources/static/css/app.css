@@ -59,3 +59,9 @@ button.danger { background: var(--bad); }
 .explanation th, .explanation td { border: 1px solid var(--line); padding: .45rem 1rem; text-align: left; white-space: nowrap; }
 .explanation tbody th { font-weight: 400; color: var(--muted); }
 summary { cursor: pointer; color: var(--accent); }
+.lesson-theme { color: var(--accent); font-weight: 600; margin: -.6rem 0 1rem; }
+.theme { color: var(--muted); font-size: .9rem; }
+.theme::before { content: "· "; }
+.answer .translation { display: block; font-size: .92rem; color: var(--muted); }
+.prompt.big { line-height: 2; }
+.prompt .verb { color: var(--muted); }

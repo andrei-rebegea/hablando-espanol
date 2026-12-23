@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,7 +30,7 @@ class LessonExplanationsTest {
             """;
 
     private static LessonExplanations load(String yaml) {
-        Curriculum one = new Curriculum(List.of(CURRICULUM.lesson("a2-01").orElseThrow()), Map.of());
+        Curriculum one = new Curriculum(List.of(CURRICULUM.lesson("a2-01").orElseThrow()));
         return LOADER.load(new ByteArrayInputStream(yaml.getBytes(StandardCharsets.UTF_8)), one);
     }
 
