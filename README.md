@@ -89,7 +89,7 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `profile` | Learner profiles, `CurrentProfile` (session today, login later) | – |
 | `curriculum` | Lesson skeleton, explanations and sentences; next lesson, starting point | conjugation, dele, profile |
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
-| `progress` | Records sessions and answers from the drill events; statistics | curriculum, dele, drills, profile |
+| `progress` | Records sessions and answers from the drill events; statistics | conjugation, curriculum, dele, drills, profile |
 | `review` | Spaced repetition: FSRS schedule from the recorded answers, daily review, verbs to watch | conjugation, curriculum, drills, profile, progress |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress, review |
 
@@ -114,6 +114,9 @@ the build):
 - `src/main/resources/curriculum/sentences-a2.yaml`, `sentences-b1.yaml`: the theme and the 24 drill sentences of
   each lesson, with translations. The format is described at the top of the first file.
 - `src/main/resources/messages.properties`: all Romanian user interface texts.
+
+`docs/technical-decisions/` explains the algorithms and technology choices, one page per challenge, in Open Knowledge
+Format: start with its [index](docs/technical-decisions/index.md).
 
 `openspec/` holds the specifications (`specs/`) and the in-flight changes (`changes/`).
 
