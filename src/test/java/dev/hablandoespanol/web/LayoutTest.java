@@ -10,7 +10,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -37,6 +39,15 @@ class LayoutTest {
                         Locale.of("ro")) + " · " + appName + "</title>")))
                 .andExpect(content().string(matchesPattern("(?s).*/webjars/htmx.org/[0-9.]*/?dist/htmx.min.js.*")))
                 .andExpect(content().string(containsString("Spaniolă din Spania")));
+    }
+
+    @Test
+    void stylesheetUrlChangesWithItsContent() throws Exception {
+        String page = mvc.perform(get("/profiles/new")).andReturn().getResponse().getContentAsString();
+        var link = Pattern.compile("href=\"(/css/app-[0-9a-f]{32}\\.css)\"").matcher(page);
+        assertThat(link.find()).isTrue();
+        mvc.perform(get(link.group(1))).andExpect(status().isOk())
+                .andExpect(content().string(containsString(".explanation table")));
     }
 
     @Test

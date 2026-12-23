@@ -56,6 +56,6 @@ button.danger { background: var(--bad); }
 .table-scroll { overflow-x: auto; margin: 1rem 0 .4rem; }
 .explanation table { border-collapse: collapse; background: #fff; }
 .explanation caption { text-align: left; font-weight: 600; padding: .3rem 0; }
-.explanation th, .explanation td { border: 1px solid var(--line); padding: .35rem .7rem; text-align: left; white-space: nowrap; }
+.explanation th, .explanation td { border: 1px solid var(--line); padding: .45rem 1rem; text-align: left; white-space: nowrap; }
 .explanation tbody th { font-weight: 400; color: var(--muted); }
 summary { cursor: pointer; color: var(--accent); }

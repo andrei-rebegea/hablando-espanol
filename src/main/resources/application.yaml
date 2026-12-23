@@ -17,6 +17,13 @@ spring:
   web:
     locale: ro
     locale-resolver: fixed
+    resources:
+      chain:
+        strategy:
+          # The stylesheet URL contains a hash of its content, so browsers never show a stale copy.
+          content:
+            enabled: true
+            paths: /css/**
   modulith:
     events:
       jdbc:
