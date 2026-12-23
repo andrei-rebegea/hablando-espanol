@@ -30,7 +30,8 @@ Why Hablando Español is built the way it is. Each page covers one challenge: th
 
 # AI
 
-* [Deterministic code before an LLM](ai/deterministic-before-llm.md) - What has one right answer is computed; language models are kept for open tasks and will be measured before use.
+* [Deterministic code before an LLM](ai/deterministic-before-llm.md) - What has one right answer is computed; language models are kept for open tasks and measured before use.
+* [Choosing a local model by measuring it](ai/local-model-benchmark.md) - Ten local models corrected the same Spanish sentences; gemma4:26b was chosen for accuracy without wrong corrections at about 1.5 seconds per answer.
 
 # Process
 

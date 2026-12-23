@@ -1,7 +1,7 @@
 ---
 type: Technical Decision
 title: "Deterministic code before an LLM"
-description: "What has one right answer is computed; language models are kept for open tasks and will be measured before use."
+description: "What has one right answer is computed; language models are kept for open tasks and measured before use."
 tags: [llm, ollama, rag, evaluation]
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T14:47:16Z" }
 ---
@@ -25,13 +25,11 @@ Use an LLM only where the task is open, and check its output with deterministic 
 
 Models will run locally through Ollama: the learner's data stays on the computer and there is no cost per request.
 
-## Planned
+## State
 
-**No LLM, RAG or MCP code is in the application yet.** The next step is an experiment, not a feature:
+**No LLM, RAG or MCP code is in the application yet.** What exists is a [benchmark of local models](local-model-benchmark.md), which chose `gemma4:26b`. It left every correct sentence unchanged and fixed 73 of 75 mistakes.
 
-1. Give two or three local models about 40 sentences, some with typical mistakes of Romanian speakers and some correct.
-2. Measure the mistakes found, the **correct sentences wrongly "corrected"**, and the response time.
-3. Check proposed verb forms with the conjugation engine. Prepositions, articles and word order have no such check, so the results there decide what is safe to show.
+It also showed where checks are still needed: the model accepted a verb form that does not exist, which the conjugation engine can catch, and a missing personal *a*, which nothing checks yet. It also named a tense wrongly in an explanation, so tense names should come from the engine.
 
 ## Trade-offs
 

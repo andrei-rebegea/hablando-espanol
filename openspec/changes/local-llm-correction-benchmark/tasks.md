@@ -19,5 +19,5 @@
 
 - [x] 4.1 Run all models on all sentences; drop those over 5 minutes, add three candidates, tune the instructions and check the finalists on 40 new sentences; verify that every reported run is complete
 - [x] 4.2 Review unlisted corrections, record the reasons and score again; verify that no answer is left unreviewed
-- [ ] 4.3 Collect the blind ratings of the Romanian explanations; verify that both models are rated
-- [ ] 4.4 Write the results and the decision in `docs/technical-decisions`, and update the page on using LLMs; verify the bundle with the OKF validator and run the full build
+- [x] 4.3 Collect the blind ratings of the Romanian explanations; verify that both models are rated
+- [x] 4.4 Write the results and the decision in `docs/technical-decisions`, and update the page on using LLMs; verify the bundle with the OKF validator and run the full build
