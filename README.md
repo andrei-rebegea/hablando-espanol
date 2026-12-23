@@ -126,3 +126,8 @@ Full instructions, attribution and licenses: [docs/third-party-material.md](docs
 - Code, comments, commit messages, documentation and OpenSpec artifacts: **English**.
 - Learner-facing content (UI texts, grammar explanation sheets): **Romanian**, through localization files.
 - Learning material (sentences, dialogues, conjugations): **Spanish**, Castilian variety by default.
+
+## License
+
+[MIT](LICENSE), for everything in this repository. The third-party material described above is not part of the
+repository and keeps its own licenses.
