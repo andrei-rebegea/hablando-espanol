@@ -1,0 +1,96 @@
+# Test set of the correction benchmark (openspec: correction-benchmark). Written for this project.
+#
+# mistakes: sentences with exactly one mistake typical of Romanian speakers.
+#   id | category | sentence | accepted corrections, separated by " / "
+#   For a mistake in a verb, a fifth field lists the right forms as "infinitive tense person", separated by commas;
+#   every accepted correction must contain at least one of them, and the conjugation engine provides the spelling.
+# correct: sentences without mistakes. id | sentence
+#
+# reviewed: corrections that models proposed, that were not listed at first and were accepted after a review.
+#   id | correction | reason
+
+mistakes: |
+  verb-1 | VERB_FORM | Ahora vosotros viviés cerca de la estación. | Ahora vosotros vivís cerca de la estación. | vivir presente vosotros
+  verb-2 | VERB_FORM | Ayer tení mucho trabajo en la oficina. | Ayer tuve mucho trabajo en la oficina. / Ayer tenía mucho trabajo en la oficina. | tener indefinido yo, tener imperfecto yo
+  verb-3 | VERB_FORM | Todos los días hazo la cama. | Todos los días hago la cama. | hacer presente yo
+  verb-4 | VERB_FORM | Anoche los niños dicieron la verdad. | Anoche los niños dijeron la verdad. | decir indefinido ellos
+  verb-5 | VERB_FORM | Nosotros piensamos ir a la playa este domingo. | Nosotros pensamos ir a la playa este domingo. | pensar presente nosotros
+  verb-6 | VERB_FORM | Conoco muy bien esta ciudad. | Conozco muy bien esta ciudad. | conocer presente yo
+  verb-7 | VERB_FORM | Mi hermano ha escribido una carta muy larga. | Mi hermano ha escrito una carta muy larga. | escribir perfecto él
+  verb-8 | VERB_FORM | Los niños dormieron toda la noche. | Los niños durmieron toda la noche. | dormir indefinido ellos
+  ser-1 | SER_ESTAR | Mi casa es en el centro de la ciudad. | Mi casa está en el centro de la ciudad. | estar presente él
+  ser-2 | SER_ESTAR | Hoy soy muy cansada porque he dormido poco. | Hoy estoy muy cansada porque he dormido poco. | estar presente yo
+  ser-3 | SER_ESTAR | La farmacia es cerrada los domingos. | La farmacia está cerrada los domingos. / La farmacia cierra los domingos. | estar presente él, cerrar presente él
+  ser-4 | SER_ESTAR | Mi hermana está médica en un hospital. | Mi hermana es médica en un hospital. | ser presente él
+  ser-5 | SER_ESTAR | ¿Dónde sois ahora, en casa o en el trabajo? | ¿Dónde estáis ahora, en casa o en el trabajo? | estar presente vosotros
+  ser-6 | SER_ESTAR | La sopa es fría, ¿puedes calentarla? | La sopa está fría, ¿puedes calentarla? | estar presente él
+  ser-7 | SER_ESTAR | La reunión está a las diez de la mañana. | La reunión es a las diez de la mañana. | ser presente él
+  tense-1 | TENSE | Ayer he ido al cine con mis amigos. | Ayer fui al cine con mis amigos. | ir indefinido yo
+  tense-2 | TENSE | Cuando era pequeño, jugué en el parque todos los días. | Cuando era pequeño, jugaba en el parque todos los días. | jugar imperfecto yo
+  tense-3 | TENSE | La semana pasada hemos comprado un coche nuevo. | La semana pasada compramos un coche nuevo. | comprar indefinido nosotros
+  tense-4 | TENSE | Cuando tuve diez años, mi familia se mudó a Valencia. | Cuando tenía diez años, mi familia se mudó a Valencia. | tener imperfecto yo
+  tense-5 | TENSE | En 1992 los Juegos Olímpicos han sido en Barcelona. | En 1992 los Juegos Olímpicos fueron en Barcelona. | ser indefinido ellos
+  tense-6 | TENSE | Si tendré tiempo mañana, iré a verte. | Si tengo tiempo mañana, iré a verte. | tener presente yo
+  tense-7 | TENSE | Ayer, mientras volvía a casa, empezaba a llover. | Ayer, mientras volvía a casa, empezó a llover. | empezar indefinido él
+  subj-1 | SUBJUNCTIVE | Quiero que vienes a mi fiesta el sábado. | Quiero que vengas a mi fiesta el sábado. | venir subjuntivo tú
+  subj-2 | SUBJUNCTIVE | Espero que estás bien. | Espero que estés bien. | estar subjuntivo tú
+  subj-3 | SUBJUNCTIVE | Cuando llegarás a casa, llámame. | Cuando llegues a casa, llámame. | llegar subjuntivo tú
+  subj-4 | SUBJUNCTIVE | No creo que tiene razón. | No creo que tenga razón. | tener subjuntivo él
+  subj-5 | SUBJUNCTIVE | Es importante que estudiáis todos los días. | Es importante que estudiéis todos los días. | estudiar subjuntivo vosotros
+  subj-6 | SUBJUNCTIVE | Ojalá hace buen tiempo mañana. | Ojalá haga buen tiempo mañana. / Ojalá hiciera buen tiempo mañana. / Ojalá hiciese buen tiempo mañana. | hacer subjuntivo él, hacer subjuntivo-imperfecto él
+  prep-1 | PREPOSITION | Este verano vamos en España con los niños. | Este verano vamos a España con los niños.
+  prep-2 | PREPOSITION | Mi hermano está a Madrid esta semana. | Mi hermano está en Madrid esta semana.
+  prep-3 | PREPOSITION | Esta noche he soñado de mi abuela. | Esta noche he soñado con mi abuela.
+  prep-4 | PREPOSITION | Nuestra excursión depende por el tiempo. | Nuestra excursión depende del tiempo.
+  prep-5 | PREPOSITION | Vivo en esta ciudad de diez años. | Vivo en esta ciudad desde hace diez años. / Vivo en esta ciudad hace diez años. / Llevo diez años viviendo en esta ciudad.
+  prep-6 | PREPOSITION | Gracias para tu ayuda. | Gracias por tu ayuda.
+  prep-7 | PREPOSITION | Esta carta es por ti, la ha traído el cartero. | Esta carta es para ti, la ha traído el cartero.
+  a-1 | PERSONAL_A | Ayer vi tu hermana en el supermercado. | Ayer vi a tu hermana en el supermercado.
+  a-2 | PERSONAL_A | Conozco muy bien tu vecino. | Conozco muy bien a tu vecino.
+  a-3 | PERSONAL_A | Estoy esperando mi madre. | Estoy esperando a mi madre.
+  a-4 | PERSONAL_A | ¿Has llamado el médico? | ¿Has llamado al médico?
+  a-5 | PERSONAL_A | Visitamos nuestros abuelos todos los domingos. | Visitamos a nuestros abuelos todos los domingos.
+  art-1 | ARTICLE_GENDER | La problema es que no tengo dinero. | El problema es que no tengo dinero.
+  art-2 | ARTICLE_GENDER | Martes voy al gimnasio por la tarde. | El martes voy al gimnasio por la tarde. / Los martes voy al gimnasio por la tarde.
+  art-3 | ARTICLE_GENDER | Hemos hecho una viaje muy largo. | Hemos hecho un viaje muy largo.
+  art-4 | ARTICLE_GENDER | Señor García es mi profesor de inglés. | El señor García es mi profesor de inglés.
+  art-5 | ARTICLE_GENDER | El gente de este barrio es muy amable. | La gente de este barrio es muy amable.
+  pron-1 | PRONOUN | A mi hijo gusta mucho el chocolate. | A mi hijo le gusta mucho el chocolate.
+  pron-2 | PRONOUN | Yo gusto la música española. | Me gusta la música española. / A mí me gusta la música española.
+  pron-3 | PRONOUN | Mis padres levantan a las siete cada mañana. | Mis padres se levantan a las siete cada mañana.
+  pron-4 | PRONOUN | Le lo he dicho a tu padre. | Se lo he dicho a tu padre.
+  pron-5 | PRONOUN | Este regalo es para tú. | Este regalo es para ti.
+
+correct: |
+  ok-01 | Esta mañana he desayunado tostadas con tomate.
+  ok-02 | ¿Vosotros vais a la piscina esta tarde?
+  ok-03 | El agua de esta fuente está muy fría.
+  ok-04 | Mi hermano es profesor y trabaja en un instituto.
+  ok-05 | La fiesta es en casa de Marta.
+  ok-06 | Cuando era niño, pasaba los veranos en el pueblo de mis abuelos.
+  ok-07 | Ayer estuve en el médico porque me dolía la espalda.
+  ok-08 | Busco un piso que tenga terraza.
+  ok-09 | No creo que llueva esta tarde.
+  ok-10 | Cuando llegues a Madrid, llámame.
+  ok-11 | Si tengo tiempo, iré al mercado.
+  ok-12 | Se me ha olvidado el paraguas en la oficina.
+  ok-13 | ¿Habéis visto a mis primos?
+  ok-14 | He visto una película muy interesante.
+  ok-15 | La gente de este pueblo es muy simpática.
+  ok-16 | Me duelen las manos de tanto escribir.
+  ok-17 | Vivo en Sevilla desde hace tres años.
+  ok-18 | Llevamos dos horas esperando el autobús.
+  ok-19 | A mis padres les encanta el teatro.
+  ok-20 | Este tren sale para Valencia a las nueve.
+  ok-21 | Gracias por venir tan pronto.
+  ok-22 | Los lunes no hay clase de español.
+  ok-23 | Sentaos aquí, por favor.
+  ok-24 | No os preocupéis, todo va a salir bien.
+  ok-25 | Mi abuela está sentada en el sofá.
+  ok-26 | Ayer fuimos al cine y después cenamos en un restaurante.
+  ok-27 | Estaba cocinando cuando sonó el teléfono.
+  ok-28 | Se lo voy a dar a Lucía mañana.
+  ok-29 | Tienes que ir al banco antes de las dos.
+  ok-30 | Si fuera rico, viajaría por todo el mundo.
+
+reviewed: ""

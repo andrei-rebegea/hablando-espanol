@@ -21,6 +21,7 @@
         <java.version>25</java.version>
         <spring-modulith.version>2.2.0</spring-modulith.version>
         <htmx.version>2.0.11</htmx.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
     </properties>
 
     <dependencyManagement>
@@ -119,6 +120,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Correction benchmark only. The plain client, not the starter, so nothing is configured in the application. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-ollama</artifactId>
+            <version>${spring-ai.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
