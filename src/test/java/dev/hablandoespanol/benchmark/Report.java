@@ -24,7 +24,7 @@ final class Report {
 
     /** The measures of one run. Counts use the first answer to each sentence. */
     record Measures(ModelRun.Setup setup, Map<Score, Integer> counts, Map<Category, int[]> fixedByCategory,
-                    Map<Category, Integer> wrongByCategory, int mistakes, int correct, double median, double slowest,
+                    Map<Category, Integer> wrongByCategory, int mistakes, int correct, double total, double median, double slowest,
                     int engineRejected, int repeated, int unstable) {
 
         int count(Score s) {
@@ -91,39 +91,40 @@ final class Report {
         int n = times.length;
         double median = n == 0 ? 0 : (times[(n - 1) / 2] + times[n / 2]) / 2;
         int mistakes = (int) set.entries().stream().filter(Entry::hasMistake).count();
-        return new Measures(run.setup(), counts, fixed, wrong, mistakes, set.entries().size() - mistakes, median,
+        return new Measures(run.setup(), counts, fixed, wrong, mistakes, set.entries().size() - mistakes,
+                first(run).stream().mapToDouble(Answer::seconds).sum(), median,
                 n == 0 ? 0 : times[n - 1], rejected, repeated.size(), unstable);
     }
 
-    /** All tables, the best runs first. */
+    /** All tables, the fastest runs first. */
     String markdown(Collection<ModelRun> runs) {
         List<Measures> all = runs.stream().map(this::measure)
-                .sorted(Comparator.comparing((Measures m) -> !m.suitable())
-                        .thenComparing(m -> -(m.count(Score.FIXED) - 2 * m.count(Score.WRONGLY_CORRECTED)))
-                        .thenComparing(Measures::median)).toList();
+                .sorted(Comparator.comparing((Measures m) -> !m.complete()).thenComparing(Measures::total)).toList();
         StringBuilder s = new StringBuilder();
-        s.append("## Results\n\n| Model | Thinking | Fixed | Wrongly corrected | Wrong changes | Missed | Invalid "
-                + "| Median | Slowest | On GPU |\n|---|---|---|---|---|---|---|---|---|---|\n");
+        s.append("## Results\n\n| Model | Thinking | Instructions | Total time | Size | Fixed | Wrongly corrected "
+                + "| Wrong changes | Missed | Invalid | Median | Slowest | On GPU |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n");
         for (Measures m : all) {
-            s.append(row(m.setup().model(), m.setup().thinking(), share(m.count(Score.FIXED), m.mistakes()),
+            s.append(row(m.setup().model(), m.setup().thinking(), m.setup().instructions(),
+                    String.format(Locale.ROOT, "%.1f min", m.total() / 60) + (m.complete() ? "" : " (stopped)"),
+                    String.format(Locale.ROOT, "%.1f GB", m.setup().sizeGb()), share(m.count(Score.FIXED), m.mistakes()),
                     share(m.count(Score.WRONGLY_CORRECTED), m.correct()), m.count(Score.WRONGLY_CHANGED),
                     m.count(Score.MISSED), m.count(Score.INVALID), seconds(m.median()), seconds(m.slowest()),
                     m.setup().gpuShare() == null ? "?"
                             : Math.round(100 * m.setup().gpuShare()) + "%, " + m.setup().gpuLayers() + " layers"));
         }
-        s.append("\n## Limits\n\n| Model | Thinking | Wrongly corrected at most 1 of 30 | Fixed at least 80% "
-                + "| Median at most 10 s | Suitable |\n|---|---|---|---|---|---|\n");
+        s.append("\n## Limits\n\n| Model | Thinking | Instructions | Wrongly corrected at most 1 of 30 | Fixed at least 80% "
+                + "| Median at most 10 s | Suitable |\n|---|---|---|---|---|---|---|\n");
         for (Measures m : all) {
-            s.append(row(m.setup().model(), m.setup().thinking(), yes(m.fewWrongCorrections()), yes(m.fixesEnough()),
+            s.append(row(m.setup().model(), m.setup().thinking(), m.setup().instructions(), yes(m.fewWrongCorrections()), yes(m.fixesEnough()),
                     yes(m.fastEnough()), m.complete() ? yes(m.suitable()) : "incomplete"));
         }
-        s.append("\n## Fixed by category (wrong changes in brackets)\n\n| Model | Thinking |");
+        s.append("\n## Fixed by category (wrong changes in brackets)\n\n| Model | Thinking | Instructions |");
         for (Category c : Category.values()) {
             s.append(' ').append(c.name().toLowerCase(Locale.ROOT).replace('_', ' ')).append(" |");
         }
-        s.append("\n|---|---|").append("---|".repeat(Category.values().length)).append('\n');
+        s.append("\n|---|---|---|").append("---|".repeat(Category.values().length)).append('\n');
         for (Measures m : all) {
-            List<Object> cells = new ArrayList<>(List.of(m.setup().model(), m.setup().thinking()));
+            List<Object> cells = new ArrayList<>(List.of(m.setup().model(), m.setup().thinking(), m.setup().instructions()));
             for (Category c : Category.values()) {
                 int[] f = m.fixedByCategory().getOrDefault(c, new int[2]);
                 int w = m.wrongByCategory().getOrDefault(c, 0);
@@ -131,10 +132,10 @@ final class Report {
             }
             s.append(row(cells.toArray()));
         }
-        s.append("\n## Checks\n\n| Model | Thinking | Wrong answers with a verb form the engine rejects "
-                + "| Repeated sentences scored differently |\n|---|---|---|---|\n");
+        s.append("\n## Checks\n\n| Model | Thinking | Instructions | Wrong answers with a verb form the engine rejects "
+                + "| Repeated sentences scored differently |\n|---|---|---|---|---|\n");
         for (Measures m : all) {
-            s.append(row(m.setup().model(), m.setup().thinking(), m.engineRejected() + " of "
+            s.append(row(m.setup().model(), m.setup().thinking(), m.setup().instructions(), m.engineRejected() + " of "
                             + (m.count(Score.WRONGLY_CHANGED) + m.count(Score.WRONGLY_CORRECTED)),
                     m.repeated() == 0 ? "not repeated" : m.unstable() + " of " + m.repeated()));
         }
@@ -158,7 +159,7 @@ final class Report {
                     if (score == Score.WRONGLY_CHANGED || score == Score.WRONGLY_CORRECTED) {
                         List<String> l = models.computeIfAbsent(e.id() + " | " + e.text() + " | " + a.corrected(),
                                 k -> new ArrayList<>());
-                        String name = run.setup().model() + "/" + run.setup().thinking();
+                        String name = run.setup().model() + "/" + run.setup().thinking() + "/v" + run.setup().instructions();
                         if (!l.contains(name)) {
                             l.add(name);
                         }

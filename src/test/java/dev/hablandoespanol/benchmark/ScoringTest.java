@@ -46,6 +46,27 @@ class ScoringTest {
     }
 
     @Test
+    void theNewSentencesAreCompleteAndNotUsedForTuning() {
+        TestSet set = TestSet.load("corrections-new");
+        assertThat(set.entries().stream().filter(Entry::hasMistake)).hasSize(25);
+        assertThat(set.entries().stream().filter(e -> !e.hasMistake())).hasSize(15);
+        assertThat(set.entries().stream().map(Entry::category)).contains(Category.values());
+        assertThat(set.entries().stream().map(Entry::text))
+                .doesNotContainAnyElementsOf(TestSet.loadDefault().entries().stream().map(Entry::text).toList());
+    }
+
+    @Test
+    void theInstructionsDoNotContainTestSentences() {
+        for (String version : OllamaCorrector.VERSIONS) {
+            String text = OllamaCorrector.instructions(version);
+            for (String set : List.of("corrections", "corrections-new")) {
+                assertThat(TestSet.load(set).entries()).noneMatch(e -> text.contains(e.text())
+                        || e.accepted().stream().anyMatch(text::contains));
+            }
+        }
+    }
+
+    @Test
     void incompleteEntry() {
         assertThatIllegalArgumentException().isThrownBy(() -> TestSet.parse(yaml("x1 | TENSE | Hola. | ", ""), ENGINE))
                 .withMessageContaining("x1").withMessageContaining("no accepted correction");
@@ -173,11 +194,11 @@ class ScoringTest {
         try {
             TestSet set = new TestSet(Arrays.asList(CORRECT, MISTAKE,
                     new Entry("d", null, "Hola.", List.of())));
-            var corrector = new OllamaCorrector("http://localhost:" + server.getAddress().getPort(), "fake:1", "off");
+            var corrector = new OllamaCorrector("http://localhost:" + server.getAddress().getPort(), "fake:1", "off", "2");
             Path file = directory.resolve("fake.jsonl");
-            CorrectionBenchmarkTest.run(set, corrector, file, 1, 2);
+            CorrectionBenchmarkTest.run(set, corrector, file, 1, 2, 300);
             assertThat(ModelRun.read(file).answers()).extracting(Answer::id).containsExactly("c", "m");
-            CorrectionBenchmarkTest.run(set, corrector, file, 1, 3);
+            CorrectionBenchmarkTest.run(set, corrector, file, 1, 3, 300);
             assertThat(ModelRun.read(file).answers()).extracting(Answer::id).containsExactly("c", "m", "d");
             assertThat(chats).as("three sentences and two warm-ups").hasValue(5);
             assertThat(requests.getLast()).contains("\"think\":false").contains("\"seed\":42").contains("Hola.")
@@ -188,9 +209,18 @@ class ScoringTest {
                     "\"person\":{", "\"explanation\":{");
             assertThat(ModelRun.read(file).setup().digest()).isEqualTo("0123456789ab");
             String report = new Report(set).markdown(ModelRun.readAll(directory));
-            assertThat(report).contains("| fake:1 | off | 0/1 (0%) | 1/2 (50%) | 1 |");
+            assertThat(report).contains("| fake:1 | off | 2 | 0.0 min | 2.0 GB | 0/1 (0%) | 1/2 (50%) | 1 |");
         } finally {
             server.stop(0);
+        }
+    }
+
+    @Test
+    void acceptsJsonInsideAMarkdownFence() {
+        String json = "{\"corrected\": \"Hola.\", \"changes\": [], \"explanation\": \"Corect.\"}";
+        for (String text : List.of(json, "```json\n" + json + "\n```", "```\n" + json + "\n```\n")) {
+            assertThat(OllamaCorrector.parse("ok-01", 1, OllamaCorrector.withoutFence(text), 1, 1).corrected())
+                    .isEqualTo("Hola.");
         }
     }
 }

@@ -40,11 +40,23 @@ With 10 sentences, one mistake is already 10%. Wrong corrections matter most, so
 
 The model returns JSON with the corrected sentence, the changes, and an explanation in Romanian. For a changed verb it also names the infinitive, tense and person, which the conjugation engine then checks. The instructions ask for the smallest correction and for unchanged text when nothing is wrong.
 
-Settings: temperature 0, fixed seed, 4,096 tokens of context to save graphics memory. Thinking is off, or at the lowest level where it cannot be turned off (Mistral 5 Nano). The two best models then run again with high thinking, and three times in total to see if answers are stable. High thinking gets 8,192 tokens of context.
+Settings: temperature 0, fixed seed, 4,096 tokens of context to save graphics memory. Thinking is off, or at the lowest level where it cannot be turned off (Mistral 5 Nano). High thinking gets 8,192 tokens of context.
 
 The order of the JSON fields is part of the conditions: corrected sentence, changes, explanation. The first full run did not fix it, so the order differed between models; that run was discarded and all models were run again.
 
 Mistral 5 Nano and Qwen4 are designed to think before answering, so they also run with high thinking, whatever their first result. Mistral Small 3.2 has no thinking mode.
+
+With a forced JSON format, Mistral 5 Nano did not think in a short check, even at the high level; without it, it thought and answered normally. Its run with high thinking contains damaged text and does not show what the model can do.
+
+### Fast models first
+
+After the first comparison the user decided to drop every run that takes more than 5 minutes for the 80 sentences, and not to repeat runs for stability. Bigger models return only if no fast one is good enough. A run now stops by itself after 5 minutes. Qwen4 and Mistral 5 Nano without high thinking stay under 5 minutes but missed the limits, so they are not tuned further.
+
+Added candidates: `qwen3.5:9b`, `qwen3:14b` and `gpt-oss:20b` (lowest thinking level, since it cannot be turned off). `gemma4:26b-a4b` has the same digest as `gemma4:26b`, so it is the same model. `gpt-oss:20b` did not always follow the forced format, which may cost it a few points.
+
+### Instructions tuned on one set, checked on another
+
+Version 3 of the instructions adds a list of points to check before calling a sentence correct. Version 4 also asks for the check in writing; it was slower and no better on `gemma4:26b`, so it was dropped. Tuning on the 80 sentences can make results look better than they are, so 40 other sentences (`corrections-new.yaml`: 25 with a mistake, 15 correct) were written before tuning and are used only to check the finalists. The three added models ran only with version 3.
 
 ### Scoring by comparison, not by an LLM judge
 

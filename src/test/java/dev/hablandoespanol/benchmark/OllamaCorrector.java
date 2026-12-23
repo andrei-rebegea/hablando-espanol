@@ -31,8 +31,13 @@ import java.util.stream.Stream;
 /** Asks a local Ollama model to correct one sentence at a time, with the same instructions for every model. */
 final class OllamaCorrector {
 
-    static final String INSTRUCTIONS_VERSION = "2";
-    static final String INSTRUCTIONS = """
+    /**
+     * The versions of the instructions. Version 2 was used for the first comparison; 3 adds a list of things to check;
+     * 4 also asks for the check in writing, before the correction, as a short replacement for thinking.
+     */
+    static final List<String> VERSIONS = List.of("2", "3", "4");
+
+    private static final String BASE = """
             You correct Spanish sentences written by adult Romanian speakers who are learning Spanish as spoken in Spain.
 
             Rules:
@@ -48,16 +53,53 @@ final class OllamaCorrector {
 
             Answer only with JSON.""";
 
+    private static final String CHECKLIST = """
+
+
+            Many mistakes are easy to overlook, because the sentence still sounds natural. Before you decide that a \
+            sentence is correct, check each of these points:
+            1. Every verb form exists and is spelled as in a conjugation table, including stem changes and irregular \
+            preterites and participles.
+            2. "ser" or "estar": where a person or thing is, a state or a profession; when and where an event happens.
+            3. The tense fits the time expression and the other verbs, also in conditions with "si".
+            4. Indicative or subjunctive after "que", "cuando", "para que" and similar words.
+            5. The preposition that the verb or adjective needs, and "a" before a direct object that is a specific person.
+            6. Articles, also before days and titles, and agreement in gender and number.
+            7. Pronouns: missing, extra, in the wrong form or in the wrong combination.
+            Keep the person, the number and the meaning of the sentence. If every point is fine, change nothing.""";
+
+    private static final String WRITTEN_CHECK = """
+
+
+            Write the field "check" first, in English and in at most 40 words: name each verb with its infinitive, \
+            tense and person and say if the form and the tense are right, then any other point that is wrong.""";
+
+    static String instructions(String version) {
+        return switch (version) {
+            case "2" -> BASE;
+            case "3" -> BASE + CHECKLIST;
+            case "4" -> BASE + CHECKLIST + WRITTEN_CHECK;
+            default -> throw new IllegalArgumentException("Unknown instructions " + version);
+        };
+    }
+
+    /** Replaces the forced format for models that stop thinking when the format is forced. */
+    static final String FREE_FORMAT = """
+
+            The JSON object has these fields, in this order: %s"corrected" (text), "changes" (list of objects with \
+            "from", "to", "infinitive", "tense", "person") and "explanation" (text). Write nothing before or after it.""";
+
     private static final JsonMapper JSON = JsonMapper.builder().build();
-    private static final Map<String, Object> FORMAT = format();
 
     private final RestClient http;
     private final OllamaChatModel chat;
     private final String model;
     private final String thinking;
+    private final boolean forcedFormat;
+    private final String version;
 
-    /** @param thinking {@code off}, {@code low} or {@code high} */
-    OllamaCorrector(String url, String model, String thinking) {
+    /** @param level {@code off}, {@code low}, {@code high}, or {@code high-free} for high without a forced format */
+    OllamaCorrector(String url, String model, String level, String version) {
         var requests = new SimpleClientHttpRequestFactory();
         requests.setConnectTimeout(Duration.ofSeconds(5));
         requests.setReadTimeout(Duration.ofMinutes(20));
@@ -65,7 +107,9 @@ final class OllamaCorrector {
         this.chat = OllamaChatModel.builder().ollamaApi(OllamaApi.builder().baseUrl(url)
                 .restClientBuilder(RestClient.builder().requestFactory(requests)).build()).build();
         this.model = model;
-        this.thinking = thinking;
+        this.version = version;
+        this.forcedFormat = !level.endsWith("-free");
+        this.thinking = level.replace("-free", "");
     }
 
     Answer correct(String id, int run, String sentence) {
@@ -76,16 +120,24 @@ final class OllamaCorrector {
             default -> throw new IllegalArgumentException("Unknown thinking level " + thinking);
         };
         boolean high = thinking.equals("high");   // long thoughts need more room
-        var options = OllamaChatOptions.builder().model(model).temperature(0.0).seed(42)
-                .numCtx(high ? 8192 : 4096).numPredict(high ? 6000 : 3000).keepAlive("10m").format(FORMAT).thinkOption(think).build();
+        var builder = OllamaChatOptions.builder().model(model).temperature(0.0).seed(42)
+                .numCtx(high ? 8192 : 4096).numPredict(high ? 6000 : 3000).keepAlive("10m").thinkOption(think);
+        var options = (forcedFormat ? builder.format(format(version)) : builder).build();
         long start = System.nanoTime();
-        ChatResponse response = chat.call(new Prompt(List.of(new SystemMessage(INSTRUCTIONS),
+        ChatResponse response = chat.call(new Prompt(List.of(new SystemMessage(instructions(version)
+                + (forcedFormat ? "" : FREE_FORMAT.formatted(version.equals("4") ? "\"check\" (text), " : ""))),
                 new UserMessage(sentence)), options));
         double seconds = Math.round((System.nanoTime() - start) / 1e7) / 100.0;
         var usage = response.getMetadata().getUsage();
         Integer tokens = usage == null ? null : usage.getCompletionTokens();
         var result = response.getResult();
-        return parse(id, run, result == null ? "" : result.getOutput().getText(), seconds, tokens);
+        String text = result == null ? "" : result.getOutput().getText();
+        return parse(id, run, forcedFormat ? text : withoutFence(text), seconds, tokens);
+    }
+
+    /** Removes the Markdown fence that models often put around JSON. */
+    static String withoutFence(String text) {
+        return text == null ? "" : text.strip().replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "");
     }
 
     static Answer parse(String id, int run, String text, double seconds, Integer tokens) {
@@ -107,15 +159,15 @@ final class OllamaCorrector {
 
     /** The exact version of the model and how it was loaded. Call it after the first answer. */
     ModelRun.Setup setup(String loadedSince) {
-        JsonNode version = get("/api/version");
+        JsonNode ollama = get("/api/version");
         String log = serviceLog(loadedSince);
         for (JsonNode m : get("/api/tags").path("models")) {
             if (m.path("name").asString("").equals(model)) {
                 JsonNode d = m.path("details");
-                return new ModelRun.Setup(model, thinking, m.path("digest").asString("").substring(0, 12),
+                return new ModelRun.Setup(model, forcedFormat ? thinking : thinking + ", free format", m.path("digest").asString("").substring(0, 12),
                         d.path("parameter_size").asString(""), d.path("quantization_level").asString(""),
                         Math.round(m.path("size").asLong() / 1e8) / 10.0, gpuShareFromLog(log), layersFromLog(log),
-                        version.path("version").asString(""), INSTRUCTIONS_VERSION, LocalDate.now().toString());
+                        ollama.path("version").asString(""), version, LocalDate.now().toString());
             }
         }
         throw new IllegalStateException("Model not installed: " + model);
@@ -185,7 +237,7 @@ final class OllamaCorrector {
      * The JSON schema of an answer. Models write the fields in the order of the schema, so the order is fixed:
      * {@code Map.of} would change it from one run to the next, and models would not be compared fairly.
      */
-    static Map<String, Object> format() {
+    static Map<String, Object> format(String version) {
         Map<String, Object> text = Map.of("type", "string");
         List<String> tenses = Stream.concat(Stream.of("NONE"), Arrays.stream(Tense.values()).map(Enum::name)).toList();
         List<String> persons = Stream.concat(Stream.of("NONE"), Arrays.stream(Person.values()).map(Enum::name)).toList();
@@ -199,6 +251,9 @@ final class OllamaCorrector {
         changes.put("type", "array");
         changes.put("items", object(change));
         Map<String, Object> answer = new LinkedHashMap<>();
+        if (version.equals("4")) {
+            answer.put("check", text);
+        }
         answer.put("corrected", text);
         answer.put("changes", changes);
         answer.put("explanation", text);

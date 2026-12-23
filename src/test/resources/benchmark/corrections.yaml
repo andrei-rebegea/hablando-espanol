@@ -93,4 +93,6 @@ correct: |
   ok-29 | Tienes que ir al banco antes de las dos.
   ok-30 | Si fuera rico, viajaría por todo el mundo.
 
-reviewed: ""
+reviewed: |
+  subj-6 | Ojalá que haga buen tiempo mañana. | "ojalá que" with the subjunctive is as correct as "ojalá"
+  a-3 | Espero a mi madre. | adds the missing "a"; the simple present is also natural here

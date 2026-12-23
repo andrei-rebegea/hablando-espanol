@@ -14,7 +14,7 @@ The test set SHALL contain at least 50 sentences with exactly one mistake and at
 - **THEN** the benchmark refuses the test set and names the entry
 
 ### Requirement: Same conditions for every model
-Every model SHALL get the same instructions and the same sentences, one at a time, with fixed sampling settings. The report SHALL record the exact model version, its settings and the Ollama version. A model SHALL NOT be told whether a sentence contains a mistake.
+Every model SHALL get the same instructions and the same sentences, one at a time, with fixed sampling settings. When the instructions change, the report SHALL show the version used by each run, and an improvement SHALL be checked on sentences that were not used for tuning. The report SHALL record the exact model version, its settings and the Ollama version. A model SHALL NOT be told whether a sentence contains a mistake.
 
 #### Scenario: Two models
 - **WHEN** two models are run

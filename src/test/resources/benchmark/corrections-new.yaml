@@ -1,0 +1,48 @@
+# Second test set of the correction benchmark, written before the instructions were tuned and never used for tuning.
+# It shows whether better results on corrections.yaml also hold for other sentences. Same format as that file.
+
+mistakes: |
+  new-verb-1 | VERB_FORM | Ayer no podí dormir por el ruido. | Ayer no pude dormir por el ruido. / Ayer no podía dormir por el ruido. | poder indefinido yo, poder imperfecto yo
+  new-verb-2 | VERB_FORM | Siempre salo de casa a las ocho. | Siempre salgo de casa a las ocho. | salir presente yo
+  new-verb-3 | VERB_FORM | Mis amigos pedieron una pizza anoche. | Mis amigos pidieron una pizza anoche. | pedir indefinido ellos
+  new-verb-4 | VERB_FORM | Todavía no he hacido los deberes. | Todavía no he hecho los deberes. | hacer perfecto yo
+  new-ser-1 | SER_ESTAR | El museo es cerca de la estación. | El museo está cerca de la estación. | estar presente él
+  new-ser-2 | SER_ESTAR | Mi padre está ingeniero. | Mi padre es ingeniero. | ser presente él
+  new-ser-3 | SER_ESTAR | El concierto está en el estadio municipal. | El concierto es en el estadio municipal. | ser presente él
+  new-tense-1 | TENSE | Anoche hemos cenado en casa de Pedro. | Anoche cenamos en casa de Pedro. | cenar indefinido nosotros
+  new-tense-2 | TENSE | Cuando era niña, siempre comí en casa de mi abuela. | Cuando era niña, siempre comía en casa de mi abuela. | comer imperfecto yo
+  new-tense-3 | TENSE | Si tendremos dinero, compraremos un coche. | Si tenemos dinero, compraremos un coche. | tener presente nosotros
+  new-subj-1 | SUBJUNCTIVE | Quiero que mis hijos hablan español. | Quiero que mis hijos hablen español. | hablar subjuntivo ellos
+  new-subj-2 | SUBJUNCTIVE | Te llamo para que sabes la verdad. | Te llamo para que sepas la verdad. | saber subjuntivo tú
+  new-subj-3 | SUBJUNCTIVE | Cuando tendré vacaciones, iré a Sevilla. | Cuando tenga vacaciones, iré a Sevilla. | tener subjuntivo yo
+  new-prep-1 | PREPOSITION | Mañana vamos en Barcelona en tren. | Mañana vamos a Barcelona en tren.
+  new-prep-2 | PREPOSITION | Pienso mucho a mi familia. | Pienso mucho en mi familia.
+  new-prep-3 | PREPOSITION | Estoy enamorado con Laura. | Estoy enamorado de Laura.
+  new-a-1 | PERSONAL_A | Esta tarde voy a ver mis padres. | Esta tarde voy a ver a mis padres.
+  new-a-2 | PERSONAL_A | ¿Conoces mi novia? | ¿Conoces a mi novia?
+  new-a-3 | PERSONAL_A | Ayudo mi madre en la cocina. | Ayudo a mi madre en la cocina.
+  new-art-1 | ARTICLE_GENDER | El leche está en la nevera. | La leche está en la nevera.
+  new-art-2 | ARTICLE_GENDER | Lunes tengo una reunión importante. | El lunes tengo una reunión importante. / Los lunes tengo una reunión importante.
+  new-art-3 | ARTICLE_GENDER | El sistema es muy complicada. | El sistema es muy complicado.
+  new-pron-1 | PRONOUN | A nosotros gusta viajar en tren. | A nosotros nos gusta viajar en tren. / Nos gusta viajar en tren.
+  new-pron-2 | PRONOUN | Mi hija llama Elena. | Mi hija se llama Elena.
+  new-pron-3 | PRONOUN | ¿Quieres venir con mí al cine? | ¿Quieres venir conmigo al cine?
+
+correct: |
+  new-ok-01 | Este año hemos viajado mucho por Andalucía.
+  new-ok-02 | ¿Sabéis dónde está la parada de autobús?
+  new-ok-03 | El aula está en la segunda planta.
+  new-ok-04 | La boda es en una iglesia muy antigua.
+  new-ok-05 | Mi tía es enfermera en un hospital de Bilbao.
+  new-ok-06 | De pequeños jugábamos en la calle hasta tarde.
+  new-ok-07 | Necesito un coche que gaste poco.
+  new-ok-08 | Espero que os guste la comida.
+  new-ok-09 | Ayer perdí las llaves del coche.
+  new-ok-10 | Se lo he explicado a mis alumnos esta mañana.
+  new-ok-11 | A Carlos no le gustan las películas de miedo.
+  new-ok-12 | Cuando salí de casa, estaba lloviendo.
+  new-ok-13 | El doctor Ruiz no trabaja los viernes.
+  new-ok-14 | Llevo tres meses buscando trabajo.
+  new-ok-15 | Si pudiera, viviría cerca del mar.
+
+reviewed: ""

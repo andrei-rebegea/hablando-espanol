@@ -37,7 +37,12 @@ record TestSet(List<Entry> entries) {
             "nosotros", Person.NOSOTROS, "vosotros", Person.VOSOTROS, "ellos", Person.ELLOS);
 
     static TestSet loadDefault() {
-        try (InputStream in = TestSet.class.getResourceAsStream("/benchmark/corrections.yaml")) {
+        return load("corrections");
+    }
+
+    /** @param name {@code corrections}, or {@code corrections-new} for the set that was not used for tuning */
+    static TestSet load(String name) {
+        try (InputStream in = TestSet.class.getResourceAsStream("/benchmark/" + name + ".yaml")) {
             return parse(new Yaml(new SafeConstructor(new LoaderOptions())).load(in), new ConjugationEngine());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
