@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{review.title} + ' · ' + #{app.name}">Recapitulare</title></head>
+<body>
+<main>
+    <h1 th:text="#{review.title}">Recapitulare</h1>
+    <p class="muted" th:text="#{review.intro}">intro</p>
+
+    <p class="card" th:unless="${review.started()}" th:text="#{review.empty}">După prima lecție</p>
+    <section class="card" th:if="${review.started()}">
+        <th:block th:if="${review.due() > 0}">
+            <p th:text="#{review.due(${review.due()})}">De recapitulat azi: 12</p>
+            <a class="button" th:href="@{/review}" th:text="#{review.start}">Recapitulează</a>
+        </th:block>
+        <p th:if="${review.due() == 0}" th:text="#{review.nothing}">Nimic azi</p>
+        <p class="muted" th:if="${review.nextDate() != null}"
+           th:text="#{review.next(${#temporals.format(review.nextDate(), 'dd.MM.yyyy')}, ${review.nextCount()})}">Următoarea</p>
+    </section>
+
+    <th:block th:if="${review.started()}">
+        <h2 th:text="#{review.troubles}">Verbe de urmărit</h2>
+        <p class="muted" th:if="${review.troubles().isEmpty()}" th:text="#{review.troubles.none}">Niciun verb</p>
+        <th:block th:unless="${review.troubles().isEmpty()}">
+            <p class="muted" th:text="#{review.troubles.intro}">Verbele la care</p>
+            <div class="table-scroll">
+            <table class="troubles">
+                <thead><tr>
+                    <th th:text="#{review.troubles.verb}">Verbul</th>
+                    <th th:text="#{review.troubles.tense}">Timpul</th>
+                    <th th:text="#{review.troubles.person}">Persoana</th>
+                    <th th:text="#{review.troubles.missed}">Greșit</th>
+                    <th th:text="#{review.troubles.lesson}">Lecția</th>
+                </tr></thead>
+                <tbody><tr th:each="t : ${review.troubles()}">
+                    <td lang="es"><strong th:text="${t.verb()}">ir</strong></td>
+                    <td lang="es" th:text="${t.tense().spanishName()}">presente</td>
+                    <td lang="es" th:text="${t.person().label()}">vosotros</td>
+                    <td th:text="#{review.troubles.missedOf(${t.missed()}, ${t.answers()})}">1 din 2</td>
+                    <td><a th:href="@{/lessons/{id}(id=${t.lessonId()})}"
+                           th:text="${curriculum.lesson(t.lessonId()).get().title()}">Lecția</a></td>
+                </tr></tbody>
+            </table>
+            </div>
+        </th:block>
+    </th:block>
+</main>
+</body>
+</html>

@@ -4,6 +4,8 @@ import dev.hablandoespanol.curriculum.Curriculum;
 import dev.hablandoespanol.curriculum.Lesson;
 import dev.hablandoespanol.curriculum.LessonExplanations;
 import dev.hablandoespanol.curriculum.LessonSentences;
+import dev.hablandoespanol.drills.DrillAttempt;
+import dev.hablandoespanol.drills.DrillService;
 import dev.hablandoespanol.profile.CurrentProfile;
 import dev.hablandoespanol.profile.Profile;
 import org.springframework.http.HttpStatus;
@@ -79,6 +81,8 @@ class DrillController {
     private static String show(Model model, Lesson lesson, DrillAttempt attempt, String view) {
         model.addAttribute("lesson", lesson);
         model.addAttribute("attempt", attempt);
+        model.addAttribute("answerUrl", "/lessons/" + lesson.id() + "/drill/answer");
+        model.addAttribute("againUrl", "/lessons/" + lesson.id() + "/drill?again=true");
         return view;
     }
 }

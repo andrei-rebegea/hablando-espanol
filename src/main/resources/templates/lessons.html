@@ -18,6 +18,15 @@
 
     <div class="lessons-layout">
     <div class="next-column">
+    <section class="card review" th:if="${review.started()}">
+        <h2 th:text="#{review.title}">Recapitulare</h2>
+        <th:block th:if="${review.due() > 0}">
+            <p th:text="#{review.due(${review.due()})}">De recapitulat azi: 12</p>
+            <a class="button" th:href="@{/review}" th:text="#{review.start}">Recapitulează</a>
+        </th:block>
+        <p class="muted" th:if="${review.due() == 0}" th:text="#{review.nothing}">Nimic azi</p>
+        <p class="hint"><a th:href="@{/review/overview}" th:text="#{review.troubles.link(${review.troubles().size()})}">Verbe de urmărit</a></p>
+    </section>
     <section class="card next" th:if="${nextLesson != null}">
         <p class="muted" th:text="#{lessons.next}">Următoarea lecție</p>
         <h2 th:text="${nextLesson.title}">Titlu</h2>

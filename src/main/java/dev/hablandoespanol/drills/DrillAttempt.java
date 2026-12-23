@@ -1,9 +1,5 @@
-package dev.hablandoespanol.drills.internal;
+package dev.hablandoespanol.drills;
 
-import dev.hablandoespanol.drills.CheckResult;
-import dev.hablandoespanol.drills.Drill;
-import dev.hablandoespanol.drills.DrillItem;
-import dev.hablandoespanol.drills.Outcome;
 
 import java.io.Serializable;
 import java.time.Instant;
@@ -40,6 +36,7 @@ public final class DrillAttempt implements Serializable {
         return drill;
     }
 
+    /** The lesson, or {@code null} for a review. */
     public String lessonId() {
         return drill.lessonId();
     }

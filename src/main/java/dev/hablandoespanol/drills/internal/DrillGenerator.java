@@ -43,7 +43,7 @@ public final class DrillGenerator {
 
         List<DrillItem> items = new ArrayList<>(size);
         for (Sentence s : picked) {
-            items.add(DrillItem.of(items.size() + 1, s));
+            items.add(DrillItem.of(items.size() + 1, lessonId, s));
         }
         return new Drill(lessonId, items);
     }

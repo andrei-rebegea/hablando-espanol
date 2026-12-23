@@ -34,13 +34,15 @@
                     <span th:case="*" th:text="#{drill.feedback.wrong(${a.result.expected})}">greșit</span>
                 </span>
                 <span class="translation" th:text="${a.item.romanian}">Ieri ați mers la cinema.</span>
+                <a class="rule" th:if="${attempt.drill().isReview() and !a.result.isCorrect()}"
+                   th:href="@{/lessons/{id}(id=${a.item.lessonId})}" th:text="#{review.rule}">Vezi regula</a>
             </li>
         </ol>
         </section>
 
         <form th:unless="${attempt.finished()}" class="card item" method="post"
-              th:action="@{/lessons/{id}/drill/answer(id=${lesson.id})}"
-              th:attr="hx-post=@{/lessons/{id}/drill/answer(id=${lesson.id})}" hx-target="#drill" hx-swap="outerHTML">
+              th:action="@{${answerUrl}}"
+              th:attr="hx-post=@{${answerUrl}}" hx-target="#drill" hx-swap="outerHTML">
             <progress th:value="${attempt.answered().size()}" th:max="${attempt.drill().items().size()}" aria-hidden="true"></progress>
             <p class="muted"
                th:text="#{drill.position(${attempt.current().number}, ${attempt.drill().items().size()}, ${attempt.current().tenseName})}">1 din 15</p>
@@ -52,7 +54,7 @@
         </form>
 
         <section th:if="${attempt.finished()}" class="card summary">
-            <h2 th:text="#{drill.summary.title}">Gata!</h2>
+            <h2 th:text="${attempt.drill().isReview()} ? #{review.summary.title} : #{drill.summary.title}">Gata!</h2>
             <ul>
                 <li class="ok" th:text="#{drill.summary.correct(${attempt.correct()})}">corecte</li>
                 <li class="warn" th:text="#{drill.summary.accentOnly(${attempt.accentOnly()})}">accente</li>
@@ -61,8 +63,10 @@
             </ul>
             <p class="actions">
                 <a class="button" th:href="@{/lessons}" th:text="#{drill.summary.next}">Lecțiile</a>
-                <a class="button secondary" th:href="@{/lessons/{id}/drill(id=${lesson.id}, again=true)}"
+                <a class="button secondary" th:unless="${attempt.drill().isReview()}" th:href="@{${againUrl}}"
                    th:text="#{drill.summary.again}">Repetă</a>
+                <a class="button secondary" th:if="${attempt.drill().isReview()}" th:href="@{/review/overview}"
+                   th:text="#{review.summary.overview}">Ce urmează</a>
             </p>
         </section>
     </div>

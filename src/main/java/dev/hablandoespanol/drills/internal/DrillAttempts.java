@@ -1,5 +1,6 @@
 package dev.hablandoespanol.drills.internal;
 
+import dev.hablandoespanol.drills.DrillAttempt;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;
 

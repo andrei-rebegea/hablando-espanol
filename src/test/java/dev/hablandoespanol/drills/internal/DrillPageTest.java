@@ -4,6 +4,7 @@ import dev.hablandoespanol.TestcontainersConfiguration;
 import dev.hablandoespanol.conjugation.ConjugationEngine;
 import dev.hablandoespanol.conjugation.Person;
 import dev.hablandoespanol.drills.AnswerChecked;
+import dev.hablandoespanol.drills.DrillAttempt;
 import dev.hablandoespanol.drills.DrillFinished;
 import dev.hablandoespanol.drills.DrillItem;
 import dev.hablandoespanol.drills.Outcome;

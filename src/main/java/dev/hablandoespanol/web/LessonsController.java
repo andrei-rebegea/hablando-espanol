@@ -9,6 +9,7 @@ import dev.hablandoespanol.profile.CefrLevel;
 import dev.hablandoespanol.profile.CurrentProfile;
 import dev.hablandoespanol.profile.Profile;
 import dev.hablandoespanol.progress.LearningProgress;
+import dev.hablandoespanol.review.Reviews;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,7 +23,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The lessons page: the next lesson, every lesson grouped by level (finished ones can be repeated), and the
+ * The lessons page: what is due for review, the next lesson, every lesson grouped by level (finished ones can be repeated), and the
  * suggestion to raise the level when all lessons of the current level are finished. Combines progress (finished
  * lessons) and the curriculum (next lesson), so curriculum never depends on progress. Also the page of one lesson,
  * with its explanation, from which the learner starts the drill.
@@ -35,14 +36,16 @@ class LessonsController {
     private final LessonExplanations explanations;
     private final LessonSentences sentences;
     private final LearningProgress progress;
+    private final Reviews reviews;
 
     LessonsController(CurrentProfile current, Curriculum curriculum, LessonExplanations explanations,
-                      LessonSentences sentences, LearningProgress progress) {
+                      LessonSentences sentences, LearningProgress progress, Reviews reviews) {
         this.current = current;
         this.curriculum = curriculum;
         this.explanations = explanations;
         this.sentences = sentences;
         this.progress = progress;
+        this.reviews = reviews;
     }
 
     @GetMapping("/lessons")
@@ -65,6 +68,7 @@ class LessonsController {
         model.addAttribute("suggestedLevel", completed && level != CefrLevel.C1
                 ? CefrLevel.values()[level.ordinal() + 1] : null);
         model.addAttribute("lessonsToday", progress.statistics(profile).lessonsToday());
+        model.addAttribute("review", reviews.overview(profile));
         return "lessons";
     }
 

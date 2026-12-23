@@ -19,6 +19,9 @@ Under construction. What works today:
   sentences to fill in, translated after each answer. The conjugation engine checks the answers (no LLM): the
   feedback tells a missing accent from another person or tense of the same verb, and names a missing
   reflexive pronoun.
+- **Spaced repetition**: a daily review brings back the tenses and persons of past lessons shortly before they
+  would be forgotten, missed verbs first. The schedule comes from the FSRS-6 memory model, replayed over all
+  recorded answers.
 - **Progress**: lessons today, the 14-day average, active days in the last 28, an estimate of the hours to the
   target, the needed and the recent pace ("on track" or "behind"), and practice per DELE grading group.
 - **Conjugation engine** (`dev.hablandoespanol.conjugation`): deterministic conjugation of Spanish verbs
@@ -87,10 +90,14 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `curriculum` | Lesson skeleton, explanations and sentences; next lesson, starting point | conjugation, dele, profile |
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
 | `progress` | Records sessions and answers from the drill events; statistics | curriculum, dele, drills, profile |
-| `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress |
+| `review` | Spaced repetition: FSRS schedule from the recorded answers, daily review, verbs to watch | conjugation, curriculum, drills, profile, progress |
+| `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress, review |
 
 Modules talk through events where one only reports what happened (drills → progress), recorded in the Spring
 Modulith event publication registry. Each module owns its tables (`src/main/resources/db/migration`, Flyway).
+
+The review schedule implements the published [FSRS](https://github.com/open-spaced-repetition) formulas with their
+default parameters; its tests compare it with values from the reference Python package.
 
 Content files, written for this project and validated at startup (a broken file stops the application and fails
 the build):
