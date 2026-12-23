@@ -2,6 +2,7 @@ package dev.hablandoespanol.drills.internal;
 
 import dev.hablandoespanol.curriculum.Curriculum;
 import dev.hablandoespanol.curriculum.Lesson;
+import dev.hablandoespanol.curriculum.LessonExplanations;
 import dev.hablandoespanol.profile.CurrentProfile;
 import dev.hablandoespanol.profile.Profile;
 import org.springframework.http.HttpStatus;
@@ -22,12 +23,15 @@ import org.springframework.web.server.ResponseStatusException;
 class DrillController {
 
     private final Curriculum curriculum;
+    private final LessonExplanations explanations;
     private final CurrentProfile current;
     private final DrillAttempts attempts;
     private final DrillService drills;
 
-    DrillController(Curriculum curriculum, CurrentProfile current, DrillAttempts attempts, DrillService drills) {
+    DrillController(Curriculum curriculum, LessonExplanations explanations, CurrentProfile current,
+                    DrillAttempts attempts, DrillService drills) {
         this.curriculum = curriculum;
+        this.explanations = explanations;
         this.current = current;
         this.attempts = attempts;
         this.drills = drills;
@@ -44,6 +48,7 @@ class DrillController {
                     attempts.store(started);
                     return started;
                 });
+        model.addAttribute("explanation", explanations.of(lessonId, profile.castilian()));
         return show(model, lesson, attempt, "drills/drill");
     }
 

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="${lesson.title} + ' · ' + #{app.name}">Lecție</title></head>
+<body>
+<main>
+    <p class="muted"><a th:href="@{/lessons}" th:text="#{drill.back}">Înapoi la lecții</a></p>
+    <h1 th:text="${lesson.title}">Lecție</h1>
+    <th:block th:replace="~{explanation :: explanation(${explanation})}"/>
+    <p class="actions">
+        <a class="button" th:href="@{/lessons/{id}/drill(id=${lesson.id})}" th:text="#{lesson.practise}">Începe exercițiile</a>
+    </p>
+</main>
+</body>
+</html>

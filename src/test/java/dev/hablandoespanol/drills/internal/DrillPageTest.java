@@ -97,6 +97,14 @@ class DrillPageTest {
     }
 
     @Test
+    void lookingUpTheRule() throws Exception {
+        mvc.perform(get("/lessons/a2-15/drill").session(session))
+                .andExpect(content().string(containsString("<details class=\"card\">")))
+                .andExpect(content().string(containsString(msg("lesson.peek"))))
+                .andExpect(content().string(containsString("est<strong>uve</strong>")));
+    }
+
+    @Test
     void htmxAnswerReturnsTheFeedbackFragment() throws Exception {
         mvc.perform(get("/lessons/a2-15/drill").session(session));
         DrillItem first = attempt().current();

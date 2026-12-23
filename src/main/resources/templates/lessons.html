@@ -19,7 +19,7 @@
     <section class="card next" th:if="${nextLesson != null}">
         <p class="muted" th:text="#{lessons.next}">Următoarea lecție</p>
         <h2 th:text="${nextLesson.title}">Titlu</h2>
-        <a class="button" th:href="@{/lessons/{id}/drill(id=${nextLesson.id})}" th:text="#{lessons.start}">Începe</a>
+        <a class="button" th:href="@{/lessons/{id}(id=${nextLesson.id})}" th:text="#{lessons.start}">Începe</a>
     </section>
     <p class="card" th:if="${nextLesson == null and availability != 'NOT_AVAILABLE'}" th:text="#{lessons.allDone}">gata</p>
 
@@ -29,7 +29,7 @@
         <ol class="lesson-list">
             <li th:each="l : ${entry.value}" th:with="done=${finished.contains(l.id)}"
                 th:classappend="${done} ? 'done'">
-                <a th:href="@{/lessons/{id}/drill(id=${l.id})}" th:text="${l.title}">Titlu</a>
+                <a th:href="@{/lessons/{id}(id=${l.id})}" th:text="${l.title}">Titlu</a>
                 <span class="muted" th:if="${done}" th:text="'✓ ' + #{lessons.finished}">terminată</span>
             </li>
         </ol>

@@ -69,8 +69,9 @@ class EndToEndTest {
                 .andExpect(redirectedUrl("/lessons"));
 
         String lessons = page("/lessons");
-        assertThat(lessons).contains("class=\"button\" href=\"/lessons/a2-01/drill\"");
+        assertThat(lessons).contains("class=\"button\" href=\"/lessons/a2-01\"");
 
+        assertThat(page("/lessons/a2-01")).contains("class=\"button\" href=\"/lessons/a2-01/drill\"");
         page("/lessons/a2-01/drill");
         for (int i = 0; i < 15; i++) {
             DrillItem item = currentItem();
@@ -81,7 +82,7 @@ class EndToEndTest {
 
         assertThat(page("/lessons"))
                 .contains(messages.getMessage("lessons.today", new Object[]{1}, RO))
-                .contains("class=\"button\" href=\"/lessons/a2-02/drill\"");
+                .contains("class=\"button\" href=\"/lessons/a2-02\"");
         assertThat(page("/progress"))
                 .contains(messages.getMessage("progress.today", new Object[]{1}, RO))
                 .contains(messages.getMessage("progress.total", new Object[]{1}, RO))

@@ -2,14 +2,18 @@ package dev.hablandoespanol.web;
 
 import dev.hablandoespanol.curriculum.Curriculum;
 import dev.hablandoespanol.curriculum.Lesson;
+import dev.hablandoespanol.curriculum.LessonExplanations;
 import dev.hablandoespanol.curriculum.StartingPoint;
 import dev.hablandoespanol.profile.CefrLevel;
 import dev.hablandoespanol.profile.CurrentProfile;
 import dev.hablandoespanol.profile.Profile;
 import dev.hablandoespanol.progress.LearningProgress;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -19,18 +23,22 @@ import java.util.Set;
 /**
  * The lessons page: the next lesson, every lesson grouped by level (finished ones can be repeated), and the
  * suggestion to raise the level when all lessons of the current level are finished. Combines progress (finished
- * lessons) and the curriculum (next lesson), so curriculum never depends on progress.
+ * lessons) and the curriculum (next lesson), so curriculum never depends on progress. Also the page of one lesson,
+ * with its explanation, from which the learner starts the drill.
  */
 @Controller
 class LessonsController {
 
     private final CurrentProfile current;
     private final Curriculum curriculum;
+    private final LessonExplanations explanations;
     private final LearningProgress progress;
 
-    LessonsController(CurrentProfile current, Curriculum curriculum, LearningProgress progress) {
+    LessonsController(CurrentProfile current, Curriculum curriculum, LessonExplanations explanations,
+                      LearningProgress progress) {
         this.current = current;
         this.curriculum = curriculum;
+        this.explanations = explanations;
         this.progress = progress;
     }
 
@@ -54,5 +62,14 @@ class LessonsController {
                 ? CefrLevel.values()[level.ordinal() + 1] : null);
         model.addAttribute("lessonsToday", progress.statistics(profile).lessonsToday());
         return "lessons";
+    }
+
+    @GetMapping("/lessons/{lessonId}")
+    String lesson(@PathVariable String lessonId, Model model) {
+        Lesson lesson = curriculum.lesson(lessonId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        model.addAttribute("lesson", lesson);
+        model.addAttribute("explanation", explanations.of(lessonId, current.require().castilian()));
+        return "lesson";
     }
 }

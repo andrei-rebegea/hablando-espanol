@@ -13,6 +13,8 @@ Under construction. What works today:
 - **Learner profiles** without passwords: a "who is learning today?" screen, each profile with a self-assessed
   level (A1–B2), a target (B1, B2 or C1) with a date, and a "Castilian Spanish with *vosotros*" option.
 - **A2 → B1 curriculum**: 46 lessons of 30 minutes, from the present tense to the present subjunctive.
+- **Lesson explanations**: every lesson opens with the rules in Romanian, a conjugation table and translated
+  examples. The drill follows, with the explanation one click away.
 - **Conjugation drills** for every lesson, generated and checked by the conjugation engine (no LLM): the
   feedback tells a missing accent from another person or tense of the same verb, and names a missing
   reflexive pronoun.
@@ -81,7 +83,7 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `conjugation` | Conjugation engine and verb catalog | – |
 | `dele` | Structure of the DELE B1, B2 and C1 exams, pass rule | – |
 | `profile` | Learner profiles, `CurrentProfile` (session today, login later) | – |
-| `curriculum` | Lesson skeleton and tense cues; next lesson, starting point | conjugation, dele, profile |
+| `curriculum` | Lesson skeleton, explanations and tense cues; next lesson, starting point | conjugation, dele, profile |
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
 | `progress` | Records sessions and answers from the drill events; statistics | curriculum, dele, drills, profile |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress |
@@ -99,6 +101,8 @@ the build):
   our own; no official exam material is reproduced.
 - `src/main/resources/curriculum/a2-b1.yaml`: the lessons, following the order of the Instituto Cervantes
   *Plan Curricular* inventories for A2 and B1, in our own words.
+- `src/main/resources/curriculum/explanations.yaml`: the explanation of each lesson. Table forms come from the
+  conjugation engine, and the verb forms marked in the examples are checked against it.
 - `src/main/resources/curriculum/tense-cues.yaml`: Spanish time and context markers per tense for drill items.
 - `src/main/resources/messages.properties`: all Romanian user interface texts.
 

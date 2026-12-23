@@ -87,14 +87,35 @@ class LessonsAndProgressPagesTest {
         List<Lesson> a2 = curriculum.lessons(CefrLevel.A2);
         mvc.perform(get("/lessons").session(session))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("class=\"button\" href=\"/lessons/" + a2.get(0).id() + "/drill\"")));
+                .andExpect(content().string(containsString("class=\"button\" href=\"/lessons/" + a2.get(0).id() + "\"")));
         finish(p, a2.subList(0, 2));
         String page = mvc.perform(get("/lessons").session(session)).andReturn().getResponse().getContentAsString();
-        assertThat(page).contains("class=\"button\" href=\"/lessons/" + a2.get(2).id() + "/drill\"")
+        assertThat(page).contains("class=\"button\" href=\"/lessons/" + a2.get(2).id() + "\"")
                 .contains(msg("lessons.today", 2))
                 .contains("✓ " + msg("lessons.finished"));
         // Every lesson is listed and can be opened, including finished ones.
-        curriculum.lessons().forEach(l -> assertThat(page).contains("/lessons/" + l.id() + "/drill"));
+        curriculum.lessons().forEach(l -> assertThat(page).contains("/lessons/" + l.id() + "\""));
+    }
+
+    @Test
+    void openingALesson() throws Exception {
+        choose(CefrLevel.A2);
+        String page = mvc.perform(get("/lessons/a2-01").session(session)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(page).contains(msg("lesson.rules"), msg("lesson.examples"), "habl<strong>áis</strong>",
+                "<strong>Trabajo</strong> en una oficina.", "Lucrez într-un birou.",
+                "class=\"button\" href=\"/lessons/a2-01/drill\"");
+        mvc.perform(get("/lessons/zz-99").session(session)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void lessonWithTheCastilianOptionOff() throws Exception {
+        Profile p = profiles.create(new ProfileDraft("Ana", CefrLevel.A2, CefrLevel.B2,
+                LocalDate.now().plusDays(350), false));
+        mvc.perform(post("/choose/{id}", p.id()).session(session));
+        mvc.perform(get("/lessons/a2-01").session(session)).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("vosotros"))))
+                .andExpect(content().string(not(containsString("áis"))));
     }
 
     @Test

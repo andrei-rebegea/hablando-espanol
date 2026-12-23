@@ -1,0 +1,695 @@
+# The explanation shown before each lesson's drill, written for this project.
+#
+# rules:    short rules in Romanian; they must not mention vosotros
+# vosotros: an extra rule, shown only when the profile has the Castilian option on
+# table:    verbs of the conjugation table; the forms come from the conjugation engine
+# examples: Spanish sentences (es) with a Romanian translation (ro)
+#
+# *Asterisks* highlight text. In "es" they mark the practised verb form, which must be a form of one of the
+# lesson's verbs in one of its tenses (checked at startup).
+
+a2-01:
+  rules:
+    - "Scoți terminația infinitivului (-ar, -er, -ir) și adaugi terminația persoanei: habl*ar* → habl*o*, habl*as*, habl*a*."
+    - "La *yo*, toate cele trei grupe au *-o*: hablo, como, vivo."
+    - "Verbele în *-ar* păstrează *a*: hablas, habla, hablamos, hablan. Cele în *-er* au *e*: comes, come, comemos, comen."
+    - "Verbele în *-ir* merg ca acelea în -er, cu o diferență la *nosotros*: com*emos*, dar viv*imos*."
+    - "Pronumele (yo, tú…) se omite de obicei, ca în română: *Hablo español* = Vorbesc spaniolă."
+  vosotros: "La *vosotros* păstrezi vocala infinitivului: habl*ar* → habl*áis*, com*er* → com*éis*, viv*ir* → viv*ís*. La -ir nu există diftong."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "*Trabajo* en una oficina.", ro: "Lucrez într-un birou."}
+    - {es: "¿*Bebes* café por la mañana?", ro: "Bei cafea dimineața?"}
+    - {es: "Mi hermana *vive* en Sevilla.", ro: "Sora mea locuiește în Sevilla."}
+    - {es: "*Aprendemos* español juntos.", ro: "Învățăm spaniolă împreună."}
+    - {es: "¿*Habláis* inglés?", ro: "Vorbiți engleză?"}
+    - {es: "¿Dónde *vivís*?", ro: "Unde locuiți?"}
+
+a2-02:
+  rules:
+    - "Sunt patru verbe neregulate foarte frecvente. Merită învățate pe de rost."
+    - "*Ser* spune ce este ceva sau cineva: identitate, origine, profesie, însușiri. *Soy rumano.*"
+    - "*Estar* spune unde este ceva și în ce stare se află. *Estoy en casa. Estoy cansado.*"
+    - "*Tener* înseamnă „a avea”. Se folosește și pentru vârstă, foame, sete, frig: *tengo hambre* = mi-e foame."
+    - "*Ir a* + infinitiv exprimă viitorul apropiat: *voy a comer* = o să mănânc."
+    - "Atenție la accente: *estás*, *está*, *están* au accent; *es* și *vas* nu au."
+  vosotros: "La *vosotros*: *sois*, *estáis*, *tenéis*, *vais*. „Sois” și „vais” se scriu fără accent."
+  table: [ser, estar, tener, ir]
+  examples:
+    - {es: "*Soy* de Rumanía.", ro: "Sunt din România."}
+    - {es: "Madrid *está* en el centro de España.", ro: "Madridul este în centrul Spaniei."}
+    - {es: "¿Cuántos años *tienes*?", ro: "Câți ani ai?"}
+    - {es: "*Vamos* a la playa los domingos.", ro: "Mergem la plajă duminica."}
+    - {es: "¿*Sois* hermanos?", ro: "Sunteți frați?"}
+
+a2-03:
+  rules:
+    - "Ultima vocală a rădăcinii, *e*, devine *ie* când accentul cade pe ea: pensar → p*ie*nso."
+    - "Schimbarea apare la yo, tú, él și ellos. La *nosotros* rădăcina rămâne neschimbată: pensamos, queremos."
+    - "Terminațiile sunt cele regulate."
+    - "Uneori ajută româna: *pierdo* = pierd."
+  vosotros: "Nici la *vosotros* rădăcina nu se schimbă: *pensáis*, *queréis*, *preferís*."
+  table: [pensar, querer, preferir]
+  examples:
+    - {es: "*Quiero* un café con leche.", ro: "Vreau o cafea cu lapte."}
+    - {es: "La clase *empieza* a las nueve.", ro: "Ora începe la nouă."}
+    - {es: "No *entiendo* la pregunta.", ro: "Nu înțeleg întrebarea."}
+    - {es: "*Preferimos* el tren.", ro: "Preferăm trenul."}
+    - {es: "¿Qué *queréis* tomar?", ro: "Ce vreți să beți?"}
+
+a2-04:
+  rules:
+    - "Vocala *o* din rădăcină devine *ue* când accentul cade pe ea: poder → p*ue*do, volver → v*ue*lvo."
+    - "Schimbarea apare la yo, tú, él și ellos. La *nosotros* rădăcina rămâne neschimbată: podemos, volvemos."
+    - "*Jugar* este singurul verb cu *u > ue*: juego, juegas, dar jugamos."
+    - "Terminațiile sunt cele regulate."
+  vosotros: "Nici la *vosotros* rădăcina nu se schimbă: *podéis*, *volvéis*, *dormís*, *jugáis*."
+  table: [poder, dormir, jugar]
+  examples:
+    - {es: "¿*Puedes* ayudarme?", ro: "Poți să mă ajuți?"}
+    - {es: "*Vuelvo* a casa a las seis.", ro: "Mă întorc acasă la șase."}
+    - {es: "Los niños *juegan* en el parque.", ro: "Copiii se joacă în parc."}
+    - {es: "*Dormimos* ocho horas.", ro: "Dormim opt ore."}
+    - {es: "¿*Podéis* venir mañana?", ro: "Puteți veni mâine?"}
+
+a2-05:
+  rules:
+    - "La unele verbe în *-ir*, *e* devine *i* când accentul cade pe rădăcină: pedir → p*i*do."
+    - "Schimbarea apare la yo, tú, él și ellos. La *nosotros* rădăcina rămâne neschimbată: pedimos, servimos."
+    - "Scrierea se adaptează ca să păstreze sunetul: seguir → *sigo*, dar sigues; elegir → *elijo*, dar eliges."
+    - "*Pedir* înseamnă „a cere” sau „a comanda”. Pentru „a întreba” se folosește *preguntar*."
+  vosotros: "La *vosotros* rădăcina nu se schimbă și terminația este *-ís*: *pedís*, *seguís*, *elegís*."
+  table: [pedir, seguir, elegir]
+  examples:
+    - {es: "Siempre *pido* la tortilla.", ro: "Comand mereu tortilla."}
+    - {es: "¿Me *repites* tu nombre, por favor?", ro: "Îmi repeți numele tău, te rog?"}
+    - {es: "En este bar *sirven* buenas tapas.", ro: "În barul acesta se servesc tapas bune."}
+    - {es: "*Seguimos* todo recto.", ro: "Mergem tot înainte."}
+    - {es: "¿Qué postre *elegís*?", ro: "Ce desert alegeți?"}
+
+a2-06:
+  rules:
+    - "La aceste verbe doar *yo* este neregulat; celelalte persoane sunt regulate."
+    - "Cu *-go*: hacer → *hago*, poner → *pongo*, salir → *salgo*, traer → *traigo*."
+    - "Cu *-zco*, la verbe în -cer și -cir: conocer → *conozco*, conducir → *conduzco*."
+    - "De învățat separat: saber → *sé*, dar → *doy*, ver → *veo*."
+    - "*Saber* = a ști o informație sau a ști să faci ceva. *Conocer* = a cunoaște o persoană sau un loc."
+  vosotros: "La *vosotros*: *hacéis*, *salís*, *conocéis*. Fără accent: *dais*, *veis*."
+  table: [hacer, salir, conocer, dar]
+  examples:
+    - {es: "*Hago* deporte tres veces por semana.", ro: "Fac sport de trei ori pe săptămână."}
+    - {es: "No *sé* dónde están las llaves.", ro: "Nu știu unde sunt cheile."}
+    - {es: "*Conozco* bien Barcelona.", ro: "Cunosc bine Barcelona."}
+    - {es: "¿A qué hora *sales* del trabajo?", ro: "La ce oră ieși de la serviciu?"}
+    - {es: "¿Qué *hacéis* este fin de semana?", ro: "Ce faceți în acest weekend?"}
+
+a2-07:
+  rules:
+    - "*Decir* are „yo” în -go și schimbarea e > i: digo, dices, dice, decimos, dicen."
+    - "*Venir* are „yo” în -go și schimbarea e > ie: vengo, vienes, viene, venimos, vienen."
+    - "*Oír*: oigo, apoi *y* între vocale: oyes, oye, oyen. La nosotros, *oímos* are accent."
+    - "Verbele în *-uir* primesc *y*: construyo, construyes, construye, construyen, dar construimos."
+  vosotros: "La *vosotros*: *decís*, *venís*, *oís*, *construís*."
+  table: [decir, venir, oír, construir]
+  examples:
+    - {es: "Siempre *digo* la verdad.", ro: "Spun mereu adevărul."}
+    - {es: "¿*Vienes* a la fiesta?", ro: "Vii la petrecere?"}
+    - {es: "No te *oigo* bien.", ro: "Nu te aud bine."}
+    - {es: "*Construyen* un hospital nuevo.", ro: "Construiesc un spital nou."}
+    - {es: "¿Qué *decís*?", ro: "Ce spuneți?"}
+
+a2-08:
+  rules:
+    - "Verbele reflexive au infinitivul în *-se*: levantarse, ducharse."
+    - "Pronumele stă înaintea verbului conjugat: *me* levanto, *te* levantas, *se* levanta, *nos* levantamos, *se* levantan."
+    - "Verbul se conjugă normal, cu schimbările lui: despertarse (e > ie), acostarse (o > ue), vestirse (e > i)."
+    - "*Llamarse* = a se numi: me llamo Ana."
+    - "Părțile corpului și hainele au articol, nu posesiv: *me lavo las manos* = mă spăl pe mâini."
+  vosotros: "La *vosotros* pronumele este *os*: *os levantáis*, *os vestís*."
+  table: [levantarse, acostarse, vestirse]
+  examples:
+    - {es: "*Me levanto* a las siete.", ro: "Mă scol la șapte."}
+    - {es: "¿Cómo *te llamas*?", ro: "Cum te cheamă?"}
+    - {es: "Mi padre *se acuesta* temprano.", ro: "Tatăl meu se culcă devreme."}
+    - {es: "*Nos duchamos* por la noche.", ro: "Facem duș seara."}
+    - {es: "¿A qué hora *os despertáis*?", ro: "La ce oră vă treziți?"}
+
+a2-09:
+  rules:
+    - "Verbele regulate: *-o* la yo, apoi vocala grupei (a sau e; la -ir, *i* la nosotros)."
+    - "Schimbările de vocală (*e > ie*, *o > ue*, *e > i*) apar la yo, tú, él și ellos, niciodată la nosotros."
+    - "„Yo” neregulat: *hago*, *tengo*, *conozco*."
+    - "Complet neregulate: *ser* (soy, eres, es…) și *ir* (voy, vas, va…)."
+    - "La verbele reflexive nu uita pronumele: *me* levanto."
+  vosotros: "La *vosotros* rădăcina nu se schimbă: *podéis*, *pedís*, *tenéis*. Neregulate: *sois*, *vais*."
+  table: [ser, ir, tener, poder]
+  examples:
+    - {es: "*Tengo* dos hermanos.", ro: "Am doi frați."}
+    - {es: "¿*Puedes* cerrar la ventana?", ro: "Poți să închizi fereastra?"}
+    - {es: "*Nos levantamos* tarde los domingos.", ro: "Ne trezim târziu duminica."}
+    - {es: "Mis padres *van* al mercado los sábados.", ro: "Părinții mei merg la piață sâmbăta."}
+    - {es: "¿Qué *pedís* de primero?", ro: "Ce comandați la felul întâi?"}
+
+a2-10:
+  rules:
+    - "Se formează cu prezentul lui *haber* + participiu: *he* hablado, *has* hablado, *ha* hablado."
+    - "Participiul regulat: -ar → *-ado* (hablado); -er și -ir → *-ido* (comido, vivido)."
+    - "Participiul nu se acordă: Ana ha *comido*, ellos han *comido*."
+    - "Între *haber* și participiu nu se pune nimic: *no he comido*, *ya he comido*."
+    - "În Spania se folosește pentru perioade încă neîncheiate: *hoy, esta semana, este año*; și cu *ya, todavía no, nunca*."
+  vosotros: "La *vosotros*: *habéis* + participiu: *habéis hablado*, *habéis comido*."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "Hoy *he trabajado* mucho.", ro: "Azi am lucrat mult."}
+    - {es: "¿*Has comido* ya?", ro: "Ai mâncat deja?"}
+    - {es: "Este año *hemos viajado* a Portugal.", ro: "Anul acesta am călătorit în Portugalia."}
+    - {es: "Mi hijo nunca *ha vivido* solo.", ro: "Fiul meu n-a locuit niciodată singur."}
+    - {es: "¿Qué *habéis comprado*?", ro: "Ce ați cumpărat?"}
+
+a2-11:
+  rules:
+    - "Timpul se formează la fel (*haber* + participiu), dar unele participii sunt neregulate."
+    - "În *-to*: ver → *visto*, escribir → *escrito*, poner → *puesto*, volver → *vuelto*, abrir → *abierto*, romper → *roto*."
+    - "În *-cho*: hacer → *hecho*, decir → *dicho*."
+    - "Verbele derivate merg la fel: descubrir → descubierto, devolver → devuelto."
+  vosotros: "La *vosotros* se schimbă doar „haber”: *habéis hecho*, *habéis visto*."
+  table: [hacer, decir, ver, volver]
+  examples:
+    - {es: "¿Qué *has hecho* hoy?", ro: "Ce ai făcut azi?"}
+    - {es: "Todavía no *he visto* esa película.", ro: "Încă n-am văzut filmul acela."}
+    - {es: "Ana *ha escrito* un correo.", ro: "Ana a scris un e-mail."}
+    - {es: "*Han abierto* un restaurante nuevo.", ro: "Au deschis un restaurant nou."}
+    - {es: "¿Dónde *habéis puesto* las llaves?", ro: "Unde ați pus cheile?"}
+
+a2-12:
+  rules:
+    - "Ordinea este: pronume + *haber* + participiu: *me he levantado*."
+    - "În propoziția negativă, *no* stă înaintea pronumelui: *no me he duchado*."
+    - "Participiul nu se acordă: Ana se ha *levantado*, ellos se han *levantado*."
+    - "Pronumele nu se leagă niciodată de participiu."
+  vosotros: "La *vosotros*: *os habéis levantado*, *os habéis divertido*."
+  table: [levantarse, divertirse]
+  examples:
+    - {es: "Hoy *me he levantado* tarde.", ro: "Azi m-am trezit târziu."}
+    - {es: "¿*Te has duchado* ya?", ro: "Ai făcut duș deja?"}
+    - {es: "Esta tarde *nos hemos quedado* en casa.", ro: "În după-amiaza asta am rămas acasă."}
+    - {es: "Los niños *se han acostado* a las diez.", ro: "Copiii s-au culcat la zece."}
+    - {es: "¿*Os habéis divertido*?", ro: "V-ați distrat?"}
+
+a2-13:
+  rules:
+    - "Exprimă o acțiune încheiată, într-un moment încheiat: *ayer, anoche, la semana pasada, en 2019*."
+    - "Verbele în *-ar*: habl*é*, habl*aste*, habl*ó*, habl*amos*, habl*aron*."
+    - "Verbele în *-er* și *-ir* au aceleași terminații: com*í*, com*iste*, com*ió*, com*imos*, com*ieron*."
+    - "Accentul schimbă sensul: *hablo* = vorbesc, *habló* = a vorbit."
+    - "La -ar și -ir, forma de *nosotros* este identică cu prezentul: hablamos, vivimos. Contextul lămurește."
+  vosotros: "La *vosotros* adaugi *-is* la forma de „tú”: hablaste → *hablasteis*, comiste → *comisteis*. Fără accent."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "Ayer *hablé* con mi madre.", ro: "Ieri am vorbit cu mama."}
+    - {es: "Anoche Luis *salió* con sus amigos.", ro: "Aseară Luis a ieșit cu prietenii."}
+    - {es: "El sábado *comimos* paella.", ro: "Sâmbătă am mâncat paella."}
+    - {es: "*Vivieron* dos años en Valencia.", ro: "Au locuit doi ani în Valencia."}
+    - {es: "¿A qué hora *salisteis* del cine?", ro: "La ce oră ați ieșit de la cinema?"}
+
+a2-14:
+  rules:
+    - "Scrierea se schimbă doar la *yo*, ca să se păstreze sunetul înainte de *é*."
+    - "*-gar → -gué*: llegué, pagué. *-car → -qué*: busqué, toqué. *-zar → -cé*: empecé."
+    - "Celelalte persoane sunt regulate: llegaste, buscó, empezamos."
+    - "La *leer, creer, oír*, *i* dintre vocale devine *y* la él și ellos: *leyó*, *leyeron*, *oyó*, *oyeron*."
+    - "La aceleași verbe, celelalte persoane au accent pe *í*: leí, leíste, leímos."
+  vosotros: "La *vosotros*: *llegasteis*, *buscasteis*; la leer, creer, oír cu accent pe í: *leísteis*, *creísteis*, *oísteis*."
+  table: [llegar, buscar, empezar, leer]
+  examples:
+    - {es: "Ayer *llegué* tarde al trabajo.", ro: "Ieri am ajuns târziu la serviciu."}
+    - {es: "*Busqué* el móvil por toda la casa.", ro: "Am căutat telefonul prin toată casa."}
+    - {es: "Marta *leyó* el libro en dos días.", ro: "Marta a citit cartea în două zile."}
+    - {es: "Los vecinos *oyeron* un ruido.", ro: "Vecinii au auzit un zgomot."}
+    - {es: "¿Cuánto *pagasteis* por el hotel?", ro: "Cât ați plătit pentru hotel?"}
+
+a2-15:
+  rules:
+    - "*Ser* și *ir* au exact aceleași forme: fui, fuiste, fue, fuimos, fueron. Contextul arată care este."
+    - "*Fui a Madrid* = am mers la Madrid. *Fue un buen día* = a fost o zi bună."
+    - "*Estar* are rădăcina *estuv-*, iar *tener* are *tuv-*."
+    - "Terminațiile celor două: *-e, -iste, -o, -imos, -ieron*, fără accent: estuve, tuvo."
+  vosotros: "La *vosotros*: *fuisteis*, *estuvisteis*, *tuvisteis*."
+  table: [ser, ir, estar, tener]
+  examples:
+    - {es: "El verano pasado *fuimos* a Galicia.", ro: "Vara trecută am mers în Galicia."}
+    - {es: "La película *fue* muy divertida.", ro: "Filmul a fost foarte amuzant."}
+    - {es: "Ayer *estuve* en casa todo el día.", ro: "Ieri am stat acasă toată ziua."}
+    - {es: "*Tuvieron* un problema con el coche.", ro: "Au avut o problemă cu mașina."}
+    - {es: "¿Adónde *fuisteis* anoche?", ro: "Unde ați fost aseară?"}
+
+a2-16:
+  rules:
+    - "Rădăcina se schimbă: hacer → *hic-*, poder → *pud-*, poner → *pus-*, querer → *quis-*, venir → *vin-*, saber → *sup-*."
+    - "Toate au aceleași terminații: *-e, -iste, -o, -imos, -ieron*."
+    - "Nu au accent scris: *hice*, *pudo*, *vino*. Compară cu cele regulate: hablé, comió."
+    - "*Hacer* la él se scrie cu z: *hizo*."
+    - "*Supe* înseamnă adesea „am aflat”."
+  vosotros: "La *vosotros*: *hicisteis*, *pudisteis*, *vinisteis*."
+  table: [hacer, poder, poner, venir]
+  examples:
+    - {es: "¿Qué *hiciste* el domingo?", ro: "Ce ai făcut duminică?"}
+    - {es: "No *pude* dormir anoche.", ro: "N-am putut să dorm aseară."}
+    - {es: "Mis primos *vinieron* en tren.", ro: "Verii mei au venit cu trenul."}
+    - {es: "Ella no *quiso* hablar.", ro: "Ea n-a vrut să vorbească."}
+    - {es: "¿Dónde *pusisteis* las maletas?", ro: "Unde ați pus valizele?"}
+
+a2-17:
+  rules:
+    - "Rădăcina se termină în *j*: decir → *dij-*, traer → *traj-*, conducir → *conduj-*, traducir → *traduj-*."
+    - "După *j*, la ellos terminația este *-eron*, fără i: *dijeron*, *trajeron*, *condujeron*."
+    - "Celelalte terminații: *-e, -iste, -o, -imos*, fără accent: dije, dijo."
+    - "*Dar* și *ver* au terminațiile lui -er, fără accent: di, diste, *dio*; vi, viste, *vio*."
+  vosotros: "La *vosotros*: *dijisteis*, *trajisteis*; scurte și fără accent: *disteis*, *visteis*."
+  table: [decir, traer, dar, ver]
+  examples:
+    - {es: "Ana me *dijo* la verdad.", ro: "Ana mi-a spus adevărul."}
+    - {es: "Mis abuelos *trajeron* un regalo.", ro: "Bunicii mei au adus un cadou."}
+    - {es: "Ayer *vi* a tu hermano.", ro: "Ieri l-am văzut pe fratele tău."}
+    - {es: "*Conduje* cinco horas.", ro: "Am condus cinci ore."}
+    - {es: "¿*Visteis* el partido?", ro: "Ați văzut meciul?"}
+
+a2-18:
+  rules:
+    - "Este vorba doar de verbe în *-ir* cu schimbare de vocală la prezent."
+    - "Vocala se schimbă numai la *él* și *ellos*: pedir → p*i*dió, p*i*dieron; dormir → d*u*rmió, d*u*rmieron."
+    - "Celelalte persoane sunt regulate: pedí, pediste, pedimos."
+    - "Și verbele cu e > ie la prezent fac aici *e > i*: prefiero, dar *prefirió*; siento, dar *sintió*."
+  vosotros: "La *vosotros* vocala nu se schimbă: *pedisteis*, *dormisteis*, *preferisteis*."
+  table: [pedir, sentir, dormir]
+  examples:
+    - {es: "Carlos *pidió* la cuenta.", ro: "Carlos a cerut nota."}
+    - {es: "Los niños *durmieron* bien.", ro: "Copiii au dormit bine."}
+    - {es: "Yo *pedí* pescado y ella *prefirió* carne.", ro: "Eu am comandat pește, iar ea a preferat carne."}
+    - {es: "Su abuelo *murió* en 2010.", ro: "Bunicul lui a murit în 2010."}
+    - {es: "¿Cuántas horas *dormisteis*?", ro: "Câte ore ați dormit?"}
+
+a2-19:
+  rules:
+    - "În Spania contează dacă perioada s-a încheiat. În română folosești de obicei perfectul compus în ambele cazuri."
+    - "Perioada continuă → *perfecto compuesto*: hoy, esta mañana, esta semana, este año. *Hoy he ido al médico.*"
+    - "Perioada s-a încheiat → *indefinido*: ayer, anoche, la semana pasada, en 2019. *Ayer fui al médico.*"
+    - "Experiențe de viață, fără să spui când → perfecto: *¿Has estado en Roma?* Când spui momentul → indefinido: *Estuve en Roma en 2018.*"
+  vosotros: "La *vosotros*: hoy *habéis hecho*, ayer *hicisteis*; hoy *habéis ido*, ayer *fuisteis*."
+  table: [hacer, ir, comer]
+  examples:
+    - {es: "Esta semana *he visto* dos películas.", ro: "Săptămâna asta am văzut două filme."}
+    - {es: "La semana pasada *vi* dos películas.", ro: "Săptămâna trecută am văzut două filme."}
+    - {es: "¿*Has estado* alguna vez en Granada?", ro: "Ai fost vreodată la Granada?"}
+    - {es: "Sí, *estuve* allí en 2019.", ro: "Da, am fost acolo în 2019."}
+    - {es: "¿Qué *habéis comido* hoy?", ro: "Ce ați mâncat azi?"}
+
+a2-20:
+  rules:
+    - "Descrie obiceiuri, stări și situații din trecut, ca imperfectul românesc: *hablaba* = vorbeam."
+    - "Verbele în *-ar*: habl*aba*, habl*abas*, habl*aba*, habl*ábamos*, habl*aban*."
+    - "Verbele în *-er* și *-ir*: com*ía*, com*ías*, com*ía*, com*íamos*, com*ían*, cu accent la toate persoanele."
+    - "Formele de yo și él sunt identice: yo hablaba, él hablaba."
+    - "Nu există schimbări de vocală: quiero, dar *quería*; juego, dar *jugaba*."
+  vosotros: "La *vosotros*: *hablabais*, fără accent, dar *comíais*, *vivíais*, cu accent pe í."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "De pequeño *jugaba* al fútbol todos los días.", ro: "Când eram mic, jucam fotbal în fiecare zi."}
+    - {es: "Antes *vivíamos* en un pueblo.", ro: "Înainte locuiam într-un sat."}
+    - {es: "Mi abuela *tenía* un perro.", ro: "Bunica mea avea un câine."}
+    - {es: "¿Qué *queríais* ser de pequeños?", ro: "Ce voiați să deveniți când erați mici?"}
+
+a2-21:
+  rules:
+    - "Numai trei verbe sunt neregulate la imperfect: *ser*, *ir* și *ver*. Toate celelalte sunt regulate."
+    - "*Ser*: era, eras, era, *éramos*, eran. Seamănă cu românescul „eram, erai, era”."
+    - "*Ir*: iba, ibas, iba, *íbamos*, iban."
+    - "*Ver* păstrează un *e*: veía, veías, veía, veíamos, veían."
+    - "Ora și vârsta în trecut se spun la imperfect: *eran las tres* = era ora trei."
+  vosotros: "La *vosotros*: *erais* și *ibais*, fără accent; *veíais*, cu accent."
+  table: [ser, ir, ver]
+  examples:
+    - {es: "Cuando *era* niño, vivía en Cluj.", ro: "Când eram copil, locuiam la Cluj."}
+    - {es: "*Íbamos* a la playa todos los veranos.", ro: "Mergeam la plajă în fiecare vară."}
+    - {es: "Mis abuelos *veían* la tele por la noche.", ro: "Bunicii mei se uitau la televizor seara."}
+    - {es: "¿*Ibais* al colegio andando?", ro: "Mergeați la școală pe jos?"}
+
+a2-22:
+  rules:
+    - "*Imperfecto* descrie decorul: cum era, ce se petrecea, ce se făcea de obicei. *Hacía frío.*"
+    - "*Indefinido* spune ce s-a întâmplat: acțiunile care duc povestea mai departe. *Llegó un taxi.*"
+    - "Cele două se combină: *Estaba en casa cuando llegó Ana* = eram acasă când a venit Ana."
+    - "Dacă în română ai spune „eram, făceam”, alege imperfectul; dacă ai spune „am fost, am făcut”, alege indefinido."
+    - "Expresii frecvente: *siempre, todos los días, mientras* → imperfecto; *de repente, un día, ayer* → indefinido."
+  vosotros: "La *vosotros*: antes *estabais*, *ibais*; ayer *estuvisteis*, *fuisteis*."
+  table: [estar, ir, hacer]
+  examples:
+    - {es: "*Hacía* sol y *fuimos* a la playa.", ro: "Era soare și am mers la plajă."}
+    - {es: "*Estaba* en la ducha cuando *llegaste*.", ro: "Eram la duș când ai ajuns."}
+    - {es: "*Tenía* hambre y me *hice* un bocadillo.", ro: "Îmi era foame și mi-am făcut un sandviș."}
+    - {es: "¿Dónde *estabais* cuando *llegó* la policía?", ro: "Unde erați când a venit poliția?"}
+
+a2-23:
+  rules:
+    - "Imperativul afirmativ dă un ordin, un sfat sau o instrucțiune."
+    - "*Tú* are forma de la él, prezent: habla → *¡habla!*, come → *¡come!*, abre → *¡abre!*"
+    - "*Usted* și *ustedes* schimbă vocala: -ar → *e* (hable, hablen); -er și -ir → *a* (coma, coman)."
+    - "Pentru politețe adaugi *por favor*: *Abra la ventana, por favor.*"
+  vosotros: "La *vosotros* înlocuiești *-r* din infinitiv cu *-d*: hablar → *hablad*, comer → *comed*, escribir → *escribid*. În vorbire se aude des „hablar”, dar corect este *hablad*."
+  table: [hablar, comer, escribir]
+  examples:
+    - {es: "*Escucha* esta canción.", ro: "Ascultă cântecul acesta."}
+    - {es: "*Abre* la puerta, por favor.", ro: "Deschide ușa, te rog."}
+    - {es: "*Escriba* aquí su nombre.", ro: "Scrieți aici numele dumneavoastră."}
+    - {es: "¡*Mirad* qué bonito!", ro: "Uitați-vă ce frumos!"}
+
+a2-24:
+  rules:
+    - "Opt verbe au forme scurte la *tú*: *haz, pon, sal, ten, ven, di, ve, sé*."
+    - "*Ve* vine de la ir: *ve a casa* = du-te acasă. *Sé* (cu accent) vine de la ser: *sé bueno*."
+    - "*Usted* și *ustedes* pornesc de la „yo” din prezent: hago → *haga*, pongo → *ponga*, digo → *diga*."
+    - "Neregulate la usted: ir → *vaya*, ser → *sea*."
+  vosotros: "La *vosotros* nu există neregulate, regula cu *-d* merge mereu: *haced*, *poned*, *salid*, *decid*, *id*, *sed*."
+  table: [hacer, poner, decir, ir]
+  examples:
+    - {es: "*Haz* los deberes.", ro: "Fă-ți temele."}
+    - {es: "*Ven* aquí un momento.", ro: "Vino aici un moment."}
+    - {es: "*Diga* su nombre, por favor.", ro: "Spuneți-vă numele, vă rog."}
+    - {es: "*Tened* cuidado.", ro: "Aveți grijă."}
+
+a2-25:
+  rules:
+    - "La imperativul afirmativ pronumele se lipește de sfârșitul verbului: levanta + te → *levántate*."
+    - "Accentul rămâne pe aceeași silabă, așa că apare adesea un accent scris: *siéntate*, *levántese*."
+    - "La usted și ustedes pronumele este *se*: *siéntese*, *siéntense*."
+    - "Formele scurte primesc și ele pronumele: ponerse → *ponte*, irse → *vete*."
+  vosotros: "La *vosotros* se pierde *-d* înainte de *os*: levantad + os → *levantaos*, sentad + os → *sentaos*. Excepție: irse → *idos*; în vorbire se folosește și „iros”, acceptat de RAE."
+  table: [levantarse, sentarse, irse]
+  examples:
+    - {es: "*Siéntate* aquí, por favor.", ro: "Așază-te aici, te rog."}
+    - {es: "*Ponte* el abrigo, hace frío.", ro: "Pune-ți paltonul, e frig."}
+    - {es: "*Siéntese*, señora García.", ro: "Luați loc, doamnă García."}
+    - {es: "¡*Levantaos*, que es tarde!", ro: "Treziți-vă, că e târziu!"}
+
+a2-26:
+  rules:
+    - "Se formează cu *infinitivul întreg* + terminație: hablar → hablar*é*."
+    - "Terminațiile sunt aceleași la toate verbele: *-é, -ás, -á, -emos, -án*."
+    - "Toate persoanele au accent, în afară de *nosotros*: hablaremos."
+    - "Se folosește pentru previziuni, promisiuni și planuri mai îndepărtate. Pentru planuri apropiate se preferă *voy a* + infinitiv."
+  vosotros: "La *vosotros*, terminația este *-éis*, la toate verbele: *hablaréis*, *comeréis*, *viviréis*."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "Mañana *hablaré* con el director.", ro: "Mâine voi vorbi cu directorul."}
+    - {es: "El tren *llegará* a las ocho.", ro: "Trenul va ajunge la opt."}
+    - {es: "Algún día *viajaremos* a Argentina.", ro: "Într-o zi vom călători în Argentina."}
+    - {es: "¿Dónde *viviréis* el año que viene?", ro: "Unde veți locui la anul?"}
+
+a2-27:
+  rules:
+    - "*Perfecto compuesto* (he hecho): perioadă încă neîncheiată sau experiență. *Hoy, esta semana, nunca, ya.*"
+    - "*Indefinido* (hice): acțiune încheiată, moment încheiat. *Ayer, la semana pasada, en 2019.*"
+    - "*Imperfecto* (hacía): descriere, stare sau obicei. *Antes, de pequeño, todos los veranos.*"
+    - "Uită-te întâi la expresia de timp: ea îți arată de obicei timpul verbului."
+  vosotros: "La *vosotros*: hoy *habéis ido*, ayer *fuisteis*, antes *ibais*."
+  table: [hacer, ir, estar]
+  examples:
+    - {es: "Hoy *he tenido* mucho trabajo.", ro: "Azi am avut mult de lucru."}
+    - {es: "Ayer *tuve* una reunión.", ro: "Ieri am avut o ședință."}
+    - {es: "Antes *tenía* más tiempo libre.", ro: "Înainte aveam mai mult timp liber."}
+    - {es: "¿*Visteis* a Marta ayer?", ro: "Ați văzut-o pe Marta ieri?"}
+
+b1-01:
+  rules:
+    - "Terminațiile sunt cele regulate (*-é, -ás, -á, -emos, -án*); se schimbă doar rădăcina."
+    - "Vocala infinitivului devine *d*: tener → *tendr-*, poner → *pondr-*, salir → *saldr-*, venir → *vendr-*."
+    - "Vocala dispare: poder → *podr-*, saber → *sabr-*, querer → *querr-* (cu rr)."
+    - "Rădăcini scurtate: hacer → *har-*, decir → *dir-*."
+    - "Viitorul exprimă și o presupunere despre prezent: *Tendrá unos treinta años* = o fi având vreo treizeci de ani."
+  vosotros: "La *vosotros*: *tendréis*, *podréis*, *haréis*, *diréis*."
+  table: [tener, poder, hacer, decir]
+  examples:
+    - {es: "Mañana *tendré* más tiempo.", ro: "Mâine voi avea mai mult timp."}
+    - {es: "¿Qué *harás* este verano?", ro: "Ce vei face vara asta?"}
+    - {es: "*Saldremos* a las seis en punto.", ro: "Vom pleca la șase fix."}
+    - {es: "Algún día *sabrán* la verdad.", ro: "Într-o zi vor ști adevărul."}
+    - {es: "¿*Podréis* venir a la boda?", ro: "Veți putea veni la nuntă?"}
+
+b1-02:
+  rules:
+    - "Se formează cu *infinitivul întreg* + *-ía, -ías, -ía, -íamos, -ían*: viviría, iríamos."
+    - "Verbele neregulate au aceeași rădăcină ca la viitor: tendr*ía*, podr*ía*, har*ía*, dir*ía*, querr*ía*."
+    - "Exprimă o cerere politicoasă (*¿Podría ayudarme?*), un sfat (*Deberías descansar*) sau ceva ipotetic (*Yo no lo haría*)."
+    - "*Me gustaría* + infinitiv = mi-ar plăcea să…"
+    - "Formele de yo și él sunt identice: yo podría, él podría."
+  vosotros: "La *vosotros*, terminația este *-íais*: *podríais*, *haríais*, *viviríais*."
+  table: [vivir, poder, hacer]
+  examples:
+    - {es: "¿*Podrías* cerrar la puerta?", ro: "Ai putea închide ușa?"}
+    - {es: "*Deberías* dormir más.", ro: "Ar trebui să dormi mai mult."}
+    - {es: "Yo en tu lugar *diría* la verdad.", ro: "Eu, în locul tău, aș spune adevărul."}
+    - {es: "¿*Viviríais* en el campo?", ro: "Ați locui la țară?"}
+
+b1-03:
+  rules:
+    - "Exprimă o acțiune trecută, anterioară altei acțiuni trecute, ca românescul „ajunsesem”."
+    - "Se formează cu imperfectul lui *haber* + participiu: *había* llegado, *habías* llegado, *habíamos* llegado."
+    - "Participiile neregulate sunt aceleași: visto, hecho, dicho, vuelto, escrito."
+    - "Apare des cu *ya*, *todavía no* și *cuando*: *Cuando llegué, ya habían salido.*"
+  vosotros: "La *vosotros*: *habíais* + participiu: *habíais llegado*, *habíais visto*."
+  table: [llegar, salir, hacer]
+  examples:
+    - {es: "Cuando llegué, el tren ya *había salido*.", ro: "Când am ajuns, trenul plecase deja."}
+    - {es: "Nunca *había visto* tanta nieve.", ro: "Nu mai văzusem niciodată atâta zăpadă."}
+    - {es: "Ana me contó que *habían vuelto* de Italia.", ro: "Ana mi-a povestit că se întorseseră din Italia."}
+    - {es: "¿Ya *habíais hecho* la reserva?", ro: "Făcuserăți deja rezervarea?"}
+
+b1-04:
+  rules:
+    - "*Indefinido*: acțiunile principale, una după alta. *Llegó, vio la nota y se fue.*"
+    - "*Imperfecto*: decorul, stările, acțiunile în desfășurare. *Era de noche y llovía.*"
+    - "*Pluscuamperfecto*: ce se întâmplase deja înainte. *Había empezado la película.*"
+    - "O poveste bună le combină: cum era, ce se întâmplase înainte și ce s-a întâmplat apoi."
+  vosotros: "La *vosotros*: *estuvisteis* (acțiune), *estabais* (decor), *habíais estado* (înainte)."
+  table: [estar, ir, decir]
+  examples:
+    - {es: "*Era* tarde y la clase ya *había empezado*.", ro: "Era târziu, iar ora începuse deja."}
+    - {es: "*Estábamos* en el parque y *vimos* a Laura.", ro: "Eram în parc și am văzut-o pe Laura."}
+    - {es: "Me *dijo* que *había ido* al médico.", ro: "Mi-a spus că fusese la medic."}
+    - {es: "¿No *teníais* miedo?", ro: "Nu vă era frică?"}
+
+b1-05:
+  rules:
+    - "Imperativul negativ folosește formele de *subjonctiv prezent*: *no* + verb."
+    - "Vocala se inversează: *-ar → e* (no hables, no hable); *-er și -ir → a* (no comas, no escribas)."
+    - "La *tú* forma diferă de cea afirmativă: *habla*, dar *no hables*. La usted este aceeași: *hable*, *no hable*."
+    - "Scrierea păstrează sunetul: tocar → no *toques*, llegar → no *llegues*."
+  vosotros: "La *vosotros* dispare *-d*: hablad, dar *no habléis*; comed, dar *no comáis*; escribid, dar *no escribáis*."
+  table: [hablar, comer, tocar]
+  examples:
+    - {es: "*No hables* tan rápido, por favor.", ro: "Nu vorbi atât de repede, te rog."}
+    - {es: "*No abra* la ventana, hace frío.", ro: "Nu deschideți fereastra, e frig."}
+    - {es: "*No toquen* los cuadros.", ro: "Nu atingeți tablourile."}
+    - {es: "*No lleguéis* tarde.", ro: "Nu întârziați."}
+
+b1-06:
+  rules:
+    - "Pornești de la „yo” din prezent, scoți *-o* și adaugi terminațiile cu *a*: hago → *no hagas*, pongo → *no pongas*."
+    - "La fel: salgo → no *salgas*, tengo → no *tengas*, vengo → no *vengas*, digo → no *digas*."
+    - "Neregulate: ir → *no vayas*, ser → *no seas*."
+    - "Formele scurte există doar la afirmativ: *haz*, dar *no hagas*; *ven*, dar *no vengas*."
+  vosotros: "La *vosotros*: *no hagáis*, *no pongáis*, *no digáis*, *no vayáis*, *no seáis*."
+  table: [hacer, decir, ir, ser]
+  examples:
+    - {es: "*No hagas* ruido.", ro: "Nu face zgomot."}
+    - {es: "*No digas* nada a Pedro.", ro: "Nu-i spune nimic lui Pedro."}
+    - {es: "*No vaya* por esa calle.", ro: "Nu mergeți pe strada aceea."}
+    - {es: "*No seáis* tan impacientes.", ro: "Nu fiți atât de nerăbdători."}
+
+b1-07:
+  rules:
+    - "La *afirmativ* pronumele stă după verb, lipit: *siéntate*, *póngase*."
+    - "La *negativ* pronumele stă înaintea verbului, separat: *no te sientes*, *no se ponga*."
+    - "Se schimbă și forma verbului la tú: *levántate*, dar *no te levantes*."
+    - "*Irse*: *vete*, dar *no te vayas*. *Ponerse*: *ponte*, dar *no te pongas*."
+  vosotros: "La *vosotros*: *sentaos*, dar *no os sentéis*; *levantaos*, dar *no os levantéis*; *idos*, dar *no os vayáis*."
+  table: [sentarse, ponerse, irse]
+  examples:
+    - {es: "*No te preocupes*, no pasa nada.", ro: "Nu-ți face griji, nu-i nimic."}
+    - {es: "*Acuéstate* pronto.", ro: "Culcă-te devreme."}
+    - {es: "*No se levante*, por favor.", ro: "Nu vă ridicați, vă rog."}
+    - {es: "*No os vayáis* todavía.", ro: "Nu plecați încă."}
+
+b1-08:
+  rules:
+    - "Vocala se inversează: verbele în *-ar* iau *e*, cele în *-er* și *-ir* iau *a*."
+    - "*-ar*: habl*e*, habl*es*, habl*e*, habl*emos*, habl*en*."
+    - "*-er* și *-ir*: com*a*, com*as*, com*a*, com*amos*, com*an*."
+    - "Formele de yo și él sunt identice: que yo hable, que él hable."
+    - "Apare mai ales după *que*, unde româna are adesea „să”: *Quiero que hables* = vreau să vorbești."
+  vosotros: "La *vosotros*: -ar → *-éis* (*habléis*), -er și -ir → *-áis* (*comáis*, *viváis*). Este invers decât la prezentul indicativ: habláis, coméis."
+  table: [hablar, comer, vivir]
+  examples:
+    - {es: "Quiero que *hables* con ella.", ro: "Vreau să vorbești cu ea."}
+    - {es: "Es importante que *comamos* bien.", ro: "Este important să mâncăm bine."}
+    - {es: "Ojalá *vivan* muchos años.", ro: "Sper să trăiască mulți ani."}
+    - {es: "Espero que *aprendáis* mucho.", ro: "Sper să învățați mult."}
+
+b1-09:
+  rules:
+    - "Iei forma de *yo* din prezent, scoți *-o* și adaugi *-a, -as, -a, -amos, -an*."
+    - "hago → *haga*, tengo → *tenga*, pongo → *ponga*, salgo → *salga*, digo → *diga*, vengo → *venga*, traigo → *traiga*."
+    - "conozco → *conozca*."
+    - "Rădăcina este aceeași la *toate* persoanele, inclusiv la nosotros: *hagamos*, *tengamos*."
+  vosotros: "La *vosotros*: *hagáis*, *tengáis*, *digáis*, *conozcáis*."
+  table: [hacer, tener, decir, conocer]
+  examples:
+    - {es: "Necesito que *hagas* una cosa.", ro: "Am nevoie să faci un lucru."}
+    - {es: "Ojalá *tengamos* suerte.", ro: "Sper să avem noroc."}
+    - {es: "No creo que *vengan* hoy.", ro: "Nu cred că vin azi."}
+    - {es: "Quiero que *conozcáis* a mi familia.", ro: "Vreau să-mi cunoașteți familia."}
+
+b1-10:
+  rules:
+    - "Verbele în *-ar* și *-er* se schimbă ca la prezent: p*ie*nse, qu*ie*ra, p*ue*da, dar pensemos, queramos, podamos."
+    - "Verbele în *-ir* cu e > i păstrează *i* la toate persoanele: pida, pidas, *pidamos*, pidan."
+    - "Verbele în *-ir* cu e > ie sau o > ue au la nosotros *i* sau *u*: sienta, dar *sintamos*; duerma, dar *durmamos*."
+    - "*Jugar* își adaptează scrierea: *juegue*, *juguemos*."
+  vosotros: "La *vosotros* rădăcina este ca la nosotros: *penséis*, *podáis*, *pidáis*, *durmáis*, *sintáis*."
+  table: [pensar, poder, pedir, dormir]
+  examples:
+    - {es: "Espero que *puedas* venir.", ro: "Sper că poți veni."}
+    - {es: "Es mejor que *pidamos* un taxi.", ro: "E mai bine să comandăm un taxi."}
+    - {es: "Quiero que todos los niños *duerman* bien.", ro: "Vreau ca toți copiii să doarmă bine."}
+    - {es: "Ojalá *volváis* pronto.", ro: "Sper să vă întoarceți curând."}
+
+b1-11:
+  rules:
+    - "Șase verbe nu pornesc de la „yo” sau au ceva special: ser → *sea*, estar → *esté*, ir → *vaya*, saber → *sepa*, dar → *dé*, ver → *vea*."
+    - "*Estar* are accent la fel ca la prezent: esté, estés, esté, *estemos*, estén."
+    - "*Dé* are accent ca să se deosebească de prepoziția *de*. Des, demos, den nu au."
+    - "Nu confunda: *vea* vine de la ver, *vaya* vine de la ir."
+  vosotros: "La *vosotros*: *seáis*, *estéis*, *vayáis*, *sepáis*, *veáis*; fără accent: *deis*."
+  table: [ser, estar, ir, saber]
+  examples:
+    - {es: "Espero que *estés* bien.", ro: "Sper că ești bine."}
+    - {es: "Ojalá *sea* verdad.", ro: "Sper să fie adevărat."}
+    - {es: "Es necesario que todos lo *sepan*.", ro: "Este necesar ca toți să știe."}
+    - {es: "No quiero que *vayáis* solos.", ro: "Nu vreau să mergeți singuri."}
+
+b1-12:
+  rules:
+    - "Formele sunt cele așteptate, dar scrierea se adaptează ca să păstreze sunetul, la *toate* persoanele."
+    - "Înainte de *e*: -gar → *-gue* (llegue, pague), -car → *-que* (busque), -zar → *-ce* (empiece)."
+    - "Înainte de *a*: elegir → *elija*, seguir → *siga*."
+    - "Conducir pornește de la „conduzco”: *conduzca*."
+  vosotros: "La *vosotros*: *lleguéis*, *busquéis*, *empecéis*, *elijáis*, *sigáis*."
+  table: [llegar, buscar, empezar, elegir]
+  examples:
+    - {es: "Espero que *lleguemos* a tiempo.", ro: "Sper să ajungem la timp."}
+    - {es: "Quiero que *busques* otra solución.", ro: "Vreau să cauți altă soluție."}
+    - {es: "Es mejor que *conduzca* ella.", ro: "E mai bine să conducă ea."}
+    - {es: "Prefiero que *elijáis* vosotros.", ro: "Prefer să alegeți voi."}
+
+b1-13:
+  rules:
+    - "După o dorință, o cerere sau un sfat, *que* cere subjonctivul: *quiero que, espero que, prefiero que, te aconsejo que*."
+    - "La fel după expresii impersonale: *es importante que, es mejor que, es necesario que*."
+    - "Subiecte diferite → *que* + subjonctiv: *Quiero que vengas* = vreau să vii."
+    - "Același subiect → infinitiv: *Quiero venir* = vreau să vin. Nu se spune „quiero que yo venga”."
+    - "*Ojalá* cere mereu subjonctivul."
+  vosotros: "La *vosotros*: quiero que *vengáis*, *hagáis*, *estudiéis*, *seáis*."
+  table: [venir, estudiar, ser]
+  examples:
+    - {es: "Quiero que *vengas* a mi cumpleaños.", ro: "Vreau să vii la ziua mea."}
+    - {es: "Te aconsejo que *estudies* un poco cada día.", ro: "Te sfătuiesc să înveți câte puțin în fiecare zi."}
+    - {es: "Es mejor que *llamemos* antes.", ro: "E mai bine să sunăm înainte."}
+    - {es: "Espero que *tengáis* un buen viaje.", ro: "Sper să aveți o călătorie bună."}
+
+b1-14:
+  rules:
+    - "După *cuando*, pentru ceva din viitor, spaniola folosește *subjonctivul*, nu viitorul: *Cuando llegues, llámame.*"
+    - "În română spui „când vei ajunge” sau „când ajungi”; în spaniolă *cuando llegues*."
+    - "Viitorul rămâne în propoziția principală: *Cuando termine, saldré* = când termin, voi ieși."
+    - "La fel după *en cuanto* (imediat ce) și *hasta que* (până când), despre viitor."
+    - "Pentru obiceiuri se folosește indicativul: *Cuando llego a casa, ceno.*"
+  vosotros: "La *vosotros*: cuando *lleguéis*, *podréis* descansar."
+  table: [llegar, tener, salir]
+  examples:
+    - {es: "Cuando *llegues* a casa, llámame.", ro: "Când ajungi acasă, sună-mă."}
+    - {es: "Cuando *tenga* dinero, *podré* viajar.", ro: "Când voi avea bani, voi putea călători."}
+    - {es: "En cuanto *terminemos*, *saldremos*.", ro: "Imediat ce terminăm, vom pleca."}
+    - {es: "Cuando *veáis* a Pablo, dadle un abrazo.", ro: "Când îl vedeți pe Pablo, îmbrățișați-l."}
+
+b1-15:
+  rules:
+    - "Opinie *afirmativă* → indicativ: *Creo que es verdad.* La fel: pienso que, me parece que, es verdad que."
+    - "Opinie *negată* → subjonctiv: *No creo que sea verdad.* La fel: no pienso que, no me parece que."
+    - "Îndoială → subjonctiv: *dudo que, es posible que, puede que*."
+    - "În română ambele au indicativ: „cred că este”, „nu cred că este”. În spaniolă se schimbă modul."
+  vosotros: "La *vosotros*: creo que *tenéis* razón, no creo que *tengáis* razón."
+  table: [ser, tener, poder]
+  examples:
+    - {es: "Creo que Marta *está* en casa.", ro: "Cred că Marta e acasă."}
+    - {es: "No creo que Marta *esté* en casa.", ro: "Nu cred că Marta e acasă."}
+    - {es: "Es posible que *vengan* más tarde.", ro: "Este posibil să vină mai târziu."}
+    - {es: "No creo que *podáis* entrar.", ro: "Nu cred că puteți intra."}
+
+b1-16:
+  rules:
+    - "Pronumele (*me, te, se, nos, se*) stă înaintea verbului la toate timpurile de aici."
+    - "Perfecto compuesto: pronume + haber + participiu: *me he acordado*."
+    - "Indefinido: *me quedé*. La despedirse, divertirse și sentirse, vocala se schimbă la él și ellos: *se despidió*, *se divirtió*, *se sintió*."
+    - "Subjonctiv: *que me sienta*, *que nos divirtamos*."
+    - "Prepoziții de reținut: *acordarse de* (a-și aminti de), *despedirse de* (a-și lua rămas-bun de la), *enfadarse con* (a se supăra pe)."
+  vosotros: "La *vosotros* pronumele este *os*: *os habéis quedado*, *os quedasteis*, que *os quedéis*."
+  table: [quedarse, divertirse, acordarse]
+  examples:
+    - {es: "No *me he acordado* de tu cumpleaños.", ro: "Nu mi-am amintit de ziua ta."}
+    - {es: "Luis *se despidió* de todos.", ro: "Luis și-a luat rămas-bun de la toți."}
+    - {es: "Espero que *te diviertas*.", ro: "Sper să te distrezi."}
+    - {es: "No quiero que *os enfadéis*.", ro: "Nu vreau să vă supărați."}
+
+b1-17:
+  rules:
+    - "Cele două timpuri au *aceeași rădăcină*; diferă doar terminațiile."
+    - "Viitor: *-é, -ás, -á, -emos, -án*. Condițional: *-ía, -ías, -ía, -íamos, -ían*."
+    - "Rădăcini neregulate: tendr-, pondr-, saldr-, vendr-, podr-, sabr-, querr-, har-, dir-."
+    - "Viitorul spune ce *va fi*: *mañana lo haré*. Condiționalul spune ce *ar fi*: *yo lo haría*."
+  vosotros: "La *vosotros*: viitor *-éis* (*haréis*), condițional *-íais* (*haríais*)."
+  table: [tener, poder, hacer]
+  examples:
+    - {es: "Mañana *vendrá* el técnico.", ro: "Mâine va veni tehnicianul."}
+    - {es: "¿*Podría* repetirlo, por favor?", ro: "Ați putea repeta, vă rog?"}
+    - {es: "Con más tiempo *haríamos* más cosas.", ro: "Cu mai mult timp am face mai multe lucruri."}
+    - {es: "¿Qué *diríais* vosotros?", ro: "Voi ce ați spune?"}
+
+b1-18:
+  rules:
+    - "*Perfecto compuesto* (he hecho): legat de prezent. *Hoy, esta semana, ya, nunca.*"
+    - "*Indefinido* (hice): acțiune încheiată. *Ayer, el año pasado.*"
+    - "*Imperfecto* (hacía): descriere sau obicei. *Antes, siempre, mientras.*"
+    - "*Pluscuamperfecto* (había hecho): înaintea altui moment trecut. *Cuando llegué, ya…*"
+    - "Participii neregulate: hecho, dicho, puesto, visto, vuelto."
+  vosotros: "La *vosotros*: *habéis hecho*, *hicisteis*, *hacíais*, *habíais hecho*."
+  table: [hacer, ir, ver]
+  examples:
+    - {es: "Esta mañana *he vuelto* de Bilbao.", ro: "Azi-dimineață m-am întors de la Bilbao."}
+    - {es: "El año pasado *hicimos* un curso de cocina.", ro: "Anul trecut am făcut un curs de gătit."}
+    - {es: "De pequeña *iba* al pueblo cada verano.", ro: "Când eram mică, mergeam la țară în fiecare vară."}
+    - {es: "Cuando llamaste, ya *había puesto* la mesa.", ro: "Când ai sunat, pusesem deja masa."}
+    - {es: "¿Qué *dijisteis* en la reunión?", ro: "Ce ați spus la ședință?"}
+
+b1-19:
+  rules:
+    - "Imperativ *afirmativ*, tú: forme scurte: *haz, di, ve, pon, ven, sal, ten*."
+    - "Imperativ *negativ* și formele de usted, ustedes: iau forma *subjonctivului*: no *hagas*, *haga*, no *digan*."
+    - "Subjonctivul pornește de la „yo”: hago → *haga*, digo → *diga*, tengo → *tenga*. Excepție aici: ir → *vaya*."
+    - "Subjonctivul apare după dorințe, sfaturi, îndoieli și după *cuando* cu sens de viitor."
+  vosotros: "La *vosotros*: *haced* (cu -d), dar *no hagáis*; quiero que *hagáis*."
+  table: [hacer, decir, ir]
+  examples:
+    - {es: "*Di* la verdad.", ro: "Spune adevărul."}
+    - {es: "*No salgas* sin abrigo.", ro: "Nu ieși fără palton."}
+    - {es: "Quiero que *vayas* al médico.", ro: "Vreau să mergi la medic."}
+    - {es: "*Venid* cuando *tengáis* tiempo.", ro: "Veniți când aveți timp."}

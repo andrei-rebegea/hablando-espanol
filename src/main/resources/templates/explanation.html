@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section class="explanation" th:fragment="explanation(e)">
+    <h2 th:text="#{lesson.rules}">Regula</h2>
+    <ul>
+        <li th:each="rule : ${e.rules}"><th:block th:replace="~{:: marked(${rule})}"/></li>
+    </ul>
+    <div class="table-scroll" th:each="t : ${e.tables}">
+        <table>
+            <caption th:text="${t.tenseName}">presente</caption>
+            <thead>
+            <tr>
+                <th scope="col" th:text="#{lesson.table.person}">Persoana</th>
+                <th scope="col" lang="es" th:each="v : ${t.verbs}" th:text="${v}">hablar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${t.rows}">
+                <th scope="row" lang="es" th:text="${row.person}">yo</th>
+                <td lang="es" th:each="f : ${row.forms}"><th:block th:replace="~{:: marked(${f})}"/></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="muted hint" th:text="#{lesson.table.hint}">Îngroșat</p>
+    <h2 th:text="#{lesson.examples}">Exemple</h2>
+    <ul class="examples">
+        <li th:each="x : ${e.examples}">
+            <span lang="es"><th:block th:replace="~{:: marked(${x.spanish})}"/></span>
+            <span class="muted" th:text="${x.romanian}">traducere</span>
+        </li>
+    </ul>
+</section>
+<th:block th:fragment="marked(text)"><th:block th:each="p : ${text.parts}"><strong th:if="${p.highlighted}" th:text="${p.text}">x</strong><th:block th:unless="${p.highlighted}" th:text="${p.text}">x</th:block></th:block></th:block>
+</body>
+</html>

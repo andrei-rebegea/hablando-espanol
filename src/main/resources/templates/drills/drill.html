@@ -7,6 +7,11 @@
     <h1 th:text="${lesson.title}">Lecție</h1>
     <p class="muted" th:text="#{drill.intro}">intro</p>
 
+    <details class="card">
+        <summary th:text="#{lesson.peek}">Vezi regulile</summary>
+        <th:block th:replace="~{explanation :: explanation(${explanation})}"/>
+    </details>
+
     <div id="drill" th:fragment="drill">
         <ol class="answered">
             <li th:each="a : ${attempt.answered()}" th:class="'answer ' + ${#strings.toLowerCase(a.result.outcome)}">
