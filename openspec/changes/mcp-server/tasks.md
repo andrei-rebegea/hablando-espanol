@@ -8,9 +8,9 @@
 
 ## 2. Verb tools
 
-- [ ] 2.1 Add `conjugate_verb`; verify the scenarios "One tense", "Verb outside the catalog" and "Not an infinitive" through the protocol
-- [ ] 2.2 Add `identify_verb_form`; verify "fue" and "dormieron" through the protocol
-- [ ] 2.3 Verify that every tool is listed as read-only and has descriptions for all arguments
+- [x] 2.1 Add `conjugate_verb`; verify the scenarios "One tense", "Verb outside the catalog" and "Not an infinitive" through the protocol
+- [x] 2.2 Add `identify_verb_form`; verify "fue" and "dormieron" through the protocol
+- [x] 2.3 Verify that every tool is listed as read-only and has descriptions for all arguments
 
 ## 3. Learner, lessons and prompt
 
