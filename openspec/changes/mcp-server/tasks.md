@@ -14,9 +14,9 @@
 
 ## 3. Learner, lessons and prompt
 
-- [ ] 3.1 Read the learner from the connection and add `get_my_mistakes`; verify with two learners, without a learner, with an unknown one, and with a name that is not ASCII
-- [ ] 3.2 Add the lessons as resources; verify that all 46 are listed and that a2-04 contains its rule and table
-- [ ] 3.3 Add the prompt; verify its text and the tool names in it
+- [x] 3.1 Read the learner from the connection and add `get_my_mistakes`; verify with two learners, without a learner, with an unknown one, and with a name that is not ASCII
+- [x] 3.2 Add the lessons as resources; verify that all 46 are listed and that a2-04 contains its rule and table
+- [x] 3.3 Add the prompt; verify its text and the tool names in it
 
 ## 4. Finish
 
