@@ -13,6 +13,21 @@ The question set SHALL contain at least 45 questions that the lessons answer and
 - **WHEN** an answerable question names no lesson, an unknown lesson or no facts
 - **THEN** the benchmark refuses the set and names the question
 
+### Requirement: Kinds of questions
+Each question SHALL have a kind: answered by one lesson, by several lessons together, by verb forms, only in part, or not at all. At least 8 answerable questions SHALL need several lessons and at least 7 SHALL ask for verb forms. The report SHALL show the results for each kind. Questions answered only in part SHALL be reported on their own and not counted in the limits.
+
+#### Scenario: Several lessons needed
+- **WHEN** a question asks for the rules for choosing the subjunctive, which are spread over several lessons
+- **THEN** the report shows how many of those lessons were found, not only whether one was
+
+#### Scenario: Forms of a verb
+- **WHEN** a question asks for a verb in several tenses
+- **THEN** the forms in the answer are compared with the conjugation engine
+
+#### Scenario: Answered in part
+- **WHEN** a question asks how all Romanian tenses correspond to the Spanish ones, and the lessons compare only some
+- **THEN** the report shows whether the answer says that it is incomplete
+
 ### Requirement: Questions without an answer
 The unanswerable questions SHALL include topics of Spanish grammar close to those of the lessons.
 
@@ -34,8 +49,12 @@ Each way of finding lessons SHALL be measured without a model that writes answer
 - **WHEN** search by words and search by meaning are run on the same questions
 - **THEN** the report shows both with the same measures, and which questions only one of them solved
 
-### Requirement: Answers measured in three situations
-The model SHALL answer the same questions with the same settings without lessons, with the lessons that the chosen search found, and with all lessons. The report SHALL tell apart answers that failed because the right lesson was not given from those that failed although it was.
+### Requirement: Answers measured in four situations
+The model SHALL answer the same questions with the same settings without lessons, with the lessons that the chosen search found, with all lessons, and with the lessons found together with the conjugation engine as a tool. The report SHALL tell apart answers that failed because the right lesson was not given from those that failed although it was.
+
+#### Scenario: Engine available
+- **WHEN** the model can ask the conjugation engine
+- **THEN** the report shows for which questions it did, and whether the forms in the answer are right
 
 #### Scenario: Right lesson not found
 - **WHEN** the search did not find a right lesson and the answer is wrong
@@ -58,7 +77,7 @@ An answer SHALL be scored by code: whether it contains the required facts, wheth
 - **AND** if the review accepts it, the wording is added with a reason and all runs are scored again
 
 ### Requirement: Limit for the search
-A search SHALL be considered suitable only if a right lesson is among the first three for at least 90% of the answerable questions.
+A search SHALL be considered suitable only if a right lesson is among the first three for at least 90% of the answerable questions, and if the lessons given contain on average at least 75% of the lessons needed by questions that need several.
 
 #### Scenario: Search below the limit
 - **WHEN** a search finds a right lesson among the first three for 40 of 45 questions

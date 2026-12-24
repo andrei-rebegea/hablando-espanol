@@ -3,19 +3,19 @@
 ## 1. Questions and scoring
 
 - [ ] 1.1 Move the text form of a lesson to the public API of `curriculum`; verify that the MCP and module tests still pass
-- [ ] 1.2 Write the first set (45 answerable, 15 unanswerable) and the second (20 and 10), with questions from the owner if they want to add some; verify the "Incomplete question" scenario, that each fact appears in a named lesson, and that no lesson explains the unanswerable topics
+- [ ] 1.2 Write the first set (45 answerable, 15 unanswerable) and the second (20 and 10), of all kinds, with the five questions of the owner in the first; verify the "Incomplete question" scenario, that each fact appears in a named lesson, and that no lesson explains the unanswerable topics
 - [ ] 1.3 Implement scoring and the report; verify the scenarios "Invented answer", "Source that was not given" and "Right lesson not found", and the limits, with unit tests
 
 ## 2. Finding the lesson
 
 - [ ] 2.1 Download the four embedding models (about 5 GB); verify that each returns vectors
-- [ ] 2.2 Implement search by words, by meaning and combined, for whole lessons and single rules; verify with a question whose lesson is obvious
+- [ ] 2.2 Implement search by words, by meaning and combined, for whole lessons and single rules; verify with a question whose lesson is obvious and with one that needs several
 - [ ] 2.3 Run all searches on the first set; choose by the rule in the specification and list the questions that failed
 
 ## 3. Answers
 
-- [ ] 3.1 Connect the answering model with structured answers; verify with five questions, one of them unanswerable
-- [ ] 3.2 Run `gemma4:26b` in the three situations, each within 5 minutes; verify that the runs are complete or marked as stopped
+- [ ] 3.1 Connect the answering model with structured answers and the engine as a tool; verify with the five questions of the owner
+- [ ] 3.2 Run `gemma4:26b` in the four situations, each within 5 minutes; verify that the runs are complete or marked as stopped
 - [ ] 3.3 Review the unmatched answers, record the reasons and score again
 - [ ] 3.4 If a limit is missed, improve the instructions once, then try the two other models; skip if all limits are met
 - [ ] 3.5 Run the chosen approach once on the second set

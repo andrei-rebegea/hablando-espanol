@@ -6,9 +6,9 @@ Learners have grammar questions while they study, and the application only answe
 
 ## What Changes
 
-- **A set of questions** in Romanian about the lessons, including questions that the lessons do not answer.
+- **A set of questions** in Romanian: answered by one lesson, by several, only in part, or not at all, and questions that ask for verb forms. Five come from the owner.
 - **A comparison of ways to find the lesson:** by words, by meaning with four small local embedding models, and both combined.
-- **A test of `gemma4:26b` as the author of the answers**, in three situations: without the lessons, with the lessons that the search found, and with all lessons at once. All lessons together are short, so it is possible that no search is needed.
+- **A test of `gemma4:26b` as the author of the answers**, in four situations: without the lessons, with the lessons that the search found, with all lessons at once, and with the lessons found plus the conjugation engine as a tool. All lessons together are short, so it is possible that no search is needed.
 - **Limits fixed before the results are known**, and a written decision: which approach to build, or none.
 
 Out of scope: the page where learners ask questions. It gets its own proposal after the results, because its design depends on them. Also out of scope: new lessons, material from other sources, and access over MCP.
