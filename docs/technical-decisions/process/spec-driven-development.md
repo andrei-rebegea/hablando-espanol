@@ -19,7 +19,7 @@ Work in small changes with OpenSpec. Each has a proposal, a design, requirements
 ## How it works
 
 - **Roles.** Andrei Rebegea sets the goals and the constraints, chooses between proposed options and tests the application by using it. Claude Code proposes designs and writes most of the code, the content and these documents. Commits written with it say so.
-- **Checks do not rely on the assistant's word:** an [independent reference](../quality/reference-oracle.md) for the engine, values from the official package for FSRS, startup validation for content, and a test for module boundaries.
+- **Checks do not rely on the assistant's word:** an [independent reference](../quality/reference-oracle.md) for the engine, values from the official package for FSRS, startup validation for content, and a test for module boundaries. The [build on GitHub](../quality/automated-build.md) repeats the tests on a clean machine.
 - **Feedback changes the product.** Explanations before exercises, sentences in context and the wide layout all came from using it.
 
 ## Trade-offs

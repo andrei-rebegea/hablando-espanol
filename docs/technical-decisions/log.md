@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-24
+
+* **Creation**: Added the page on the build on GitHub.
+* **Update**: The process page now names the build on GitHub as a check.
+
 ## 2026-12-23
 
 * **Creation**: Documented the decisions made so far, from the conjugation engine to spaced repetition.

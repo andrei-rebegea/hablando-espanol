@@ -27,6 +27,7 @@ Why Hablando Español is built the way it is. Each page covers one challenge: th
 
 * [Testing against an independent reference](quality/reference-oracle.md) - The engine is compared with a published database of conjugated verbs, and every difference must be explained.
 * [Tests on the real database, without root](quality/real-database-tests.md) - Integration tests run on the same PostgreSQL image as the application, through Testcontainers and rootless Podman.
+* [The build on GitHub](quality/automated-build.md) - Every push runs the full build with read-only rights and pinned actions; what it cannot check is said openly.
 
 # AI
 
