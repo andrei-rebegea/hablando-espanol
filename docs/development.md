@@ -39,10 +39,12 @@ Then open http://localhost:8080: on an empty installation it asks you to create 
 the "who is learning today?" screen. Data is kept in the `hablando-pgdata` volume; `podman-compose down` stops
 the database without deleting it.
 
-Corrections need a running Ollama and the model (`ollama pull gemma4:26b`). Without them everything else works, and
-written sentences are saved to be corrected later. The address, model and timeout are under `hablando.writing` in
-`application.yaml`. The build accepts only a model and instructions that were measured with the
-[benchmark](technical-decisions/ai/local-model-benchmark.md).
+Corrections and answers to grammar questions need a running Ollama and the model (`ollama pull gemma4:26b`). Without
+them everything else works, and sentences and questions are saved for later. The address and the timeout are under
+`hablando.ollama` in `application.yaml` (the address was `hablando.writing.url` before), the models under
+`hablando.writing` and `hablando.questions`. The build accepts only models and instructions that were measured, for
+[corrections](technical-decisions/ai/local-model-benchmark.md) and for
+[answers](technical-decisions/ai/lessons-in-context.md).
 
 The study-hour estimates per level step can be changed under `hablando.progress.level-hours` in
 `application.yaml` (defaults: 100 h A1→A2, 200 h for each later step; one lesson counts as 30 minutes).
@@ -89,7 +91,9 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `drills` | Drill generation and answer checking; publishes `AnswerChecked`, `DrillFinished` | conjugation, curriculum, profile |
 | `progress` | Records sessions and answers from the drill events; statistics | conjugation, curriculum, dele, drills, profile |
 | `review` | Spaced repetition: FSRS schedule from the recorded answers, daily review, verbs to watch | conjugation, curriculum, drills, profile, progress |
-| `writing` | Sentences written by the learner: correction by a local model, checks, saved mistakes | conjugation, curriculum, profile |
+| `llm` | Connection to the local models in Ollama | – |
+| `writing` | Sentences written by the learner: correction by a local model, checks, saved mistakes | conjugation, curriculum, llm, profile |
+| `questions` | Grammar questions answered from the lessons by a local model, with sources and checked verb forms | conjugation, curriculum, llm, profile |
 | `mcp` | MCP server for AI assistants: verb tools, mistakes, lessons, a practice prompt | conjugation, curriculum, profile, review, writing |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress, review |
 

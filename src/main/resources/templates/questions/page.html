@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::title}, ~{::main})}">
+<head><title th:text="#{questions.title} + ' · ' + #{app.name}">Întreabă</title></head>
+<body>
+<main class="wide">
+    <h1 th:text="#{questions.title}">Întreabă</h1>
+    <p class="muted" th:text="#{questions.intro}">intro</p>
+
+    <div id="questions" class="writing-layout" th:fragment="questions">
+        <section class="writing-task">
+            <form class="card item" method="post" th:action="@{/questions}" th:attr="hx-post=@{/questions}"
+                  hx-target="#questions" hx-swap="outerHTML" hx-disabled-elt="find button">
+                <label for="question" th:text="#{questions.field}">Întrebarea ta</label>
+                <textarea id="question" name="text" rows="3" autofocus th:text="${text}"></textarea>
+                <p class="error" th:if="${error != null}" th:text="#{${error}(${maxLength}, ${length})}">eroare</p>
+                <p class="actions">
+                    <button type="submit" th:text="#{questions.submit}">Întreabă</button>
+                    <span class="htmx-indicator muted" th:text="#{questions.working}">Caut răspunsul…</span>
+                </p>
+                <p class="muted hint" th:text="#{questions.disclaimer}">Răspunsurile sunt scrise de un model AI</p>
+            </form>
+        </section>
+        <section class="history">
+            <h2 th:text="${missing} ? #{questions.list.missing} : #{questions.list}">Întrebările tale</h2>
+            <p class="muted" th:if="${asked == 0}" th:text="#{questions.empty}">Aici apar</p>
+            <p th:if="${asked > 0}">
+                <a th:if="${missing}" th:href="@{/questions}" th:text="#{questions.all}">Toate</a>
+                <a th:unless="${missing}" th:href="@{/questions(missing=true)}" th:text="#{questions.missing}">Doar cele fără răspuns</a>
+            </p>
+            <p class="muted" th:if="${missing and list.isEmpty()}" th:text="#{questions.missing.none}">Niciuna</p>
+            <th:block th:each="q : ${list}"><div th:replace="~{questions/question :: question}"></div></th:block>
+        </section>
+    </div>
+</main>
+</body>
+</html>

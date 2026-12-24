@@ -28,7 +28,8 @@ LESSONS = ["a2-01", "a2-02", "a2-03", "a2-04", "a2-05", "a2-06"]
 SENTENCES = ["Todos los domingos mi abuela prepara una sopa muy rica.",
              "Los niños dormieron toda la noche.",
              "Mi casa es en el centro y tengo un cocina muy grande."]
-SIZES = {"lesson": 900, "drill": 760, "writing": 700, "progress": 900}
+QUESTION = "Cum se zice „ajunsesem”?"
+SIZES = {"lesson": 900, "questions": 900, "drill": 760, "writing": 700, "progress": 900}
 
 browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
@@ -144,8 +145,10 @@ def main(jar, folder):
             for sentence in SENTENCES:
                 page = post("/lessons/a2-01/writing", text=sentence)
             save("writing", page, folder, work)
-            if "modelul AI nu răspunde" in page:
-                raise SystemExit("The model did not answer: the writing screenshot shows no corrections")
+            answer = post("/questions", text=QUESTION)
+            save("questions", answer, folder, work)
+            if "modelul AI nu răspunde" in page + answer:
+                raise SystemExit("The model did not answer: the writing or questions screenshot is incomplete")
         finally:
             if app:
                 app.terminate()

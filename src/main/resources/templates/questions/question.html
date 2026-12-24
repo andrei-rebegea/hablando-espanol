@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* One question with its answer. Needs: q (the question), view. */-->
+<div th:fragment="question" class="card question" th:id="'q' + ${q.id()}">
+    <h3 th:text="${q.question()}">Când pun ser și când pun estar?</h3>
+
+    <th:block th:if="${q.isWaiting()}">
+        <p class="feedback warn" th:text="#{questions.waiting}">Răspunsul nu e disponibil acum.</p>
+        <form method="post" th:action="@{/questions/{id}/retry(id=${q.id()})}"
+              th:attr="hx-post=@{/questions/{id}/retry(id=${q.id()})}" hx-target="closest .question" hx-swap="outerHTML" hx-disabled-elt="find button">
+            <button type="submit" class="secondary" th:text="#{questions.retry}">Încearcă din nou</button>
+            <span class="htmx-indicator muted" th:text="#{questions.working}">Caut răspunsul…</span>
+        </form>
+    </th:block>
+
+    <th:block th:unless="${q.isWaiting()}" th:with="d=${view.details(q)}, lessons=${view.lessons(q)}">
+        <p class="status warn" th:if="${q.state().name() == 'NOT_IN_LESSONS'}" th:text="#{questions.notInLessons}">Nu apare în lecții.</p>
+        <p class="status warn" th:if="${q.state().name() == 'PARTLY'}" th:text="#{questions.partly}">Răspuns parțial</p>
+        <p class="answer-text"><th:block th:each="p : ${d.parts()}"><em lang="es" th:if="${p.spanish()}" th:text="${p.text()}">ser</em><th:block th:unless="${p.spanish()}" th:text="${p.text()}">text</th:block></th:block></p>
+
+        <p class="feedback warn" th:each="w : ${d.warnings()}" th:text="#{questions.warning(${w})}">De verificat</p>
+
+        <th:block th:if="${!d.tables().isEmpty()}">
+            <details th:open="${d.tables().size() == 1}">
+                <summary th:text="#{questions.tables}">Tabele</summary>
+                <p class="warn hint" th:if="${!d.tables().getFirst().confirmed()}" th:text="#{questions.tables.unconfirmed}">neconfirmat</p>
+                <div class="table-scroll explanation" th:each="t : ${d.tables()}">
+                    <table>
+                        <caption lang="es" th:text="${t.infinitive()}">tener</caption>
+                        <thead><tr><th scope="col" th:text="#{lesson.table.person}">Persoana</th><th scope="col" lang="es" th:each="n : ${t.tenses()}" th:text="${n}">presente</th></tr></thead>
+                        <tbody><tr th:each="r : ${t.rows()}"><th scope="row" lang="es" th:text="${r.person()}">yo</th><td lang="es" th:each="f : ${r.forms()}" th:text="${f}">tengo</td></tr></tbody>
+                    </table>
+                </div>
+            </details>
+        </th:block>
+
+        <details th:if="${!d.forms().isEmpty()}" th:open="${d.forms().size() <= 6}">
+            <summary th:text="#{questions.forms}">Formele din răspuns</summary>
+            <ul class="forms">
+                <li lang="es" th:each="f : ${d.forms()}"><strong th:text="${f.text()}">había llegado</strong>: <th:block th:text="${#strings.listJoin(f.readings(), '; ')}">llegar</th:block></li>
+            </ul>
+            <p class="muted hint" th:text="#{questions.forms.hint}">Verifică</p>
+        </details>
+
+        <p class="sources" th:if="${!lessons.isEmpty()}"><strong th:text="#{questions.sources}">Din lecțiile:</strong>
+            <th:block th:each="l, i : ${lessons}"><a th:href="@{/lessons/{id}(id=${l.id()})}" th:text="${l.title()}">Lecție</a><th:block th:unless="${i.last}"> · </th:block></th:block></p>
+        <p class="sources muted" th:if="${!d.tables().isEmpty()}" th:text="#{questions.source.engine}">Motorul de conjugare</p>
+        <p class="feedback warn" th:if="${lessons.isEmpty() and d.tables().isEmpty() and q.state().name() != 'NOT_IN_LESSONS'}" th:text="#{questions.noSource}">Fără sursă</p>
+    </th:block>
+
+    <div class="question-actions">
+        <form th:unless="${q.isWaiting()}" method="post" th:action="@{/questions/{id}/report(id=${q.id()})}"
+              th:attr="hx-post=@{/questions/{id}/report(id=${q.id()})}" hx-target="closest .question" hx-swap="outerHTML">
+            <input type="hidden" name="reported" th:value="${!q.reported()}">
+            <span class="muted" th:if="${q.reported()}" th:text="#{questions.reported}">Semnalat</span>
+            <button type="submit" class="link" th:text="${q.reported()} ? #{writing.report.undo} : #{questions.report}">Răspunsul pare greșit</button>
+        </form>
+        <form method="post" th:action="@{/questions/{id}/delete(id=${q.id()})}"
+              th:attr="hx-post=@{/questions/{id}/delete(id=${q.id()})},hx-confirm=#{questions.delete.confirm}" hx-target="closest .question" hx-swap="outerHTML">
+            <button type="submit" class="link" th:text="#{questions.delete}">Șterge</button>
+        </form>
+    </div>
+</div>
+<th:block th:fragment="deleted"></th:block>
+</body>
+</html>

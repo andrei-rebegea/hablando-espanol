@@ -1,5 +1,7 @@
 package dev.hablandoespanol.curriculum;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -9,6 +11,13 @@ import java.util.stream.Collectors;
 public final class LessonText {
 
     private LessonText() {
+    }
+
+    /** Every lesson by id, in the order of the curriculum, in the Spanish of Spain. */
+    public static Map<String, String> all(Curriculum curriculum, LessonSentences themes, LessonExplanations explanations) {
+        Map<String, String> texts = new LinkedHashMap<>();
+        curriculum.lessons().forEach(l -> texts.put(l.id(), markdown(l, themes.theme(l.id()), explanations.of(l.id(), true))));
+        return texts;
     }
 
     public static String markdown(Lesson lesson, String theme, LessonExplanation explanation) {

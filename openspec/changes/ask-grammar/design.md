@@ -18,7 +18,11 @@ The measured approach lives in test code (`Answerer`): all lessons in the system
 
 **3. One context size, if corrections stay as good.** Measure corrections once with 40,960 on the 40 newer sentences (about a minute). Adopt it for both if no correct sentence changes, at most one fewer mistake is fixed, and the median stays under 3 seconds. Otherwise each page keeps its size and loads the model when it opens, and the first answer after switching takes longer.
 
+*Measured:* 23 of 25 fixed, 0 of 15 changed, median 1.5 seconds, the same as with 4,096. Adopted for both.
+
 **4. Load when the page opens.** Opening the page starts loading in the background, as the writing page does, with the lessons included, so that they are already read when the question arrives. The page shows that it is working.
+
+The model always receives the lessons with *vosotros*, because that was measured. Learners who do not use it get tables without it.
 
 **5. Check forms by code.** The words between asterisks in the answer are split into groups of up to three words, so that compound forms are found whole, longest first. `recognise` gives the readings, `regularised` the warnings. Endings such as *-íamos* are skipped. This would not have marked *habíamos llegado* as wrong, but it shows "nosotros" next to it. Whether a translation is right cannot be checked, so the page does not use a green mark.
 

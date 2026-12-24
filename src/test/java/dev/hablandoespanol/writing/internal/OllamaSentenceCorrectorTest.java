@@ -1,6 +1,7 @@
 package dev.hablandoespanol.writing.internal;
 
 import com.sun.net.httpserver.HttpServer;
+import dev.hablandoespanol.llm.OllamaSettings;
 import dev.hablandoespanol.writing.WritingSettings;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -54,8 +55,8 @@ class OllamaSentenceCorrectorTest {
     }
 
     private SentenceCorrector corrector() {
-        return new OllamaSentenceCorrector(new WritingSettings("http://localhost:" + server.getAddress().getPort(),
-                "m", Duration.ofMillis(400)));
+        return new OllamaSentenceCorrector(new OllamaSettings("http://localhost:" + server.getAddress().getPort(),
+                Duration.ofMillis(400)), new WritingSettings("m"));
     }
 
     private void assertUnavailable() {

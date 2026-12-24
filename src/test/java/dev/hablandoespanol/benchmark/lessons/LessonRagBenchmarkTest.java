@@ -42,7 +42,7 @@ class LessonRagBenchmarkTest {
     private final QuestionSet set = QuestionSet.load(System.getProperty("rag.set", "questions"), engine, lessons);
     private final Path results = Path.of(System.getProperty("rag.results", RESULTS.toString()))
             .resolve(System.getProperty("rag.set", "questions"));
-    private final Ollama ollama = new Ollama(System.getProperty("rag.url", "http://localhost:11434"));
+    private final SearchModels ollama = new SearchModels(System.getProperty("rag.url", "http://localhost:11434"));
 
     @Test
     @EnabledIfSystemProperty(named = "rag.search", matches = "true")
@@ -64,7 +64,7 @@ class LessonRagBenchmarkTest {
                 }
             }
             Files.createDirectories(results);
-            Files.writeString(results.resolve("search.json"), Ollama.JSON.writerWithDefaultPrettyPrinter().writeValueAsString(all));
+            Files.writeString(results.resolve("search.json"), SearchModels.JSON.writerWithDefaultPrettyPrinter().writeValueAsString(all));
             Files.writeString(results.resolve("search.md"), Reports.search(set, all));
         }
     }
@@ -94,7 +94,7 @@ class LessonRagBenchmarkTest {
                 var situation = Answerer.Situation.valueOf(s.strip());
                 boolean searches = situation == Answerer.Situation.FOUND || situation == Answerer.Situation.ENGINE;
                 Search search = searches ? named(with, db, gpu) : null;
-                var answerer = new Answerer(ollama, model, situation, INSTRUCTIONS, lessons, engine);
+                var answerer = new Answerer(ollama.ollama(), model, situation, INSTRUCTIONS, lessons, engine);
                 ollama.unload(model);
                 List<String> none = situation.all() ? List.copyOf(lessons.texts().keySet()) : List.of();
                 answerer.ask(new Question("warm-up", Question.Kind.NONE, List.of(), List.of(), "Hola"), none);
@@ -103,7 +103,7 @@ class LessonRagBenchmarkTest {
                     Files.createDirectories(results);
                     write(file, new Reports.Run.Setup(model, ollama.version(model), situation.name(),
                             searches ? with + ", " + n + " lessons" + (gpu ? "" : ", on the processor") : "no search",
-                            INSTRUCTIONS + " " + Integer.toHexString((Answerer.instructions(situation, INSTRUCTIONS) + Ollama.JSON.writeValueAsString(Answerer.format(INSTRUCTIONS))).hashCode()),
+                            Answerer.fingerprint(Answerer.instructions(situation, INSTRUCTIONS)),
                             LocalDate.now().toString()), StandardOpenOption.CREATE_NEW);
                 }
                 double seconds = 0;
@@ -156,7 +156,7 @@ class LessonRagBenchmarkTest {
     }
 
     private static void write(Path file, Object line, StandardOpenOption how) throws IOException {
-        Files.writeString(file, Ollama.JSON.writeValueAsString(line) + "\n", how, StandardOpenOption.WRITE);
+        Files.writeString(file, SearchModels.JSON.writeValueAsString(line) + "\n", how, StandardOpenOption.WRITE);
     }
 
     static List<Reports.Run> stored(Path directory) throws IOException {
@@ -164,8 +164,8 @@ class LessonRagBenchmarkTest {
         try (Stream<Path> files = Files.list(directory)) {
             for (Path file : files.filter(f -> f.toString().endsWith(".jsonl")).sorted().toList()) {
                 List<String> lines = Files.readAllLines(file);
-                runs.add(new Reports.Run(Ollama.JSON.readValue(lines.getFirst(), Reports.Run.Setup.class),
-                        lines.stream().skip(1).map(l -> Ollama.JSON.readValue(l, GivenAnswer.class)).toList()));
+                runs.add(new Reports.Run(SearchModels.JSON.readValue(lines.getFirst(), Reports.Run.Setup.class),
+                        lines.stream().skip(1).map(l -> SearchModels.JSON.readValue(l, GivenAnswer.class)).toList()));
             }
         }
         return runs;

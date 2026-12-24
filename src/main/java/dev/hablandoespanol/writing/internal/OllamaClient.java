@@ -1,5 +1,6 @@
 package dev.hablandoespanol.writing.internal;
 
+import dev.hablandoespanol.llm.Ollama;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -25,11 +26,11 @@ public final class OllamaClient {
 
     /** How the model is asked. The defaults are what the application uses and what the benchmark measured. */
     public record Mode(ThinkOption think, int context, int maxTokens, boolean forcedFormat) {
-        public static final Mode DEFAULT = new Mode(ThinkOption.ThinkBoolean.DISABLED, 4096, 3000, true);
+        public static final Mode DEFAULT = new Mode(ThinkOption.ThinkBoolean.DISABLED, Ollama.SHARED_CONTEXT,
+                3000, true);
     }
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
-    private static final String KEEP_LOADED = "10m";
 
     private final RestClient http;
     private final OllamaChatModel chat;
@@ -50,7 +51,7 @@ public final class OllamaClient {
     /** Asks for a correction. An answer that does not follow the format has no corrected sentence. */
     public ModelAnswer correct(Instructions instructions, String sentence, Mode mode) {
         var builder = OllamaChatOptions.builder().model(model).temperature(0.0).seed(42).numCtx(mode.context())
-                .numPredict(mode.maxTokens()).keepAlive(KEEP_LOADED).thinkOption(mode.think());
+                .numPredict(mode.maxTokens()).keepAlive(Ollama.KEEP_LOADED).thinkOption(mode.think());
         var options = (mode.forcedFormat() ? builder.format(instructions.format()) : builder).build();
         long start = System.nanoTime();
         var response = chat.call(new Prompt(List.of(new SystemMessage(instructions.text()),
@@ -64,7 +65,7 @@ public final class OllamaClient {
 
     /** Loads the model without asking anything, with the same context size, so that it is not loaded again. */
     public void load() {
-        http.post().uri("/api/generate").body(Map.of("model", model, "keep_alive", KEEP_LOADED,
+        http.post().uri("/api/generate").body(Map.of("model", model, "keep_alive", Ollama.KEEP_LOADED,
                 "options", Map.of("num_ctx", Mode.DEFAULT.context()))).retrieve().toBodilessEntity();
     }
 

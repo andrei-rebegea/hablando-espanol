@@ -14,7 +14,7 @@ interface Search {
     List<String> find(String question);
 
     /** By meaning: the cosine of the angle between the vector of the question and that of every piece. */
-    static Search meaning(Ollama ollama, String model, List<Lessons.Piece> pieces, boolean gpu) {
+    static Search meaning(SearchModels ollama, String model, List<Lessons.Piece> pieces, boolean gpu) {
         List<float[]> vectors = new ArrayList<>();
         List<String> texts = pieces.stream().map(p -> document(model, p)).toList();
         for (int i = 0; i < texts.size(); i += 32) {

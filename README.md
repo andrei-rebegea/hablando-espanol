@@ -3,7 +3,7 @@
 [![Build](https://github.com/andrei-rebegea/hablando-espanol/actions/workflows/build.yml/badge.svg)](https://github.com/andrei-rebegea/hablando-espanol/actions/workflows/build.yml)
 
 A web application for learning the Spanish of Spain, built for Romanian speakers. It runs entirely on the learner's own
-computer, including the language model that corrects their writing.
+computer, including the language model that corrects their writing and answers their questions.
 
 **Java 25 · Spring Boot 4 · Spring Modulith · Spring AI · Ollama · MCP · PostgreSQL · htmx · Testcontainers**
 
@@ -19,6 +19,8 @@ interface is in Romanian, the language of its learners.
 - **Exact feedback:** a missing accent is told apart from another person, another tense or a wrong form.
 - **Spaced repetition** brings back what the learner is about to forget, missed verbs first.
 - **Writing practice** with corrections and explanations from a local language model, checked by code.
+- **Grammar questions** answered from the lessons, with links to them and every verb form explained by the conjugation
+  engine. If the lessons have no answer, it says so.
 - **An MCP server** lets an AI assistant check verb forms, read the lessons and practise the learner's own mistakes.
 - **Progress** towards a target level and date, for several learners on one computer.
 
@@ -37,6 +39,9 @@ Each links to a short page with the reasons, the rejected alternatives and the c
   corrected the same sentences, with the limits fixed in advance. With the instructions used in the application, the
   chosen one fixed 72 of 75 mistakes and left all 45 correct sentences unchanged. The build fails if the application is
   set to a model or instructions that were not measured.
+- **[RAG was measured, and the simpler approach won.](docs/technical-decisions/ai/lessons-in-context.md)** Twenty
+  searches were compared, then answers with and without them. The lessons are short enough to give the model all of them,
+  and that beat retrieval.
 - **[An MCP server that gives facts, not control.](docs/technical-decisions/ai/mcp-server.md)** It is read-only, answers
   only programs on the same computer, and takes the learner from the connection, so the model cannot choose whose data it
   reads.
@@ -67,10 +72,10 @@ This project is also an exercise in working with an AI assistant without giving 
 the AI assistant and have not been reviewed by a native speaker. Sentences with several mistakes were not measured. The
 comparison with the verb database runs only on the development computer, because of the database's licence. The automated
 tests on GitHub skip it, so the green "Build" label at the top of this page does not include it.
+An answer to a grammar question can contain the right facts and still a false sentence; the page says so and shows the
+sources.
 
-**Planned, not built yet:** grammar questions answered from the lessons, and practice for the DELE exams. For the
-questions, retrieval (RAG) was measured against giving the model all lessons at once, and
-[the simpler approach won](docs/technical-decisions/ai/lessons-in-context.md).
+**Planned, not built yet:** practice for the DELE exams.
 
 ## Try it
 

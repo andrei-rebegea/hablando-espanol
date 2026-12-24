@@ -56,7 +56,8 @@ final class OllamaCorrector {
         this.asked = forcedFormat ? instructions : new Instructions(version, instructions.text()
                 + FREE_FORMAT.formatted(version.equals("4") ? "\"check\" (text), " : ""), instructions.format());
         this.mode = switch (thinking) {
-            case "off" -> new OllamaClient.Mode(ThinkOption.ThinkBoolean.DISABLED, 4096, 3000, forcedFormat);
+            case "off" -> new OllamaClient.Mode(ThinkOption.ThinkBoolean.DISABLED,
+                    Integer.getInteger("benchmark.context", OllamaClient.Mode.DEFAULT.context()), 3000, forcedFormat);
             case "low" -> new OllamaClient.Mode(ThinkOption.ThinkLevel.LOW, 4096, 3000, forcedFormat);
             case "high" -> new OllamaClient.Mode(ThinkOption.ThinkLevel.HIGH, 8192, 6000, forcedFormat);
             default -> throw new IllegalArgumentException("Unknown thinking level " + thinking);

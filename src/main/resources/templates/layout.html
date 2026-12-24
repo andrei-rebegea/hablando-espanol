@@ -13,6 +13,7 @@
     <span class="tagline" th:text="#{app.tagline}">tagline</span>
     <nav class="site-nav" th:if="${currentProfile != null}">
         <a th:href="@{/lessons}" th:text="#{nav.lessons}">Lecții</a>
+        <a th:href="@{/questions}" th:text="#{nav.questions}">Întreabă</a>
         <a th:href="@{/review/overview}" th:text="#{nav.review}">Recapitulare</a>
         <a th:href="@{/writing/mistakes}" th:text="#{nav.mistakes}">Greșelile mele</a>
         <a th:href="@{/progress}" th:text="#{nav.progress}">Progresul meu</a>

@@ -1,11 +1,11 @@
 package dev.hablandoespanol.writing.internal;
 
+import dev.hablandoespanol.llm.BackgroundLoad;
+import dev.hablandoespanol.llm.OllamaSettings;
 import dev.hablandoespanol.writing.WritingSettings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /** The corrector of the application. Contacts Ollama only when a learner opens the writing page or sends a sentence. */
 @Component
@@ -14,10 +14,11 @@ class OllamaSentenceCorrector implements SentenceCorrector {
     private static final Logger log = LoggerFactory.getLogger(OllamaSentenceCorrector.class);
 
     private final OllamaClient client;
-    private final AtomicBoolean loading = new AtomicBoolean();
+    private final BackgroundLoad loading;
 
-    OllamaSentenceCorrector(WritingSettings settings) {
-        this.client = new OllamaClient(settings.url(), settings.model(), settings.timeout());
+    OllamaSentenceCorrector(OllamaSettings ollama, WritingSettings settings) {
+        this.client = new OllamaClient(ollama.url(), settings.model(), ollama.timeout());
+        this.loading = new BackgroundLoad(client::load);
     }
 
     @Override
@@ -38,16 +39,6 @@ class OllamaSentenceCorrector implements SentenceCorrector {
 
     @Override
     public void prepare() {
-        if (loading.compareAndSet(false, true)) {
-            Thread.ofVirtual().name("load-model").start(() -> {
-                try {
-                    client.load();
-                } catch (RuntimeException e) {
-                    log.info("The model could not be loaded in advance: {}", e.toString());
-                } finally {
-                    loading.set(false);
-                }
-            });
-        }
+        loading.start();
     }
 }

@@ -134,3 +134,15 @@ button:disabled { opacity: .6; cursor: wait; }
     .writing-layout .item { position: static; }
     .writing-layout .history { grid-column: 2; grid-row: 1; margin-top: 0; }
 }
+
+/* Questions */
+textarea { font: inherit; width: 100%; padding: .5rem; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+.question h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.question p { margin: .5rem 0; }
+.question .answer-text { white-space: pre-line; }
+.question .answer-text em { font-style: normal; font-weight: 600; color: var(--accent); }
+.question .forms { margin: .3rem 0; padding-left: 1.2rem; font-size: .95rem; }
+.question details { margin: .6rem 0; }
+.question .sources { font-size: .95rem; }
+.question-actions { display: flex; gap: 1.2rem; margin-top: .8rem; }
+.question-actions .muted { font-size: .9rem; }

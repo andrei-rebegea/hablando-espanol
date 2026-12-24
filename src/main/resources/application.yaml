@@ -50,8 +50,13 @@ hablando:
       a2-b1: 200
       b1-b2: 200
       b2-c1: 200
+  ollama:
+    # The only address that receives sentences and questions of learners.
+    url: http://localhost:11434
+    timeout: 60s
   writing:
     # The model that corrects sentences. The build checks that it was measured (correction benchmark).
-    url: http://localhost:11434
     model: gemma4:26b
-    timeout: 60s
+  questions:
+    # The model that answers grammar questions. The build checks that it was measured (lesson answer benchmark).
+    model: gemma4:26b

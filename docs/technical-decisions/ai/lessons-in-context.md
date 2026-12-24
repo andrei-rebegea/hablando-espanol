@@ -3,7 +3,7 @@ type: Technical Decision
 title: "Answering from the lessons without retrieval"
 description: "Three ways of giving lessons to a local model were measured; all 46 lessons at once, plus the conjugation engine as a tool, beat retrieval."
 tags: [llm, rag, embeddings, ollama, evaluation, tool-calling]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:18:26Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:45:00Z" }
 ---
 
 # Answering from the lessons without retrieval
@@ -14,9 +14,9 @@ A learner should be able to ask a grammar question in Romanian and get an answer
 
 ## Decision
 
-If this becomes a feature, give `gemma4:26b` **all lessons in every request** (about 20,500 tokens) and the [conjugation engine](../algorithms/conjugation-engine.md) as a tool. Do not build a vector index now.
+Give `gemma4:26b` **all lessons in every request** (about 20,500 tokens) and the [conjugation engine](../algorithms/conjugation-engine.md) as a tool. Do not build a vector index now.
 
-**State:** this is an experiment. The application has no page for asking questions yet.
+The page "Întreabă" ("Ask") works this way. It adds [what code can check](#in-the-application).
 
 ## How it was measured
 
@@ -60,12 +60,28 @@ The automatic score looks for facts, so it is too kind. Claude read every answer
 
 The owner, a native Romanian speaker, also compared eight pairs of answers without knowing which one was written with the lessons. The answer without lessons was preferred four times, the one with lessons three times, and one pair was equal. **So the lessons did not make answers clearer.** One preferred answer was false: it translated "ajunsesem" ("I had arrived") as *habíamos llegado* ("we had arrived"). A learner cannot see such a mistake, which is why facts are checked separately from clarity.
 
+## In the application
+
+![A question about "ajunsesem" with its answer and a conjugation table from the engine](../../images/questions.png)
+
+The false answer that the owner preferred shaped the page. It helps the learner to check, instead of only showing the answer:
+
+- **Verb forms are explained by the engine.** For *habíamos llegado* the list says "llegar, pluscuamperfecto, nosotros". Code cannot know that "I" was asked for, so nothing is marked as verified, but the learner can see the wrong person.
+- **Tables come from the engine**, for the verbs and tenses that the model asked it about.
+- **Forms that do not exist** are pointed out, with the right form.
+- **Sources are links.** Lessons that do not exist are dropped, and an answer without any source says so.
+- **Questions that the lessons do not answer** are kept and can be listed, which shows which lessons are missing.
+
+The application and the benchmark share the same code and instructions. After the code moved from the benchmark into the application, the build check refused it: one blank line had been lost in the instructions. With the exact text restored, a new run gave the same scores, 47 of 47 and no invented answer.
+
+Corrections and answers use one context size, because changing it reloads the model. With the larger size, corrections were as good as before on the 40 newer sentences (23 of 25 fixed, none of the 15 correct ones changed, median 1.5 seconds).
+
 ## What was learned
 
 - **Small content can make retrieval unnecessary.** Search can miss a lesson; giving all of them cannot.
 - **A model does not always use its tool.** It rarely called the engine until the instructions told it to decide first whether the question asks for verb forms.
 - **Instructions can break the format.** Romanian quotation marks inside the answer broke the JSON, so Spanish words are now marked with asterisks.
-- **The first question is slow.** It took about 17 seconds with the model not loaded, and 2 seconds for the next one. Changing the context size also reloads the model, so corrections and questions should use the same size.
+- **The first question is slow.** It took about 17 seconds with the model not loaded, and 2 seconds for the next one. Changing the context size also reloads the model.
 
 ## When retrieval becomes worthwhile
 
@@ -75,13 +91,17 @@ When the lessons no longer fit comfortably in one request, or when longer texts 
 
 - The AI assistant wrote the lessons, most of the questions, the expected facts and the review. No native Spanish speaker has checked them.
 - The combination of all lessons and the engine was added after the first results. The rule for choosing was not changed, and the final questions had not been used.
-- Runs were not repeated, and eight pairs are too few to rank clarity.
+- Each question is answered on its own; conversations were not measured.
+- Stability was hardly measured: one repeated run gave the same scores. Eight pairs are too few to rank clarity.
 - Of three questions that the lessons answer only in part, the chosen approach handled one as expected.
 
 ## In the code
 
-All of it is test code, run only on request, except the scoring tests, which are part of every build.
+- [Instructions](../../../src/main/java/dev/hablandoespanol/questions/internal/AnswerInstructions.java), [the rounds with the engine](../../../src/main/java/dev/hablandoespanol/questions/internal/LessonModel.java) and [the checks of an answer](../../../src/main/java/dev/hablandoespanol/questions/internal/AnswerChecker.java)
+- [ApplicationAnswersTest](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/ApplicationAnswersTest.java), the check that the application answers as it was measured
+
+The benchmark runs only on request; its scoring tests are part of every build.
 
 - [Questions](../../../src/test/resources/benchmark/lessons/questions.yaml) and [new questions](../../../src/test/resources/benchmark/lessons/questions-new.yaml)
 - [Search report](../../../src/test/resources/benchmark/lessons/results/questions/search.md), [answers](../../../src/test/resources/benchmark/lessons/results/questions/answers.md) and [answers to the new questions](../../../src/test/resources/benchmark/lessons/results/questions-new/answers.md)
-- [Instructions and tool](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/Answerer.java), [scoring](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/Scoring.java) and [its tests](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/LessonRagScoringTest.java)
+- [The compared situations](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/Answerer.java), [scoring](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/Scoring.java) and [its tests](../../../src/test/java/dev/hablandoespanol/benchmark/lessons/LessonRagScoringTest.java)
