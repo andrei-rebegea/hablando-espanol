@@ -3,6 +3,8 @@
 ## 2026-12-24
 
 * **Creation**: Added the page on the build on GitHub.
+* **Creation**: Added the page on the MCP server.
+* **Update**: The pages on deterministic code and on modules now include the MCP server.
 * **Update**: The process page now names the build on GitHub as a check.
 
 ## 2026-12-23

@@ -51,6 +51,29 @@ Spring Boot's automatic Docker Compose support is not used: it calls the `docker
 machine does not have. The database is started explicitly instead, and the application connects to it with the
 plain `spring.datasource` settings in `application.yaml`.
 
+## Connecting an AI assistant (MCP)
+
+While the application runs, assistants on the same computer can use it at `http://localhost:8080/mcp`. For Claude Code,
+with the name of your profile:
+
+```bash
+claude mcp add --transport http hablando http://localhost:8080/mcp --header "X-Learner: Elena"
+```
+
+This applies to the folder where you run it; add `--scope user` for all folders. `claude mcp list` shows whether it is
+connected. A name with letters outside ASCII is percent-encoded: `%C8%98tefan` for *Ștefan*. Without the header, verbs and
+lessons still work, but not the learner's mistakes.
+
+Then ask a question about a verb, or start the exercises with `/mcp__hablando__practise_my_mistakes`.
+
+- **Privacy:** an assistant with a cloud model sends what it reads, including the learner's sentences, to that model.
+- **Read-only and local:** nothing can be changed through MCP, and other devices are refused.
+- **Switching it off:** set `spring.ai.mcp.server.enabled` to `false` in `application.yaml`.
+- **Older clients:** the server speaks the 2026-07-28 revision of MCP. For clients that know only earlier ones, set
+  `spring.ai.mcp.server.protocol` to `STREAMABLE`; this setting is not covered by the tests.
+
+The reasons are in [An MCP server for AI assistants](technical-decisions/ai/mcp-server.md).
+
 ## Project layout
 
 One Maven project organised as a [Spring Modulith](https://spring.io/projects/spring-modulith) application. Each
@@ -67,6 +90,7 @@ package, and `internal` sub-packages are private to the module. `ModularityTests
 | `progress` | Records sessions and answers from the drill events; statistics | conjugation, curriculum, dele, drills, profile |
 | `review` | Spaced repetition: FSRS schedule from the recorded answers, daily review, verbs to watch | conjugation, curriculum, drills, profile, progress |
 | `writing` | Sentences written by the learner: correction by a local model, checks, saved mistakes | conjugation, curriculum, profile |
+| `mcp` | MCP server for AI assistants: verb tools, mistakes, lessons, a practice prompt | conjugation, curriculum, profile, review, writing |
 | `web` | Layout, profile chooser, lessons page, the interceptor for learner pages | curriculum, profile, progress, review |
 
 Modules talk through events where one only reports what happened (drills → progress), recorded in the Spring

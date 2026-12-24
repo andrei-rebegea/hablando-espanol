@@ -20,8 +20,8 @@
 
 ## 4. Finish
 
-- [ ] 4.1 Try a real conversation in Claude Code with an invented learner; verify that it calls the tools, and write down what works badly
-- [ ] 4.2 Document the setup and what leaves the computer in the README and the development guide; add a page to `docs/technical-decisions`, index and log; verify with the OKF validator and the link check
+- [x] 4.1 Try a real conversation in Claude Code with an invented learner; verify that it calls the tools, and write down what works badly
+- [x] 4.2 Document the setup and what leaves the computer in the README and the development guide; add a page to `docs/technical-decisions`, index and log; verify with the OKF validator and the link check
 - [ ] 4.3 Run the full build and check that it needs no assistant and no model
 
 ## Workflow follow-up

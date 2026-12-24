@@ -5,7 +5,7 @@
 A web application for learning the Spanish of Spain, built for Romanian speakers. It runs entirely on the learner's own
 computer, including the language model that corrects their writing.
 
-**Java 25 · Spring Boot 4 · Spring Modulith · Spring AI · Ollama · PostgreSQL · htmx · Testcontainers**
+**Java 25 · Spring Boot 4 · Spring Modulith · Spring AI · Ollama · MCP · PostgreSQL · htmx · Testcontainers**
 
 ![Writing practice: a sentence with two corrections, a warning about an invented verb form, and a correct sentence](docs/images/writing.png)
 
@@ -19,6 +19,7 @@ interface is in Romanian, the language of its learners.
 - **Exact feedback:** a missing accent is told apart from another person, another tense or a wrong form.
 - **Spaced repetition** brings back what the learner is about to forget, missed verbs first.
 - **Writing practice** with corrections and explanations from a local language model, checked by code.
+- **An MCP server** lets an AI assistant check verb forms, read the lessons and practise the learner's own mistakes.
 - **Progress** towards a target level and date, for several learners on one computer.
 
 | Drill | Lesson | Progress |
@@ -36,6 +37,9 @@ Each links to a short page with the reasons, the rejected alternatives and the c
   corrected the same sentences, with the limits fixed in advance. With the instructions used in the application, the
   chosen one fixed 72 of 75 mistakes and left all 45 correct sentences unchanged. The build fails if the application is
   set to a model or instructions that were not measured.
+- **[An MCP server that gives facts, not control.](docs/technical-decisions/ai/mcp-server.md)** It is read-only, answers
+  only programs on the same computer, and takes the learner from the connection, so the model cannot choose whose data it
+  reads.
 - **[A rule-based conjugation engine](docs/technical-decisions/algorithms/conjugation-engine.md)** generates every verb
   form from rules and a catalog of 580+ verbs. It was
   [compared with an independent database](docs/technical-decisions/quality/reference-oracle.md) on 65,150 forms, and
@@ -64,8 +68,7 @@ the AI assistant and have not been reviewed by a native speaker. Sentences with 
 comparison with the verb database runs only on the development computer, because of the database's licence. The automated
 tests on GitHub skip it, so the green "Build" label at the top of this page does not include it.
 
-**Planned, not built yet:** an MCP server for the conjugation engine and the learner's mistakes, retrieval (RAG) over the
-lessons, and practice for the DELE exams.
+**Planned, not built yet:** retrieval (RAG) over the lessons, and practice for the DELE exams.
 
 ## Try it
 
@@ -78,6 +81,10 @@ mvn spring-boot:run
 
 Open http://localhost:8080 and create a profile. For corrections, also install [Ollama](https://ollama.com/) and run
 `ollama pull gemma4:26b` (18.7 GB); everything else works without it.
+
+To use it from an AI assistant, see [connecting an assistant](docs/development.md#connecting-an-ai-assistant-mcp). An
+assistant with a cloud model sends what it reads, including the learner's sentences, to that model. Without one, nothing
+the learner writes leaves the computer.
 
 The [development guide](docs/development.md) covers tests, configuration and the project layout.
 

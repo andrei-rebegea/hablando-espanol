@@ -10,7 +10,7 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T14:47:16Z" }
 
 ## Challenge
 
-The project will grow (AI tutor, voice, an MCP server) but runs on one computer for a few people. It needs clear boundaries without the cost of running several services.
+The project will grow (AI tutor, voice) but runs on one computer for a few people. It needs clear boundaries without the cost of running several services.
 
 ## Decision
 
@@ -20,6 +20,7 @@ One Spring Boot application. Each package directly under `dev.hablandoespanol` i
 
 ```
 web -------> review, progress, curriculum, profile
+mcp -------> review, writing, curriculum, profile, conjugation
 writing ---> curriculum, profile, conjugation
 review ----> progress, drills, curriculum, profile, conjugation
 progress --> drills, curriculum, dele, profile, conjugation
