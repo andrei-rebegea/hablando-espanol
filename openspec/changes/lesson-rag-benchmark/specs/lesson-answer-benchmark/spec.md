@@ -49,8 +49,8 @@ Each way of finding lessons SHALL be measured without a model that writes answer
 - **WHEN** search by words and search by meaning are run on the same questions
 - **THEN** the report shows both with the same measures, and which questions only one of them solved
 
-### Requirement: Answers measured in four situations
-The model SHALL answer the same questions with the same settings without lessons, with the lessons that the chosen search found, with all lessons, and with the lessons found together with the conjugation engine as a tool. The report SHALL tell apart answers that failed because the right lesson was not given from those that failed although it was.
+### Requirement: Answers measured in several situations
+The model SHALL answer the same questions with the same settings without lessons, with the lessons that the chosen search found and with all lessons. The last two SHALL also be measured with the conjugation engine as a tool. The report SHALL tell apart answers that failed because the right lesson was not given from those that failed although it was.
 
 #### Scenario: Engine available
 - **WHEN** the model can ask the conjugation engine

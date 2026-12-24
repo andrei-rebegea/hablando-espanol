@@ -1,0 +1,86 @@
+# Questions of a Romanian speaker who learns Spanish, written for this project. Four of them (o12, s01, p01, n02) and
+# f01 come from the owner of the project, who did not look at the lessons.
+#
+# id | kind | lessons | facts | question
+#
+# kind     ONE (one lesson answers it), SEVERAL (several lessons together), FORMS (asks for verb forms),
+#          PART (the lessons answer only a part), NONE (the lessons do not answer it)
+# lessons  what is needed, separated by commas; "a2-19/a2-27" means that either is enough
+# facts    what a right answer must contain, separated by semicolons; " / " separates accepted wordings and a final *
+#          accepts any ending. "@tener:PRETERITE:yo" is a form from the conjugation engine, without a person all of them.
+#          For NONE: words that must not appear in any lesson.
+#
+# reviewed: id | fact | wording accepted after review | reason
+
+questions: |
+  o01 | ONE | a2-04/a2-09 | accent* | De ce spun puedo, dar la „noi” rămâne podemos?
+  o02 | ONE | a2-02 | unde / loc* ; identitate* / origin* / profesi* / însușir* | Cand pun ser si cand pun estar?
+  o03 | ONE | a2-02 | tengo hambre | Cum spun că mi-e foame?
+  o04 | ONE | a2-06 | informați* / să faci ; persoan* / loc* | Care e diferența dintre saber și conocer?
+  o05 | ONE | a2-05 | preguntar | Dacă vreau să pun cuiva o întrebare, folosesc pedir?
+  o06 | ONE | a2-10 | nu se pune / no he comido / ya he comido / înainte* | Unde pun „ya” sau „no” într-o propoziție cu he comido?
+  o07 | ONE | a2-10/a2-12 | ha comido / nu se acord* | Participiul se schimba la feminin, de exemplu Ana ha comida?
+  o08 | ONE | a2-11 | roto ; abierto | Care e participiul de la romper și de la abrir?
+  o09 | ONE | a2-12 | no me he duchado | Cum zic „nu m-am spălat”, cu ducharse? Unde vine me?
+  o10 | ONE | a2-13 | vorbesc / prezent* ; a vorbit / trecut* / indefinido | Care e diferenta intre hablo si habló?
+  o11 | ONE | a2-14/b1-12 | sunet* | De ce se scrie llegué, cu u?
+  o12 | ONE | a2-15 | ser ; ir ; fui / fue / fuiste | Ce verbe iregulate au aceleasi forme de conjugare la anumite timpuri, si care sunt acele timpuri ?
+  o13 | ONE | a2-16 | afla* / am aflat | Ce înseamnă supe? E același lucru cu „știam”?
+  o14 | ONE | a2-16 | hizo | Cum se scrie „el a făcut”, cu hacer, la indefinido?
+  o15 | ONE | a2-17 | -eron / eron | De ce e dijeron și nu dijieron?
+  o16 | ONE | a2-19/a2-27/b1-18/a2-10 | he ido ; încheiat* / neîncheiat* / continu* | Azi am fost la medic: spun hoy fui sau hoy he ido?
+  o17 | ONE | a2-19 | has estado / habéis estado / ha estado | Cum întreb pe cineva dacă a fost vreodată la Roma?
+  o18 | ONE | a2-20/a2-21 | nu ; quería / jugaba | Se schimbă vocala și la imperfect, ca la quiero?
+  o19 | ONE | a2-21 | trei / 3 ; ser ; ir ; ver | Cate verbe neregulate sunt la imperfect?
+  o20 | ONE | a2-21 | eran las tres | Cum spun „era ora trei”?
+  o21 | ONE | a2-23 | hablad / -d | Cum le spun prietenilor „vorbiți!”, ca ordin?
+  o22 | ONE | a2-24/b1-19 | haz ; pon ; ven | Care sunt imperativele scurte la tú?
+  o23 | ONE | a2-25/b1-07 | sentaos | Cum le spun prietenilor „așezați-vă”?
+  o24 | ONE | a2-26/a2-02 | apropiat* | Cand folosesc voy a in loc de viitor?
+  o25 | ONE | b1-01 | presupun* / o fi / probabil* | „Tendrá unos treinta años” e la viitor? Ce înseamnă?
+  o26 | ONE | b1-02/a2-23 | podría* / condițional* / por favor | Cum cer ceva politicos în spaniolă?
+  o27 | ONE | b1-03 | había llegado | Cum se zice „ajunsesem”?
+  o28 | ONE | b1-05/b1-07 | no hables | Cum îi spun unui prieten „nu vorbi!”?
+  o29 | ONE | b1-13 | quiero venir / infinitiv* | Pot sa zic quiero que yo venga?
+  o30 | ONE | b1-14/b1-19 | subjonctiv* | „Când vei ajunge, sună-mă”: pun viitorul după cuando?
+  o31 | ONE | b1-15 | subjonctiv* | Dupa no creo que pun es sau sea?
+  o32 | ONE | b1-16 | acordarse de / de | Ce prepoziție merge cu acordarse?
+  s01 | SEVERAL | b1-13, b1-14, b1-15 | dorin* ; cuando ; îndoi* / negat* / no creo | Care ar fi regulile care sa ma ajute sa imi dau seama daca trebuie sa folosesc subjunctivul ?
+  s02 | SEVERAL | a2-19/a2-10/a2-27/b1-18, a2-20/a2-22/a2-27/b1-18/b1-04, b1-03/b1-04/b1-18 | perfecto / perfectul compus / perfecto compuesto ; indefinido ; imperfect* ; pluscuamperfecto / mai mult ca perfect* | Ce timpuri de trecut are spaniola și când folosesc fiecare?
+  s03 | SEVERAL | a2-08/a2-12/b1-16, a2-25/b1-07, b1-07 | înaint* ; lipit* / lipește / sfârșit* / după verb ; negativ* / no te | Unde se pune pronumele (me, te, se) la timpurile obișnuite și unde la imperativ?
+  s04 | SEVERAL | a2-06/a2-07/a2-09, b1-09/b1-19 | hago / tengo / pongo ; haga* / tenga* / ponga* | Ce verbe au „yo” neregulat la prezent și cum mă ajută asta la subjonctiv?
+  s05 | SEVERAL | b1-01/b1-17, b1-02/b1-17 | tendr* / podr* / har* ; -ía / ía / -ías | Viitorul si conditionalul se formeaza la fel? Ce radacini se schimba?
+  s06 | SEVERAL | a2-05, a2-18, b1-10 | pido ; pidió / pidieron ; pida* | Cum se schimbă vocala verbului pedir la timpurile învățate?
+  s07 | SEVERAL | a2-23/a2-24/b1-07/b1-19, b1-05/b1-06/b1-07/b1-19 | -d / hablad / haced / comed / sentaos ; subjonctiv* / no hables / no habléis / no hagas | Cum diferă imperativul afirmativ de cel negativ, la tú și la vosotros?
+  s08 | SEVERAL | a2-13/a2-14, a2-15/a2-16/a2-17 | hablé / habló / comí / comió ; fără accent / nu au accent / nu are accent | Care forme de indefinido au accent scris și care nu?
+  f01 | FORMS | a2-02, a2-15, b1-01/b1-17, b1-09 | @tener:PRESENT_INDICATIVE:yo ; @tener:PRETERITE:yo ; @tener:IMPERFECT:yo ; @tener:FUTURE:yo ; @tener:CONDITIONAL:yo ; @tener:PRESENT_SUBJUNCTIVE:yo | Cum se conjuta "a avea" la toate timpurile in spaniola?
+  f02 | FORMS | a2-04 | @dormir:PRESENT_INDICATIVE | Cum se conjugă dormir la prezent?
+  f03 | FORMS | a2-17 | @traducir:PRETERITE | Care sunt formele lui traducir la indefinido?
+  f04 | FORMS | a2-24 | @salir:IMPERATIVE_AFFIRMATIVE:vosotros ; @poner:IMPERATIVE_AFFIRMATIVE:vosotros | Cum e imperativul afirmativ la vosotros pentru salir si poner?
+  f05 | FORMS | b1-01/b1-17 | @venir:FUTURE:yo ; @salir:FUTURE:yo ; @poner:FUTURE:yo | Care e forma de yo la viitor pentru venir, salir și poner?
+  f06 | FORMS | a2-18 | @pedir:PRETERITE:ellos | Cum spun „ei au cerut” cu pedir, la indefinido?
+  f07 | FORMS | a2-07 | @oír:PRESENT_INDICATIVE | Conjugă-mi verbul oír la prezent.
+  p01 | PART | a2-19, a2-20/a2-22, b1-14, b1-15 | imperfect* ; indefinido | Care ar fi legaturile intre timpurile din romana cu cele din spaniola? Cu exemple.
+  p02 | PART | b1-16 | acordarse de | Ce prepoziție cere fiecare verb în spaniolă?
+  p03 | PART | a2-16 | supe / saber | Ce verbe își schimbă sensul la indefinido?
+  n01 | NONE | | por qué y para qué | Când folosesc por și când para?
+  n02 | NONE | | interogativ | Care sunt regulile pentru cand pun accente pe donde, cuando, que ?
+  n03 | NONE | | diminutiv ; casita | Cum formez diminutive, ca în casita?
+  n04 | NONE | | comparati ; más grande | Cum spun că ceva e mai mare decât altceva?
+  n05 | NONE | | gerunzi ; estoy comiendo | Cum zic „mănânc chiar acum”, cu estar și încă un verb?
+  n06 | NONE | | tuviera ; hubiera | „Dacă aș avea bani, aș călători”: ce timp pun după si?
+  n07 | NONE | | plural | Care e pluralul cuvintelor terminate în z?
+  n08 | NONE | | masculin ; feminin | Cum stiu daca un substantiv e masculin sau feminin?
+  n09 | NONE | | muy și mucho | Care e diferența dintre muy și mucho?
+  n10 | NONE | | complement direct | De ce se spune „veo a Juan”, cu a?
+  n11 | NONE | | se lo | Cand zic se lo doy in loc de le lo doy?
+  n12 | NONE | | hay | Care e diferența dintre hay și está?
+  n13 | NONE | | pronunț | Cum se pronunță c și z în Spania?
+  n14 | NONE | | pasiv | Cum se formează diateza pasivă?
+  n15 | NONE | | aquel | Care e diferența dintre este, ese și aquel?
+  n16 | NONE | | doscientos | Cum se spun numerele de la 100 la 1000?
+
+reviewed: |
+  o30 | subjonctiv* | conjunctiv* | another Romanian name of the same mood
+  o31 | subjonctiv* | conjunctiv* | another Romanian name of the same mood
+  s07 | subjonctiv* | conjunctiv* | another Romanian name of the same mood

@@ -64,6 +64,8 @@ The tool is the same as `conjugate_verb` of the MCP server. `gemma4:26b` declare
 
 Without lessons, the model is asked to refuse when it is not sure. The answer is structured: whether the lessons answer the question, the answer in Romanian, and the ids of the lessons used.
 
+**Added after the first run:** all lessons together with the engine. The first version of the instructions showed that all lessons work better than the lessons found, so the engine had to be measured there too. The choice was then made by the rules fixed before.
+
 **6. Other models only if needed.** If `gemma4:26b` misses a limit, the instructions are improved once. If that is not enough, `gemma4:12b` and `qwen3.5:9b`, already installed, are tried.
 
 **7. Facts instead of a judge.** Each question lists what a right answer must contain, for example *podéis*, in accepted wordings. A second language model as judge was rejected again: its mistakes would be hidden in the score.

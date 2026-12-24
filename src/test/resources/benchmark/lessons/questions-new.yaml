@@ -1,0 +1,36 @@
+# Used once, with the final settings. The format is described in questions.yaml.
+
+questions: |
+  x01 | ONE | a2-01 | -ir | De ce se spune vivimos, dar comemos?
+  x02 | ONE | a2-03/a2-09 | cerramos / nu se schimb* / neschimbat* | La „noi închidem”, cerrar își schimbă vocala?
+  x03 | ONE | a2-07 | oímos | Cum scriu „noi auzim”?
+  x04 | ONE | a2-08 | articol* / las manos | De ce nu se zice me lavo mis manos?
+  x05 | ONE | a2-12/a2-10 | ha levantado / nu se acord* | E corect Ana se ha levantada?
+  x06 | ONE | a2-14 | pagué | Cum scriu „am plătit ieri”, cu pagar?
+  x07 | ONE | a2-18 | él / ella / ellos / el / persoana a treia | De ce e durmió, dar eu zic dormí?
+  x08 | ONE | a2-22/b1-04/a2-27 | imperfect* | Eram acasa cand a sunat telefonul: estaba sau estuve?
+  x09 | ONE | a2-24 | ser | „Sé bueno” vine de la saber?
+  x10 | ONE | a2-25/b1-07 | vete | Cum îi spun cuiva „pleacă!”, cu irse?
+  x11 | ONE | b1-02 | deberías | Cum dau un sfat, de tipul „ar trebui să te odihnești”?
+  x12 | ONE | b1-05/b1-12 | sunet* | De ce no toques se scrie cu qu?
+  x13 | ONE | b1-11 | prepoziți* | De ce are accent dé?
+  x14 | ONE | b1-14 | subjonctiv* / conjunctiv* | Ce pun dupa hasta que, daca vorbesc despre viitor?
+  x15 | ONE | b1-03/b1-04/b1-18 | înaint* / anterioar* | Când folosesc había și un participiu?
+  y01 | SEVERAL | a2-14, b1-12/b1-05 | llegué / pagué / busqué / -gué ; llegue* / pague* / busque* / -gue | Cum se scriu verbele în -gar și -car la diferite timpuri?
+  y02 | SEVERAL | a2-15, a2-21, a2-19/a2-27 | fui / fue ; iba ; he ido / ha ido | Cum apare verbul ir la fiecare timp trecut?
+  y03 | SEVERAL | a2-07, a2-17, b1-01/b1-17 | digo ; dije / dijo / dij / dijeron ; diré / dir / dirá | Ce forme neregulate are decir?
+  z01 | FORMS | a2-17 | @conducir:PRETERITE | Conjugă conducir la indefinido.
+  z02 | FORMS | b1-02/b1-17 | @poder:CONDITIONAL | Cum se conjuga poder la conditional?
+  z03 | FORMS | b1-11 | @ser:PRESENT_SUBJUNCTIVE | Care sunt formele lui ser la subjonctiv prezent?
+  m01 | NONE | | tampoco | Când folosesc también și când tampoco?
+  m02 | NONE | | llevo | Cum spun că învăț spaniola de doi ani?
+  m03 | NONE | | acabar | Cum zic „tocmai am mâncat”, cu acabar?
+  m04 | NONE | | mente ; adverb | Cum formez adverbe, ca în rápidamente?
+  m05 | NONE | | cuyo | Ce înseamnă cuyo și cum se acordă?
+  m06 | NONE | | me gusta el | De ce e me gusta, dar uneori me gustan?
+  m07 | NONE | | el agua | De ce se spune el agua, daca apa e feminin?
+  m08 | NONE | | sino | Care e diferența dintre pero și sino?
+  m09 | NONE | | y media | Cum spun „e trei și jumătate”?
+  m10 | NONE | | posesiv scurt ; el mío | Care e diferența dintre mi și mío?
+
+reviewed: ""
