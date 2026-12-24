@@ -61,7 +61,8 @@ This project is also an exercise in working with an AI assistant without giving 
 
 **Known limits.** The Spanish sentences, the test sentences of the benchmark and the accepted corrections were written by
 the AI assistant and have not been reviewed by a native speaker. Sentences with several mistakes were not measured. The
-comparison with the verb database runs only locally, because of its licence, so the badge does not cover it.
+comparison with the verb database runs only on the development computer, because of the database's licence. The automated
+tests on GitHub skip it, so the green "Build" label at the top of this page does not include it.
 
 **Planned, not built yet:** an MCP server for the conjugation engine and the learner's mistakes, retrieval (RAG) over the
 lessons, and practice for the DELE exams.

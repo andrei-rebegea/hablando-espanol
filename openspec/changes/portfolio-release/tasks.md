@@ -11,7 +11,7 @@
 - [x] 2.1 Move the developer details to `docs/development.md`; verify that every section of the old README is in one of the two files
 - [x] 2.2 Add a script that fills a temporary installation with an invented profile and takes the screenshots; verify size, readability and that no personal data is visible
 - [ ] 2.3 Write the new README with badge, screenshots and captions; verify every number and claim against the code, the benchmark reports and the decision pages, and view it as rendered on GitHub
-- [ ] 2.4 Have the owner read the README and approve the part about how the project was built
+- [x] 2.4 Have the owner read the README and approve the part about how the project was built
 
 ## 3. Documentation and publishing check
 
