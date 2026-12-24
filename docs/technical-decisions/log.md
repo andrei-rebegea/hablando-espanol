@@ -3,7 +3,7 @@
 ## 2026-12-24
 
 * **Creation**: Added the page on the build on GitHub.
-* **Creation**: Added the page on the MCP server.
+* **Creation**: Added the page on the MCP server, with a note on what real accounts would need.
 * **Update**: The pages on deterministic code and on modules now include the MCP server.
 * **Update**: The process page now names the build on GitHub as a check.
 
