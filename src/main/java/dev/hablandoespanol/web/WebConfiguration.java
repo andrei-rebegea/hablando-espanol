@@ -9,9 +9,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration(proxyBeanMethods = false)
 class WebConfiguration implements WebMvcConfigurer {
 
-    /** Pages that work without a current profile. Everything else shows or records learner data. */
+    /**
+     * Addresses that work without a current profile. Everything else shows or records learner data. The MCP server
+     * has no session: it finds its learner, and checks its callers, on its own.
+     */
     static final String[] OPEN_PATHS = {"/", "/choose/*", "/profiles/new", "/css/**", "/webjars/**", "/error",
-            "/favicon.ico"};
+            "/favicon.ico", "/mcp"};
 
     private final CurrentProfile current;
     private final ProfileService profiles;

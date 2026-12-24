@@ -2,9 +2,9 @@
 
 ## 1. Server and access
 
-- [ ] 1.1 Add the starter and the `mcp` module with the setting to switch it off; verify with the module test, a discovery request over HTTP, and a context without the server
-- [ ] 1.2 Add the filter for local callers and local host names; verify that another address, a foreign `Host` and any `Origin` are refused, and that the pages still open
-- [ ] 1.3 Connect the installed Claude Code with an isolated configuration; verify that it reports the server as connected
+- [x] 1.1 Add the starter and the `mcp` module with the setting to switch it off; verify with the module test, a discovery request over HTTP, and a context without the server
+- [x] 1.2 Add the filter for local callers and local host names; verify that another address, a foreign `Host` and any `Origin` are refused, and that the pages still open
+- [x] 1.3 Connect the installed Claude Code with an isolated configuration; verify that it reports the server as connected
 
 ## 2. Verb tools
 

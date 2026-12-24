@@ -24,6 +24,18 @@ spring:
           content:
             enabled: true
             paths: /css/**
+  ai:
+    mcp:
+      server:
+        # Lets AI assistants on this computer read verbs, lessons and one learner's mistakes. Set to false to switch off.
+        enabled: true
+        # The stateless 2026-07-28 revision of MCP. For clients that only speak older revisions: STREAMABLE.
+        protocol: MODERN
+        name: hablando-espanol
+        version: 0.1.0
+        instructions: >-
+          Castilian Spanish for a Romanian speaker. Check verb forms with the tools instead of relying on memory:
+          they come from a rule-based conjugation engine. Everything here is read-only.
   modulith:
     events:
       jdbc:
