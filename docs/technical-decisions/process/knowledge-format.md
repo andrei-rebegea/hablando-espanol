@@ -27,7 +27,7 @@ One file per decision or algorithm, in Open Knowledge Format 0.3[^okf]: plain Ma
 - `generated` says who wrote the text. `verified` will be added when a person has reviewed it; until then the documents count as unverified, which is accurate.
 - Links go to the real code and tests, so claims can be checked.
 
-The files could later be the first corpus for the planned RAG and MCP features.
+The files could later be offered to assistants through the [MCP server](../ai/mcp-server.md), like the lessons.
 
 ## Alternatives considered
 

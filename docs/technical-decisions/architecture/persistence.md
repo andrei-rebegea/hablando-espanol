@@ -1,7 +1,7 @@
 ---
 type: Technical Decision
 title: "PostgreSQL with Spring Data JDBC"
-description: "PostgreSQL from the start because vector search is planned, with plain SQL migrations and no ORM session."
+description: "PostgreSQL from the start with pgvector available for vector search, plain SQL migrations and no ORM session."
 tags: [postgresql, pgvector, spring-data-jdbc, flyway]
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T14:47:16Z" }
 ---
@@ -10,11 +10,11 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T14:47:16Z" }
 
 ## Challenge
 
-The data is small today (profiles, sessions, answers), but retrieval for AI features (RAG) is planned.
+The data is small today (profiles, sessions, answers), but retrieval for AI features (RAG) was expected when the database was chosen.
 
 ## Decision
 
-- **PostgreSQL with the pgvector image**, so RAG will not need a second database.
+- **PostgreSQL with the pgvector image**, so a vector search would not need a second database.
 - **Spring Data JDBC**, not JPA: small records, visible SQL, no lazy loading.
 - **Flyway** migrations, with each table owned by one module.
 
@@ -32,7 +32,7 @@ The data is small today (profiles, sessions, answers), but retrieval for AI feat
 
 ## Trade-offs
 
-pgvector is installed but not used yet.
+pgvector is installed but not used. A later [experiment](../ai/lessons-in-context.md) showed that the lessons are short enough to do without a search.
 
 ## Code and tests
 

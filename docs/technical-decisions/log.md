@@ -4,6 +4,8 @@
 
 * **Creation**: Added the page on the build on GitHub.
 * **Creation**: Added the page on the MCP server, with a note on what real accounts would need.
+* **Creation**: Added the page on answering from the lessons, with the search and answer measurements.
+* **Update**: The pages on persistence, on deterministic code and on the knowledge format no longer describe RAG as planned.
 * **Update**: The pages on deterministic code and on modules now include the MCP server.
 * **Update**: The process page now names the build on GitHub as a check.
 

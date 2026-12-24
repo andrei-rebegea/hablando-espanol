@@ -22,9 +22,9 @@
 
 ## 4. Decision
 
-- [ ] 4.1 Collect the blind ratings of the owner and judge separately whether the sample is true
-- [ ] 4.2 Write the results and the decision in `docs/technical-decisions`, with index and log; verify with the OKF validator and the link check
-- [ ] 4.3 Run the full build with Ollama unreachable
+- [x] 4.1 Collect the blind ratings of the owner and judge separately whether the sample is true
+- [x] 4.2 Write the results and the decision in `docs/technical-decisions`, with index and log; verify with the OKF validator and the link check
+- [x] 4.3 Run the full build with Ollama unreachable
 
 ## Workflow follow-up
 

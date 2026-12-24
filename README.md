@@ -68,7 +68,9 @@ the AI assistant and have not been reviewed by a native speaker. Sentences with 
 comparison with the verb database runs only on the development computer, because of the database's licence. The automated
 tests on GitHub skip it, so the green "Build" label at the top of this page does not include it.
 
-**Planned, not built yet:** retrieval (RAG) over the lessons, and practice for the DELE exams.
+**Planned, not built yet:** grammar questions answered from the lessons, and practice for the DELE exams. For the
+questions, retrieval (RAG) was measured against giving the model all lessons at once, and
+[the simpler approach won](docs/technical-decisions/ai/lessons-in-context.md).
 
 ## Try it
 

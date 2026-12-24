@@ -22,13 +22,14 @@ Use an LLM only where the task is open, and check its output with deterministic 
 | Feedback on a form | [paradigm search](../algorithms/answer-classification.md) | exact and immediate |
 | When to review | [FSRS](../algorithms/spaced-repetition.md) | a statistical model, not a language task |
 | Correcting free text | a local LLM, [checked by code](checked-corrections.md) | open-ended |
+| Grammar questions | a local LLM with the lessons and the engine ([measured](lessons-in-context.md), not built) | open-ended, but the facts are in the lessons |
 | Dialogue | a local LLM (planned) | open-ended |
 
 The application's own models run locally through Ollama: the learner's data stays on the computer and there is no cost per request. Data leaves only if a person connects an assistant that uses a cloud model.
 
 ## State
 
-One feature uses an LLM: learners write sentences and `gemma4:26b` corrects them. The model was chosen with a [benchmark](local-model-benchmark.md). With the instructions the application uses, it left all 45 correct sentences unchanged and fixed 72 of 75 mistakes. **RAG is not in the application yet.**
+One feature uses an LLM: learners write sentences and `gemma4:26b` corrects them. The model was chosen with a [benchmark](local-model-benchmark.md). With the instructions the application uses, it left all 45 correct sentences unchanged and fixed 72 of 75 mistakes. **RAG is not in the application.** An experiment showed that a model can answer grammar questions with [all lessons in one request](lessons-in-context.md), without a search. That feature is not built yet.
 
 The same idea works in the other direction: through an [MCP server](mcp-server.md), an outside assistant can check verb forms with the engine instead of relying on memory.
 
