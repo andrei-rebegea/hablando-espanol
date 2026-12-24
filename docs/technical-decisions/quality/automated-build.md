@@ -31,7 +31,7 @@ One GitHub Actions job runs `mvn verify` for every push to `main` and every pull
 
 ## Alternatives rejected
 
-- **Several parallel jobs.** The whole build takes about half a minute on the development computer, so starting more machines would cost more than it saves.
+- **Several parallel jobs.** The whole build takes about half a minute on the development computer and a minute and a half on GitHub, so starting more machines would cost more than it saves.
 - **Downloading the reference data in the workflow.** It would make the badge stronger, but breaks the project's own rule on third-party material.
 - **Checking external links.** A site that is down for an hour should not fail the build.
 
